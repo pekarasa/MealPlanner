@@ -1,0 +1,107 @@
+# MealPlanner
+
+MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other) and assigned to weekdays in several guided steps. The finished plan is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.
+
+## Features (planned)
+
+- **Dish catalogue**
+  - Title (required), category (one or more), ingredients (optional), source/recipe reference (optional), variant notes (optional)
+  - Categories are user-defined; defaults: Potatoes, Pasta, Rice, Cakes, Other
+- **Guided planning in four phases**
+  1. Pick a few suggestions per category
+  2. Assign the suggestions to weekdays (one or two dishes per day)
+  3. Discard the remaining suggestions
+  4. Swap or reorder weekdays
+- **Leftovers** can be planned on further days ("Rest" entries)
+- **Flexible period**: the plan covers as many days as planned, not necessarily a full week
+- **Compact overview** of the plan
+- **Share as image**: the plan is rendered as PNG and shared via the Web Share API (Mail, Signal, …)
+- **Import / export** of dish suggestions as JSON
+- **Installable**: can be added to the home screen on Android and iPhone
+
+## Example data
+
+```
+Title: Fischstäbchen
+Category: Potatoes
+Ingredients: Spinach, fish sticks, boiled potatoes, tartar sauce
+
+Title: Rotkraut mit Kartoffelstock oder Spätzli
+Category: Potatoes, Pasta
+Variant: Pastinakemarroni
+
+Title: Kartoffel-Erbsen-Curry mit Reis
+Category: Rice
+Source: Könemann p. 192
+
+Title: Gnocchi
+
+Title: Rösti und Gemüse
+```
+
+## Export format (draft)
+
+```json
+{
+  "version": 1,
+  "categories": ["Potatoes", "Pasta", "Rice", "Cakes", "Other"],
+  "dishes": [
+    {
+      "title": "Fischstäbchen",
+      "categories": ["Potatoes"],
+      "ingredients": ["Spinach", "Fish sticks", "Boiled potatoes", "Tartar sauce"],
+      "source": null,
+      "variant": null
+    }
+  ]
+}
+```
+
+## Platforms
+
+- **Android:** Installable PWA via Chrome
+- **iPhone:** Installable PWA via Safari ("Add to Home Screen")
+- **Development:** Windows or any OS with Node.js
+
+No app store, no native build and no developer account are required.
+
+## Technology
+
+| Area | Technology |
+| --- | --- |
+| Language | TypeScript |
+| UI | React |
+| Build | Vite |
+| PWA | vite-plugin-pwa (manifest + service worker) |
+| Data storage | `localStorage` (JSON) |
+| Plan as image | Canvas API (alternative: `html-to-image`) |
+| Sharing | Web Share API (files) |
+| Drag & drop | `@dnd-kit/core` |
+| Tests | Vitest, Testing Library |
+| Hosting | GitHub Pages, deployed via GitHub Actions |
+
+No database and no backend are needed: with roughly 50–100 dishes, the data fits easily into `localStorage`. All data stays on the device.
+
+## Roadmap
+
+1. **Foundation**: project setup (Vite, React, TypeScript, PWA), data model, dish CRUD, categories
+2. **Import / export** of dish suggestions (JSON)
+3. **Planning workflow**: phases 1–4 incl. leftovers and swapping days
+4. **Plan image**: compact rendering and sharing
+5. **Deployment**: GitHub Pages via GitHub Actions
+6. **Polish**: search, dark mode, tests
+
+## Getting started
+
+```bash
+git clone https://github.com/pekarasa/MealPlanner.git
+cd MealPlanner
+npm install
+npm run dev
+```
+
+Setup instructions will be extended once the project is initialised.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
