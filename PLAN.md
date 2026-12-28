@@ -127,7 +127,7 @@ storage, as the title is the only required field.
   duplicates by title case-insensitively) and return a summary (added / skipped). Unit tests.
 
 ### 2.4 Import / export UI
-- [ ] "Data" tab: export as downloadable `.json` file, import via file picker, show the
+- [x] "Data" tab: export as downloadable `.json` file, import via file picker, show the
   summary or errors. Optional button to load the README example data. Component tests.
 
 ## Phase 3 - Planning workflow

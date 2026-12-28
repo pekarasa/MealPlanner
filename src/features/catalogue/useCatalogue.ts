@@ -38,6 +38,7 @@ export interface CatalogueController extends CatalogueState {
   createCategory(name: string): Result<void, CatalogueError>;
   renameCategory(categoryId: CategoryId, name: string): Result<void, CatalogueError>;
   deleteCategory(categoryId: CategoryId): Result<void, CatalogueError>;
+  replaceCatalogue(catalogue: Catalogue): Result<void, CatalogueError>;
 }
 
 type StorageResult = Result<KeyValueStore, StorageError>;
@@ -78,6 +79,7 @@ export function useCatalogue(storage: StorageResult): CatalogueController {
     renameCategory: (categoryId, name) =>
       commit((catalogue) => renameCategory(catalogue, categoryId, name)),
     deleteCategory: (categoryId) => commit((catalogue) => deleteCategory(catalogue, categoryId)),
+    replaceCatalogue: (replacement) => commit(() => ok(replacement)),
   };
 }
 

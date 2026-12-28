@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { describeCatalogueError } from './features/catalogue/messages';
-import { useCatalogue } from './features/catalogue/useCatalogue';
+import { useCatalogue, type CatalogueController } from './features/catalogue/useCatalogue';
 import { APP_TEXT, TAB_LABELS } from './features/app/messages';
 import { DishesSection } from './features/dishes/DishesSection';
+import { DataSection } from './features/exchange/DataSection';
 import { TabBar } from './features/app/TabBar';
 import { APP_TABS, panelId, tabId, type AppTab } from './features/app/tabs';
 import { ErrorBanner } from './shared/components/ErrorBanner';
@@ -33,12 +34,19 @@ export function App() {
         className={styles.content}
       >
         <h2>{TAB_LABELS[activeTab]}</h2>
-        {activeTab === 'dishes' ? (
-          <DishesSection controller={controller} />
-        ) : (
-          <p>{APP_TEXT.comingSoon}</p>
-        )}
+        {renderSection(activeTab, controller)}
       </main>
     </div>
   );
+}
+
+function renderSection(tab: AppTab, controller: CatalogueController) {
+  switch (tab) {
+    case 'dishes':
+      return <DishesSection controller={controller} />;
+    case 'data':
+      return <DataSection controller={controller} />;
+    case 'plan':
+      return <p>{APP_TEXT.comingSoon}</p>;
+  }
 }
