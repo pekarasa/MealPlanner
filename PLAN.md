@@ -168,7 +168,7 @@ storage, as the title is the only required field.
 - [x] Show unassigned suggestions and discard them (all or individually). Tests.
 
 ### 3.10 Phase 4 logic - swap and reorder days
-- [ ] Pure functions to swap two days' entries and move a day's entries to another position
+- [x] Pure functions to swap two days' entries and move a day's entries to another position
   while dates stay in order. Unit tests.
 
 ### 3.11 Phase 4 UI
