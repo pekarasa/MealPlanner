@@ -145,7 +145,7 @@ storage, as the title is the only required field.
 - [x] Pure functions to select/deselect dishes as suggestions, grouped per category. Unit tests.
 
 ### 3.4 Phase 1 UI
-- [ ] Per category a list of dishes to pick suggestions from; counter of picked dishes.
+- [x] Per category a list of dishes to pick suggestions from; counter of picked dishes.
   Component tests.
 
 ### 3.5 Phase 2 logic - assign to days

@@ -1,12 +1,5 @@
-import type { StorageError } from '../../storage/storageError';
+import { describeStorageError } from '../../shared/messages';
 import type { CatalogueError } from './useCatalogue';
-
-export const STORAGE_ERROR_MESSAGES: Record<StorageError['code'], string> = {
-  unavailable: 'Saving on this device is not possible. Changes will not be kept.',
-  corrupt: 'Saved data could not be read. It is kept unchanged and changes are disabled.',
-  unsupportedVersion: 'Saved data was written by a newer version of the app. Changes are disabled.',
-  writeFailed: 'Changes could not be saved on this device.',
-};
 
 export function describeCatalogueError(error: CatalogueError): string {
   switch (error.code) {
@@ -26,6 +19,6 @@ export function describeCatalogueError(error: CatalogueError): string {
     case 'corrupt':
     case 'unsupportedVersion':
     case 'writeFailed':
-      return STORAGE_ERROR_MESSAGES[error.code];
+      return describeStorageError(error);
   }
 }

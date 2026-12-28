@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ok, type Result } from '../../shared/result';
 import { useCatalogue } from '../catalogue/useCatalogue';
-import { STORAGE_ERROR_MESSAGES } from '../catalogue/messages';
+import { STORAGE_ERROR_MESSAGES } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
 import { createMemoryStore } from '../../test/memoryStore';
 import type { KeyValueStore } from '../../storage/keyValueStore';

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
-import { STORAGE_ERROR_MESSAGES } from './features/catalogue/messages';
+import { STORAGE_ERROR_MESSAGES } from './shared/messages';
 import { DISH_TEXT } from './features/dishes/messages';
 import { CATALOGUE_STORAGE_KEY } from './storage/catalogueRepository';
 

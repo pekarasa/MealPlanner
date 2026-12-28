@@ -1,0 +1,37 @@
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.step h3 {
+  margin: 0;
+  color: #1b5e20;
+}
+
+.counter {
+  margin: 0;
+  font-weight: 600;
+}
+
+.group h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}

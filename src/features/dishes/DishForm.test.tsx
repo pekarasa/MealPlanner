@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Category, Dish } from '../../domain/catalogue';
 import type { CategoryId, DishId } from '../../domain/ids';
 import { err, ok } from '../../shared/result';
-import { STORAGE_ERROR_MESSAGES } from '../catalogue/messages';
+import { STORAGE_ERROR_MESSAGES } from '../../shared/messages';
 import { DishForm } from './DishForm';
 import { DISH_TEXT } from './messages';
 
