@@ -75,7 +75,7 @@ storage, as the title is the only required field.
   Default categories: Potatoes, Pasta, Rice.
 
 ### 1.6 Dish operations
-- [ ] Implement pure functions `addDish`, `updateDish`, `removeDish` with validation
+- [x] Implement pure functions `addDish`, `updateDish`, `removeDish` with validation
   (title required and trimmed; ingredients normalised; empty optional fields become `null`).
   Return explicit results/errors instead of throwing for user errors. Unit tests.
 
