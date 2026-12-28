@@ -1,0 +1,71 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.field input[type='text'],
+.field textarea {
+  padding: 0.5rem;
+  border: 1px solid #9bb09d;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: #b71c1c;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #5b6b5e;
+}
+
+.fieldError {
+  margin: 0;
+  color: #b71c1c;
+}
+
+.formError {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #b71c1c;
+  background: #fdecea;
+  color: #5f1212;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.actions button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  background: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.actions .primary {
+  background: #2e7d32;
+  color: #ffffff;
+}

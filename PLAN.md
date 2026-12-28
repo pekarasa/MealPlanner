@@ -102,7 +102,7 @@ storage, as the title is the only required field.
   with an empty state. Component tests.
 
 ### 1.12 Dish form
-- [ ] Add a form to create and edit dishes (title, category multi-select, ingredients,
+- [x] Add a form to create and edit dishes (title, category multi-select, ingredients,
   source, variant) with validation messages. Component tests.
 
 ### 1.13 Delete dish

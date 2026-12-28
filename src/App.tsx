@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { describeCatalogueError } from './features/catalogue/messages';
 import { useCatalogue } from './features/catalogue/useCatalogue';
-import { APP_TEXT, STORAGE_ERROR_MESSAGES, TAB_LABELS } from './features/app/messages';
-import { DishList } from './features/dishes/DishList';
+import { APP_TEXT, TAB_LABELS } from './features/app/messages';
+import { DishesSection } from './features/dishes/DishesSection';
 import { TabBar } from './features/app/TabBar';
 import { APP_TABS, panelId, tabId, type AppTab } from './features/app/tabs';
 import { ErrorBanner } from './shared/components/ErrorBanner';
@@ -10,7 +11,7 @@ import styles from './App.module.css';
 
 export function App() {
   const [storage] = useState(openLocalStorage);
-  const { catalogue, loadError } = useCatalogue(storage);
+  const controller = useCatalogue(storage);
   const [activeTab, setActiveTab] = useState<AppTab>(APP_TABS[0]);
 
   return (
@@ -19,7 +20,9 @@ export function App() {
         <h1 className={styles.title}>{APP_TEXT.title}</h1>
       </header>
 
-      {loadError !== null && <ErrorBanner message={STORAGE_ERROR_MESSAGES[loadError.code]} />}
+      {controller.loadError !== null && (
+        <ErrorBanner message={describeCatalogueError(controller.loadError)} />
+      )}
 
       <TabBar activeTab={activeTab} onSelect={setActiveTab} />
 
@@ -30,7 +33,11 @@ export function App() {
         className={styles.content}
       >
         <h2>{TAB_LABELS[activeTab]}</h2>
-        {activeTab === 'dishes' ? <DishList catalogue={catalogue} /> : <p>{APP_TEXT.comingSoon}</p>}
+        {activeTab === 'dishes' ? (
+          <DishesSection controller={controller} />
+        ) : (
+          <p>{APP_TEXT.comingSoon}</p>
+        )}
       </main>
     </div>
   );

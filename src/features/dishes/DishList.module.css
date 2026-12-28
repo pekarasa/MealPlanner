@@ -24,10 +24,25 @@
 }
 
 .dish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.5rem 0;
   border-top: 1px solid #e3ebe4;
 }
 
 .dish:first-child {
   border-top: none;
+}
+
+.editButton {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1b5e20;
+  font: inherit;
+  cursor: pointer;
 }

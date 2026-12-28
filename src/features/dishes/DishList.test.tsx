@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import type { Catalogue } from '../../domain/catalogue';
 import type { CategoryId, DishId } from '../../domain/ids';
 import { DishList } from './DishList';
@@ -41,15 +42,20 @@ const CATALOGUE: Catalogue = {
   ],
 };
 
+function renderList(catalogue: Catalogue, onEdit = vi.fn()) {
+  render(<DishList catalogue={catalogue} onEdit={onEdit} />);
+  return onEdit;
+}
+
 describe('DishList', () => {
   it('shows an empty state when there are no dishes', () => {
-    render(<DishList catalogue={{ categories: CATALOGUE.categories, dishes: [] }} />);
+    renderList({ categories: CATALOGUE.categories, dishes: [] });
 
     expect(screen.getByText(DISH_TEXT.emptyState)).toBeInTheDocument();
   });
 
   it('lists each dish under each of its categories', () => {
-    render(<DishList catalogue={CATALOGUE} />);
+    renderList(CATALOGUE);
 
     const potatoes = screen.getByRole('region', { name: 'Potatoes' });
     const pasta = screen.getByRole('region', { name: 'Pasta' });
@@ -61,7 +67,7 @@ describe('DishList', () => {
   });
 
   it('lists dishes without category under Uncategorised', () => {
-    render(<DishList catalogue={CATALOGUE} />);
+    renderList(CATALOGUE);
 
     const uncategorised = screen.getByRole('region', { name: DISH_TEXT.uncategorisedGroup });
 
@@ -69,8 +75,18 @@ describe('DishList', () => {
   });
 
   it('does not show the empty state when dishes exist', () => {
-    render(<DishList catalogue={CATALOGUE} />);
+    renderList(CATALOGUE);
 
     expect(screen.queryByText(DISH_TEXT.emptyState)).not.toBeInTheDocument();
+  });
+
+  it('requests the edit of a dish when its edit button is clicked', async () => {
+    const user = userEvent.setup();
+    const onEdit = renderList(CATALOGUE);
+
+    const potatoes = screen.getByRole('region', { name: 'Potatoes' });
+    await user.click(within(potatoes).getByRole('button', { name: 'Edit Rotkraut' }));
+
+    expect(onEdit).toHaveBeenCalledWith('d1');
   });
 });
