@@ -65,6 +65,9 @@ export const PLANNING_TEXT = {
   swapPrevious: 'Swap with previous day',
   swapNext: 'Swap with next day',
   moveHandle: 'Move',
+  overviewHeading: 'Overview',
+  overviewEmpty: 'The plan is empty. Place dishes on days to see them here.',
+  overviewNothing: 'Nothing planned',
 } as const;
 
 export function pickedCountLabel(count: number): string {

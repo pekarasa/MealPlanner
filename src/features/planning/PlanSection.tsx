@@ -6,6 +6,7 @@ import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import { ok, type Result } from '../../shared/result';
 import { AssignmentStep } from './AssignmentStep';
 import { DiscardStep } from './DiscardStep';
+import { PlanOverview } from './PlanOverview';
 import { ReorderStep } from './ReorderStep';
 import { SuggestionStep } from './SuggestionStep';
 import { StepIndicator } from './StepIndicator';
@@ -102,6 +103,11 @@ function renderStep(phase: PlanningPhase, catalogue: Catalogue, planning: Planni
     case 3:
       return <DiscardStep catalogue={catalogue} planning={planning} />;
     case 4:
-      return <ReorderStep catalogue={catalogue} planning={planning} />;
+      return (
+        <>
+          <ReorderStep catalogue={catalogue} planning={planning} />
+          <PlanOverview catalogue={catalogue} plan={planning.state.plan} />
+        </>
+      );
   }
 }

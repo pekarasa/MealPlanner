@@ -179,7 +179,7 @@ storage, as the title is the only required field.
   (with confirmation if a plan exists). Component tests.
 
 ### 3.13 Compact overview
-- [ ] Read-only compact overview of the finished plan (weekday, date, dishes, leftovers).
+- [x] Read-only compact overview of the finished plan (weekday, date, dishes, leftovers).
   Component tests.
 
 ## Phase 4 - Plan image and sharing
