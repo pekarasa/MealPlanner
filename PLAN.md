@@ -80,7 +80,7 @@ storage, as the title is the only required field.
   Return explicit results/errors instead of throwing for user errors. Unit tests.
 
 ### 1.7 Category operations
-- [ ] Implement pure functions `createCategory`, `renameCategory`, `deleteCategory`
+- [x] Implement pure functions `createCategory`, `renameCategory`, `deleteCategory`
   (names unique case-insensitively, not empty; deleting removes the category from all dishes
   but keeps the dishes). Unit tests.
 
