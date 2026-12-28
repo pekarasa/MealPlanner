@@ -2,54 +2,18 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { Catalogue } from '../../domain/catalogue';
-import type { CategoryId, DishId } from '../../domain/ids';
 import { err, ok } from '../../shared/result';
 import { STORAGE_ERROR_MESSAGES } from '../../shared/messages';
 import { PLANNING_STORAGE_KEY } from '../../storage/planningRepository';
 import type { StorageResult } from '../../storage/usePersistedState';
 import { createMemoryStore } from '../../test/memoryStore';
+import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
 import { SuggestionStep } from './SuggestionStep';
 import { PLANNING_TEXT } from './messages';
 import { usePlanning } from './usePlanning';
 
-const POTATOES = 'cat-potatoes' as CategoryId;
-const PASTA = 'cat-pasta' as CategoryId;
-
-const CATALOGUE: Catalogue = {
-  categories: [
-    { id: POTATOES, name: 'Potatoes' },
-    { id: PASTA, name: 'Pasta' },
-  ],
-  dishes: [
-    {
-      id: 'd1' as DishId,
-      title: 'Rotkraut',
-      categoryIds: [POTATOES, PASTA],
-      ingredients: [],
-      source: null,
-      variant: null,
-    },
-    {
-      id: 'd2' as DishId,
-      title: 'Gnocchi',
-      categoryIds: [PASTA],
-      ingredients: [],
-      source: null,
-      variant: null,
-    },
-    {
-      id: 'd3' as DishId,
-      title: 'Gemüsepfanne',
-      categoryIds: [],
-      ingredients: [],
-      source: null,
-      variant: null,
-    },
-  ],
-};
-
 function Harness({
-  catalogue = CATALOGUE,
+  catalogue = CATALOGUE_FIXTURE,
   storage,
 }: {
   readonly catalogue?: Catalogue;
@@ -59,7 +23,10 @@ function Harness({
   return <SuggestionStep catalogue={catalogue} planning={planning} />;
 }
 
-function renderStep(storage: StorageResult = ok(createMemoryStore()), catalogue = CATALOGUE) {
+function renderStep(
+  storage: StorageResult = ok(createMemoryStore()),
+  catalogue = CATALOGUE_FIXTURE,
+) {
   render(<Harness catalogue={catalogue} storage={storage} />);
 }
 
@@ -134,7 +101,7 @@ describe('SuggestionStep', () => {
   });
 
   it('shows an empty message when the catalogue has no dishes', () => {
-    renderStep(ok(createMemoryStore()), { categories: CATALOGUE.categories, dishes: [] });
+    renderStep(ok(createMemoryStore()), { categories: CATALOGUE_FIXTURE.categories, dishes: [] });
 
     expect(screen.getByText(PLANNING_TEXT.noDishes)).toBeInTheDocument();
   });

@@ -1,21 +1,64 @@
-import { describeStorageError } from '../../shared/messages';
+import { weekdayName, type IsoDate } from '../../domain/dates';
+import type { AssignmentError } from '../../domain/planEditing';
 import type { SuggestionError } from '../../domain/suggestions';
+import { describeStorageError } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
 
 export const PLANNING_TEXT = {
   suggestionsHeading: 'Pick suggestions',
   noDishes: 'There are no dishes yet. Add dishes in the Dishes tab first.',
   uncategorisedGroup: 'Uncategorised',
+  assignmentHeading: 'Place dishes on days',
+  startHeading: 'Start date',
+  startDateLabel: 'Start date',
+  startPlanning: 'Start planning',
+  changeStart: 'Change start date',
+  addDay: 'Add day',
+  noDays: 'No days yet. Add a day to start placing dishes.',
+  unassignedHeading: 'Not placed yet',
+  noSuggestions: 'Pick dishes in the step above first.',
+  allPlaced: 'All picked dishes are placed.',
+  selectHint: 'Tap a dish, then tap the day where it should go.',
+  placeOn: 'Place on',
+  remove: 'Remove',
+  removeDay: 'Remove day',
   dishNoLongerExists: 'This dish no longer exists.',
+  invalidDate: 'Enter a valid date.',
+  dishNotSuggested: 'Only picked dishes can be placed on a day.',
+  dishAlreadyPlaced: 'This dish is already placed on a day.',
+  dayNotFound: 'This day is no longer part of the plan.',
+  dayFull: 'This day already has two dishes.',
+  noPlan: 'Start planning first.',
 } as const;
 
 export function pickedCountLabel(count: number): string {
   return `${count} picked`;
 }
 
-export function describePlanningError(error: SuggestionError | StorageError): string {
-  if (error.code === 'dishNotFound') {
-    return PLANNING_TEXT.dishNoLongerExists;
+export function dayLabel(date: IsoDate): string {
+  return `${weekdayName(date)}, ${date}`;
+}
+
+export function describePlanningError(
+  error: SuggestionError | AssignmentError | StorageError,
+): string {
+  switch (error.code) {
+    case 'dishNotFound':
+      return PLANNING_TEXT.dishNoLongerExists;
+    case 'dishNotSuggested':
+      return PLANNING_TEXT.dishNotSuggested;
+    case 'dishAlreadyAssigned':
+      return PLANNING_TEXT.dishAlreadyPlaced;
+    case 'dayNotFound':
+      return PLANNING_TEXT.dayNotFound;
+    case 'dayFull':
+      return PLANNING_TEXT.dayFull;
+    case 'noPlan':
+      return PLANNING_TEXT.noPlan;
+    case 'unavailable':
+    case 'corrupt':
+    case 'unsupportedVersion':
+    case 'writeFailed':
+      return describeStorageError(error);
   }
-  return describeStorageError(error);
 }

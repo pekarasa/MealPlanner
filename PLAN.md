@@ -153,7 +153,7 @@ storage, as the title is the only required field.
   (one or two dishes), unassign. Weekday names derived from dates. Unit tests.
 
 ### 3.6 Phase 2 UI
-- [ ] Day list with assignment via tap (select suggestion, then day) as accessible baseline.
+- [x] Day list with assignment via tap (select suggestion, then day) as accessible baseline.
   Component tests.
 
 ### 3.7 Drag and drop assignment

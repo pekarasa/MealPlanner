@@ -1,12 +1,22 @@
 import type { Catalogue } from '../../domain/catalogue';
-import type { PlanningState } from '../../domain/plan';
+import type { IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
+import {
+  addDay,
+  assignDish,
+  changeStartDate,
+  removeDay,
+  startPlan,
+  unassignDish,
+  type AssignmentError,
+} from '../../domain/planEditing';
+import type { Plan, PlanningState } from '../../domain/plan';
 import {
   deselectSuggestion,
   selectSuggestion,
   type SuggestionError,
 } from '../../domain/suggestions';
-import { ok, type Result } from '../../shared/result';
+import { err, ok, type Result } from '../../shared/result';
 
 export function toggleSuggestion(
   catalogue: Catalogue,
@@ -15,7 +25,10 @@ export function toggleSuggestion(
   isSuggested: boolean,
 ): Result<PlanningState, SuggestionError> {
   if (!isSuggested) {
-    return ok({ ...state, session: deselectSuggestion(state.session, dishId) });
+    return ok({
+      session: deselectSuggestion(state.session, dishId),
+      plan: state.plan === null ? null : unassignDish(state.plan, dishId),
+    });
   }
 
   const selection = selectSuggestion(catalogue, state.session, dishId);
@@ -23,4 +36,59 @@ export function toggleSuggestion(
     return selection;
   }
   return ok({ ...state, session: selection.value });
+}
+
+export function beginPlanning(state: PlanningState, startDate: IsoDate): PlanningState {
+  return { ...state, plan: startPlan(startDate) };
+}
+
+export function changePlanStart(
+  state: PlanningState,
+  startDate: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  return updatePlan(state, (plan) => changeStartDate(plan, startDate));
+}
+
+export function addPlanDay(state: PlanningState): Result<PlanningState, AssignmentError> {
+  return updatePlan(state, addDay);
+}
+
+export function removePlanDay(
+  state: PlanningState,
+  date: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  if (state.plan === null) {
+    return err({ code: 'noPlan' });
+  }
+
+  const removed = removeDay(state.plan, date);
+  if (!removed.ok) {
+    return removed;
+  }
+  return ok({ ...state, plan: removed.value });
+}
+
+export function placeDish(
+  state: PlanningState,
+  dishId: DishId,
+  date: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  return assignDish(state, dishId, date);
+}
+
+export function unplaceDish(
+  state: PlanningState,
+  dishId: DishId,
+): Result<PlanningState, AssignmentError> {
+  return updatePlan(state, (plan) => unassignDish(plan, dishId));
+}
+
+function updatePlan(
+  state: PlanningState,
+  change: (plan: Plan) => Plan,
+): Result<PlanningState, AssignmentError> {
+  if (state.plan === null) {
+    return err({ code: 'noPlan' });
+  }
+  return ok({ ...state, plan: change(state.plan) });
 }
