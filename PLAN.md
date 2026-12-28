@@ -115,7 +115,7 @@ storage, as the title is the only required field.
 ## Phase 2 - Import / export
 
 ### 2.1 Export serializer
-- [ ] Pure function converting the catalogue into the JSON export format (version 1,
+- [x] Pure function converting the catalogue into the JSON export format (version 1,
   category names instead of ids) as described in the README. Unit tests.
 
 ### 2.2 Import parser
