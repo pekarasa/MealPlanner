@@ -84,6 +84,18 @@ No app store, no native build and no developer account are required.
 
 No database and no backend are needed: with roughly 50–100 dishes, the data fits easily into `localStorage`. All data stays on the device.
 
+## Code quality
+
+All code in this project must follow **Clean Code** principles:
+
+- Meaningful, intention-revealing names for variables, functions, components and types
+- Small functions that do one thing, with a single level of abstraction
+- No duplicated logic (DRY); shared behaviour is extracted into reusable functions or hooks
+- Comments only where the code cannot explain itself; no commented-out code
+- Consistent formatting and style across the codebase
+- Errors are handled explicitly and meaningfully, not silently ignored
+- Code is covered by tests (Vitest, Testing Library) and kept easy to read, change and extend
+
 ## Roadmap
 
 1. **Foundation**: project setup (Vite, React, TypeScript, PWA), data model, dish CRUD, categories
