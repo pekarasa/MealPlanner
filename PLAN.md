@@ -133,7 +133,7 @@ storage, as the title is the only required field.
 ## Phase 3 - Planning workflow
 
 ### 3.1 Plan domain model
-- [ ] Types for `PlanningSession` (selected suggestions, phase), `Plan` (start date, days),
+- [x] Types for `PlanningSession` (selected suggestions, phase), `Plan` (start date, days),
   `PlanDay` (date, up to two entries) and `PlanEntry` (dish or leftover referencing a dish).
   Unit tests for invariants (max two entries per day).
 
