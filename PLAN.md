@@ -94,7 +94,7 @@ storage, as the title is the only required field.
   repository). Hook tests.
 
 ### 1.10 App shell and navigation
-- [ ] Create the app layout with a simple tab navigation (Dishes, Plan, Data) without a router
+- [x] Create the app layout with a simple tab navigation (Dishes, Plan, Data) without a router
   library, mobile-first base styles (CSS modules or plain CSS) and an error banner component.
 
 ### 1.11 Dish list

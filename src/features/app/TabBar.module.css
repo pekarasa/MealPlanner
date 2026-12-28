@@ -1,0 +1,28 @@
+.tabBar {
+  display: flex;
+  border-bottom: 1px solid #c8d6c9;
+  background: #ffffff;
+}
+
+.tab {
+  flex: 1;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  color: #33463a;
+  cursor: pointer;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #2e7d32;
+  outline-offset: -2px;
+}
+
+.active {
+  border-bottom-color: #2e7d32;
+  font-weight: 600;
+  color: #1b5e20;
+}
