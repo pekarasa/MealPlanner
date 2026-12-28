@@ -142,7 +142,7 @@ storage, as the title is the only required field.
   and a `usePlanning` hook. Tests.
 
 ### 3.3 Phase 1 logic - pick suggestions
-- [ ] Pure functions to select/deselect dishes as suggestions, grouped per category. Unit tests.
+- [x] Pure functions to select/deselect dishes as suggestions, grouped per category. Unit tests.
 
 ### 3.4 Phase 1 UI
 - [ ] Per category a list of dishes to pick suggestions from; counter of picked dishes.
