@@ -11,7 +11,7 @@ import {
 import { err, ok, type Result } from '../shared/result';
 import type { StorageError } from './storageError';
 
-export const CATALOGUE_SCHEMA_VERSION = 1;
+const CATALOGUE_SCHEMA_VERSION = 1;
 
 export function toCatalogueRecord(catalogue: Catalogue): JsonObject {
   return {

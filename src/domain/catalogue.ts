@@ -19,7 +19,7 @@ export interface Catalogue {
   readonly dishes: readonly Dish[];
 }
 
-export const DEFAULT_CATEGORY_NAMES: readonly string[] = ['Potatoes', 'Pasta', 'Rice'];
+const DEFAULT_CATEGORY_NAMES: readonly string[] = ['Potatoes', 'Pasta', 'Rice'];
 
 export function createDefaultCatalogue(generate: IdGenerator): Catalogue {
   return {

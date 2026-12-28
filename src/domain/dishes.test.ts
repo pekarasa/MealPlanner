@@ -189,3 +189,19 @@ describe('removeDish', () => {
     expect(result).toEqual({ ok: false, error: { code: 'dishNotFound', dishId: missing } });
   });
 });
+
+describe('updateDish with several dishes', () => {
+  it('changes only the dish that is updated', () => {
+    const generate = sequentialIds();
+    let catalogue = addOne(catalogueWithCategories(), { title: 'Gnocchi' }, generate);
+    catalogue = addOne(catalogue, { title: 'Reis' }, generate);
+    const reisId = catalogue.dishes[1].id;
+
+    const result = updateDish(catalogue, reisId, draft({ title: 'Curry' }));
+
+    expect(result.ok && result.value.dishes.map((dish) => dish.title)).toEqual([
+      'Gnocchi',
+      'Curry',
+    ]);
+  });
+});

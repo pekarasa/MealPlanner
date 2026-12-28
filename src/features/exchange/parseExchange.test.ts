@@ -144,3 +144,34 @@ describe('parseExchangeDocument', () => {
     });
   });
 });
+
+describe('parseExchangeDocument dish details', () => {
+  it('rejects a dish that is not an object', () => {
+    expect(parseJson({ ...VALID_DOCUMENT, dishes: ['Gnocchi'] })).toEqual({
+      ok: false,
+      error: { code: 'invalidField', path: 'dishes[0]', problem: 'must be an object' },
+    });
+  });
+
+  it('rejects dish categories that are not a list', () => {
+    const dishes = [{ ...VALID_DOCUMENT.dishes[0], categories: 'Potatoes' }];
+
+    expect(parseJson({ ...VALID_DOCUMENT, dishes })).toEqual({
+      ok: false,
+      error: { code: 'invalidField', path: 'dishes[0].categories', problem: 'must be a list' },
+    });
+  });
+
+  it('rejects a variant that is neither text nor null', () => {
+    const dishes = [{ ...VALID_DOCUMENT.dishes[0], variant: false }];
+
+    expect(parseJson({ ...VALID_DOCUMENT, dishes })).toEqual({
+      ok: false,
+      error: {
+        code: 'invalidField',
+        path: 'dishes[0].variant',
+        problem: 'must be a text or null',
+      },
+    });
+  });
+});

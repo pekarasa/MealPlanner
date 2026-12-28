@@ -42,4 +42,15 @@ describe('TabBar', () => {
     await user.keyboard('{Home}');
     expect(onSelect).toHaveBeenLastCalledWith('dishes');
   });
+
+  it('ignores keys that do not navigate between tabs', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(<TabBar activeTab="dishes" onSelect={onSelect} />);
+    screen.getByRole('tab', { name: TAB_LABELS.dishes }).focus();
+
+    await user.keyboard('a');
+
+    expect(onSelect).not.toHaveBeenCalled();
+  });
 });

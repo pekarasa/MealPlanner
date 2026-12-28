@@ -45,6 +45,18 @@ export function readDayDragData(data: unknown): IsoDate | null {
   return readDayDropData(data)?.date ?? null;
 }
 
+export function dayMoveFromDrop(
+  dragData: unknown,
+  dropData: unknown,
+): { readonly fromDate: IsoDate; readonly toDate: IsoDate } | null {
+  const fromDate = readDayDragData(dragData);
+  const toDate = readDayDragData(dropData);
+  if (fromDate === null || toDate === null || fromDate === toDate) {
+    return null;
+  }
+  return { fromDate, toDate };
+}
+
 function readDayDropData(data: unknown): DayDropData | null {
   if (!isObject(data) || data.kind !== 'day' || !isString(data.date)) {
     return null;

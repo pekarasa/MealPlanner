@@ -295,3 +295,25 @@ describe('discarding suggestions', () => {
     expect(discardUnassignedSuggestions(stateWith(null)).session.suggestedDishIds).toEqual([]);
   });
 });
+
+describe('leftover edge cases', () => {
+  it('offers no candidates for a day that is not part of the plan', () => {
+    expect(leftoverCandidates(planWithDays(1), TUESDAY)).toEqual([]);
+  });
+
+  it('rejects a leftover while there is no plan', () => {
+    expect(addLeftover(stateWith(null), D1, TUESDAY)).toEqual({
+      ok: false,
+      error: { code: 'noPlan' },
+    });
+  });
+
+  it('rejects a leftover on a day that is not part of the plan', () => {
+    const state = assigned(assignDish(stateWith(planWithDays(1)), D1, MONDAY));
+
+    expect(addLeftover(state, D1, WEDNESDAY)).toEqual({
+      ok: false,
+      error: { code: 'dayNotFound', date: WEDNESDAY },
+    });
+  });
+});

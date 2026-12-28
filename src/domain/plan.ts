@@ -2,7 +2,7 @@ import { err, ok, type Result } from '../shared/result';
 import { addDays, type IsoDate } from './dates';
 import type { DishId } from './ids';
 
-export const MAX_ENTRIES_PER_DAY = 2;
+const MAX_ENTRIES_PER_DAY = 2;
 
 export const PLANNING_PHASES: readonly PlanningPhase[] = [1, 2, 3, 4];
 

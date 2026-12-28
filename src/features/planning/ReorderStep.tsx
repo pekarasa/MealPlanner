@@ -8,7 +8,7 @@ import type { PlanDay, PlanningState } from '../../domain/plan';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import type { Result } from '../../shared/result';
 import { dishTitle } from './dishTitle';
-import { readDayDragData } from './dragDrop';
+import { dayMoveFromDrop } from './dragDrop';
 import { movePlanDayContents, swapPlanDays } from './planningActions';
 import { describePlanningError, dayLabel, PLANNING_TEXT } from './messages';
 import type { PlanningController } from './usePlanning';
@@ -34,12 +34,10 @@ export function ReorderStep({ catalogue, planning }: ReorderStepProps) {
   }
 
   function handleDragEnd(event: DragEndEvent) {
-    const fromDate = readDayDragData(event.active.data.current);
-    const toDate = readDayDragData(event.over?.data.current);
-    if (fromDate === null || toDate === null || fromDate === toDate) {
-      return;
+    const move = dayMoveFromDrop(event.active.data.current, event.over?.data.current);
+    if (move !== null) {
+      run((state) => movePlanDayContents(state, move.fromDate, move.toDate));
     }
-    run((state) => movePlanDayContents(state, fromDate, toDate));
   }
 
   return (

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ok, type Result } from '../../shared/result';
@@ -183,5 +183,14 @@ describe('DataSection example data', () => {
       'Added 0 dishes and 0 categories. Skipped 5 dishes that already exist.',
     );
     expect(screen.getByLabelText('dish count')).toHaveTextContent('5');
+  });
+
+  it('does nothing when the file picker is closed without a file', () => {
+    render(<Harness storage={ok(createMemoryStore())} />);
+
+    fireEvent.change(screen.getByLabelText(EXCHANGE_TEXT.importLabel), { target: { files: [] } });
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

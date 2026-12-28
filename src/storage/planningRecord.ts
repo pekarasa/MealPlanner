@@ -14,7 +14,7 @@ import { isObject, isString, isStringArray, parseArray, type JsonObject } from '
 import { err, ok, type Result } from '../shared/result';
 import type { StorageError } from './storageError';
 
-export const PLANNING_SCHEMA_VERSION = 1;
+const PLANNING_SCHEMA_VERSION = 1;
 
 export function toPlanningRecord(state: PlanningState): JsonObject {
   return {

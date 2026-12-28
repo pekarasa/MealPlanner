@@ -6,7 +6,7 @@ import type { PlanningPhase } from '../../domain/plan';
 import { describeStorageError } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
 
-export const STEP_LABELS: Record<PlanningPhase, string> = {
+const STEP_LABELS: Record<PlanningPhase, string> = {
   1: 'Pick',
   2: 'Place',
   3: 'Discard',
