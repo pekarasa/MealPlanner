@@ -165,7 +165,7 @@ storage, as the title is the only required field.
   Unit and component tests.
 
 ### 3.9 Phase 3 - discard remaining suggestions
-- [ ] Show unassigned suggestions and discard them (all or individually). Tests.
+- [x] Show unassigned suggestions and discard them (all or individually). Tests.
 
 ### 3.10 Phase 4 logic - swap and reorder days
 - [ ] Pure functions to swap two days' entries and move a day's entries to another position

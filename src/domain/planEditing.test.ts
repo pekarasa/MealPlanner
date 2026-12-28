@@ -6,6 +6,8 @@ import {
   addLeftover,
   assignDish,
   changeStartDate,
+  discardSuggestion,
+  discardUnassignedSuggestions,
   leftoverCandidates,
   removeDay,
   removeLeftover,
@@ -264,5 +266,32 @@ describe('leftovers', () => {
     const result = removeDay(state.plan ?? planWithDays(0), MONDAY);
 
     expect(result.ok && result.value.days.flatMap((day) => day.entries)).toEqual([]);
+  });
+});
+
+describe('discarding suggestions', () => {
+  it('discards a dish that is not placed', () => {
+    const result = discardSuggestion(stateWith(planWithDays(1)), D2);
+
+    expect(result.ok && result.value.session.suggestedDishIds).toEqual([D1, D3]);
+  });
+
+  it('does not discard a dish that is placed on a day', () => {
+    const state = assigned(assignDish(stateWith(planWithDays(1)), D1, MONDAY));
+
+    expect(discardSuggestion(state, D1)).toEqual({
+      ok: false,
+      error: { code: 'dishAlreadyAssigned', dishId: D1 },
+    });
+  });
+
+  it('discards all dishes that are not placed and keeps the placed ones', () => {
+    const state = assigned(assignDish(stateWith(planWithDays(1)), D2, MONDAY));
+
+    expect(discardUnassignedSuggestions(state).session.suggestedDishIds).toEqual([D2]);
+  });
+
+  it('discards every suggestion when there is no plan', () => {
+    expect(discardUnassignedSuggestions(stateWith(null)).session.suggestedDishIds).toEqual([]);
   });
 });

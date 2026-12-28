@@ -128,6 +128,33 @@ export function removeLeftover(plan: Plan, date: IsoDate, dishId: DishId): Plan 
   return { ...plan, days };
 }
 
+export function discardSuggestion(
+  state: PlanningState,
+  dishId: DishId,
+): Result<PlanningState, AssignmentError> {
+  if (state.plan !== null && isAssigned(state.plan, dishId)) {
+    return err({ code: 'dishAlreadyAssigned', dishId });
+  }
+  return ok({
+    ...state,
+    session: {
+      ...state.session,
+      suggestedDishIds: state.session.suggestedDishIds.filter((id) => id !== dishId),
+    },
+  });
+}
+
+export function discardUnassignedSuggestions(state: PlanningState): PlanningState {
+  const unplaced = unassignedSuggestions(state);
+  return {
+    ...state,
+    session: {
+      ...state.session,
+      suggestedDishIds: state.session.suggestedDishIds.filter((id) => !unplaced.includes(id)),
+    },
+  };
+}
+
 export function unassignedSuggestions(state: PlanningState): DishId[] {
   const plan = state.plan;
   return state.session.suggestedDishIds.filter(
