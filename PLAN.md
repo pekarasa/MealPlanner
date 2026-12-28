@@ -65,7 +65,7 @@ storage, as the title is the only required field.
   From now on the quality gate applies.
 
 ### 1.4 PWA basics
-- [ ] Add `vite-plugin-pwa` with manifest (name, short name, theme colour, display `standalone`),
+- [x] Add `vite-plugin-pwa` with manifest (name, short name, theme colour, display `standalone`),
   auto-updating service worker and app icons (192, 512, maskable, Apple touch icon).
   Done when the build output contains `manifest.webmanifest` and a service worker.
 
