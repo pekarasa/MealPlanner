@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { err, ok } from '../../shared/result';
 import { PlanImagePreview, type PlanImageRenderer } from './PlanImagePreview';
@@ -50,5 +51,69 @@ describe('PlanImagePreview', () => {
     unmount();
 
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:preview');
+  });
+});
+
+describe('PlanImagePreview sharing', () => {
+  function stubNavigatorShare(
+    share: ((data: ShareData) => Promise<void>) | undefined,
+    canShare: () => boolean,
+  ) {
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true, writable: true });
+    Object.defineProperty(navigator, 'canShare', {
+      value: canShare,
+      configurable: true,
+      writable: true,
+    });
+  }
+
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'share');
+    Reflect.deleteProperty(navigator, 'canShare');
+  });
+
+  it('offers to share the image once it is ready', async () => {
+    stubObjectUrls();
+    render(<PlanImagePreview days={DAYS} render={succeeding} />);
+
+    expect(await screen.findByRole('button', { name: SHARE_TEXT.shareButton })).toBeInTheDocument();
+  });
+
+  it('shares the image through the Web Share API', async () => {
+    stubObjectUrls();
+    const share = vi.fn<(data: ShareData) => Promise<void>>(async () => undefined);
+    stubNavigatorShare(share, () => true);
+    render(<PlanImagePreview days={DAYS} render={succeeding} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: SHARE_TEXT.shareButton }));
+
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('tells the user when the image was downloaded instead', async () => {
+    stubObjectUrls();
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    stubNavigatorShare(undefined, () => false);
+    render(<PlanImagePreview days={DAYS} render={succeeding} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: SHARE_TEXT.shareButton }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent(SHARE_TEXT.downloaded);
+  });
+
+  it('reports a share that failed', async () => {
+    stubObjectUrls();
+    stubNavigatorShare(
+      async () => {
+        throw new Error('NotAllowedError');
+      },
+      () => true,
+    );
+    render(<PlanImagePreview days={DAYS} render={succeeding} />);
+
+    await userEvent.click(await screen.findByRole('button', { name: SHARE_TEXT.shareButton }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(SHARE_TEXT.shareFailed);
   });
 });

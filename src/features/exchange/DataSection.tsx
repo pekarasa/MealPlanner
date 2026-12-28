@@ -7,7 +7,7 @@ import { mergeExchangeDocument, type MergeError, type MergeOutcome } from './mer
 import { parseExchangeDocument } from './parseExchange';
 import { EXAMPLE_DOCUMENT } from './exampleDocument';
 import { exportCatalogue } from './exportCatalogue';
-import { downloadTextFile } from './downloadTextFile';
+import { downloadTextFile } from '../../shared/download';
 import {
   describeImportError,
   describeImportSummary,

@@ -193,7 +193,7 @@ storage, as the title is the only required field.
   high-DPI support; preview in the overview. Tests with a mocked canvas.
 
 ### 4.3 Sharing
-- [ ] Share the PNG via the Web Share API (`navigator.canShare({ files })`), fallback to
+- [x] Share the PNG via the Web Share API (`navigator.canShare({ files })`), fallback to
   download; handle user cancellation and errors explicitly. Tests with mocked `navigator`.
 
 ## Phase 5 - Deployment
