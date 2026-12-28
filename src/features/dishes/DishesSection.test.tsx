@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ok } from '../../shared/result';
 import { useCatalogue } from '../catalogue/useCatalogue';
 import { createMemoryStore } from '../../test/memoryStore';
+import { CATEGORY_TEXT } from '../categories/messages';
 import { DishesSection } from './DishesSection';
 import { DISH_TEXT } from './messages';
 
@@ -86,6 +87,22 @@ describe('DishesSection', () => {
     expect(
       screen.queryByRole('heading', { name: DISH_TEXT.editDishHeading }),
     ).not.toBeInTheDocument();
+  });
+
+  it('keeps dishes when their category is deleted', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.addDish }));
+    await user.type(screen.getByLabelText(DISH_TEXT.titleLabel), 'Gnocchi');
+    await user.click(screen.getByRole('checkbox', { name: 'Pasta' }));
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.save }));
+
+    await user.click(screen.getByRole('button', { name: 'Delete Pasta' }));
+    await user.click(screen.getByRole('button', { name: CATEGORY_TEXT.deleteConfirm }));
+
+    expect(screen.queryByRole('region', { name: 'Pasta' })).not.toBeInTheDocument();
+    const uncategorised = screen.getByRole('region', { name: DISH_TEXT.uncategorisedGroup });
+    expect(within(uncategorised).getByText('Gnocchi')).toBeInTheDocument();
   });
 
   it('closes the form without saving when cancel is clicked', async () => {

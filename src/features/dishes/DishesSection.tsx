@@ -3,6 +3,7 @@ import type { DishDraft } from '../../domain/dishes';
 import type { DishId } from '../../domain/ids';
 import type { CatalogueController, CatalogueError } from '../catalogue/useCatalogue';
 import { ok, type Result } from '../../shared/result';
+import { CategoryManager } from '../categories/CategoryManager';
 import { DishForm } from './DishForm';
 import { DishList } from './DishList';
 import { DISH_TEXT } from './messages';
@@ -75,6 +76,8 @@ export function DishesSection({ controller }: DishesSectionProps) {
       )}
 
       <DishList catalogue={catalogue} onEdit={(dishId) => setEditor({ kind: 'edit', dishId })} />
+
+      <CategoryManager controller={controller} />
     </div>
   );
 }

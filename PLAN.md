@@ -109,7 +109,7 @@ storage, as the title is the only required field.
 - [x] Delete a dish after a confirmation dialog. Component tests.
 
 ### 1.14 Category management
-- [ ] UI to create, rename and delete categories (delete with confirmation, hint that dishes
+- [x] UI to create, rename and delete categories (delete with confirmation, hint that dishes
   are kept). Component tests.
 
 ## Phase 2 - Import / export

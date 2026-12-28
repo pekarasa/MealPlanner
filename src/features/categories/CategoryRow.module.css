@@ -1,0 +1,49 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #e3ebe4;
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.renameForm {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.renameForm input {
+  flex: 1 1 160px;
+  padding: 0.5rem;
+  border: 1px solid #9bb09d;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.row button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1b5e20;
+  font: inherit;
+  cursor: pointer;
+}
+
+.row .danger {
+  border-color: #b71c1c;
+  color: #b71c1c;
+}
