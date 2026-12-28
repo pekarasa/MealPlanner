@@ -71,6 +71,23 @@ describe('DishesSection', () => {
     expect(screen.queryByRole('button', { name: DISH_TEXT.addDish })).not.toBeInTheDocument();
   });
 
+  it('deletes a dish after confirmation and removes it from the list', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await addDish(user, 'Gnocchi');
+    await addDish(user, 'Rotkraut');
+
+    await user.click(screen.getByRole('button', { name: 'Edit Gnocchi' }));
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.delete }));
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.deleteConfirm }));
+
+    expect(screen.queryByText('Gnocchi')).not.toBeInTheDocument();
+    expect(screen.getByText('Rotkraut')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: DISH_TEXT.editDishHeading }),
+    ).not.toBeInTheDocument();
+  });
+
   it('closes the form without saving when cancel is clicked', async () => {
     const user = userEvent.setup();
     render(<Harness />);

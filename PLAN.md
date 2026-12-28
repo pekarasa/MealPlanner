@@ -106,7 +106,7 @@ storage, as the title is the only required field.
   source, variant) with validation messages. Component tests.
 
 ### 1.13 Delete dish
-- [ ] Delete a dish after a confirmation dialog. Component tests.
+- [x] Delete a dish after a confirmation dialog. Component tests.
 
 ### 1.14 Category management
 - [ ] UI to create, rename and delete categories (delete with confirmation, hint that dishes

@@ -13,6 +13,10 @@ export const DISH_TEXT = {
   variantLabel: 'Variant',
   save: 'Save',
   cancel: 'Cancel',
+  delete: 'Delete dish',
+  deleteConfirmTitle: 'Delete this dish?',
+  deleteConfirmMessage: 'The dish is removed from the catalogue. This cannot be undone.',
+  deleteConfirm: 'Delete',
 } as const;
 
 export function editDishLabel(title: string): string {

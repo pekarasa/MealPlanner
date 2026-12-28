@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { DishDraft } from '../../domain/dishes';
 import type { DishId } from '../../domain/ids';
 import type { CatalogueController, CatalogueError } from '../catalogue/useCatalogue';
-import type { Result } from '../../shared/result';
+import { ok, type Result } from '../../shared/result';
 import { DishForm } from './DishForm';
 import { DishList } from './DishList';
 import { DISH_TEXT } from './messages';
@@ -35,6 +35,17 @@ export function DishesSection({ controller }: DishesSectionProps) {
     return result;
   }
 
+  function remove(): Result<void, CatalogueError> {
+    if (editor?.kind !== 'edit') {
+      return ok(undefined);
+    }
+    const result = controller.removeDish(editor.dishId);
+    if (result.ok) {
+      setEditor(null);
+    }
+    return result;
+  }
+
   return (
     <div className={styles.section}>
       {!isEditorVisible && (
@@ -57,6 +68,7 @@ export function DishesSection({ controller }: DishesSectionProps) {
             categories={catalogue.categories}
             dish={editedDish}
             onSubmit={save}
+            onDelete={editedDish === undefined ? undefined : remove}
             onCancel={() => setEditor(null)}
           />
         </section>

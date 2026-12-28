@@ -69,3 +69,19 @@
   background: #2e7d32;
   color: #ffffff;
 }
+
+.deleteArea {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e3ebe4;
+}
+
+.danger {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #b71c1c;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #b71c1c;
+  font: inherit;
+  cursor: pointer;
+}

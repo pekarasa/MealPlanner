@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { Category, Dish } from '../../domain/catalogue';
@@ -95,6 +95,71 @@ describe('DishForm', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.writeFailed);
     expect(screen.getByLabelText(DISH_TEXT.titleLabel)).toHaveAttribute('aria-invalid', 'false');
+  });
+
+  it('offers deletion only for an existing dish', () => {
+    render(<DishForm categories={CATEGORIES} onSubmit={vi.fn()} onCancel={vi.fn()} />);
+
+    expect(screen.queryByRole('button', { name: DISH_TEXT.delete })).not.toBeInTheDocument();
+  });
+
+  it('deletes the dish after confirmation', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn(() => ok(undefined));
+    render(
+      <DishForm
+        categories={CATEGORIES}
+        dish={EXISTING_DISH}
+        onSubmit={vi.fn()}
+        onDelete={onDelete}
+        onCancel={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.delete }));
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.deleteConfirm }));
+
+    expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not delete when the confirmation is cancelled', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn(() => ok(undefined));
+    render(
+      <DishForm
+        categories={CATEGORIES}
+        dish={EXISTING_DISH}
+        onSubmit={vi.fn()}
+        onDelete={onDelete}
+        onCancel={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.delete }));
+    const dialog = screen.getByRole('alertdialog');
+    await user.click(within(dialog).getByRole('button', { name: DISH_TEXT.cancel }));
+
+    expect(onDelete).not.toHaveBeenCalled();
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('shows a deletion error as a form alert', async () => {
+    const user = userEvent.setup();
+    const onDelete = vi.fn(() => err({ code: 'dishNotFound' as const, dishId: EXISTING_DISH.id }));
+    render(
+      <DishForm
+        categories={CATEGORIES}
+        dish={EXISTING_DISH}
+        onSubmit={vi.fn()}
+        onDelete={onDelete}
+        onCancel={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.delete }));
+    await user.click(screen.getByRole('button', { name: DISH_TEXT.deleteConfirm }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('This dish no longer exists.');
   });
 
   it('calls onCancel when cancel is clicked', async () => {
