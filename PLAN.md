@@ -1,0 +1,223 @@
+# MealPlanner - Implementation Plan
+
+This plan breaks the roadmap from [README.md](README.md) into small, self-contained steps.
+Work can be stopped after any step and resumed at any time.
+
+## How to continue
+
+When asked "Lies den Plan und mach weiter" (read the plan and continue):
+
+1. Read this file and [README.md](README.md) (features, technology, Clean Code rules).
+2. Run `git --no-pager log --oneline -5` and `git --no-pager status` to verify the last finished step.
+   - If git reports "dubious ownership", run every git command with `-c safe.directory="$PWD"`.
+   - If there are uncommitted changes, they belong to the first open step: review, finish and commit them.
+3. Pick the **first unchecked step** (`- [ ]`) below. Do exactly one step at a time.
+4. Implement the step, including tests where the step mentions them.
+5. Run the quality gate (from step 1.3 on): `npm run lint`, `npm run test -- --run`, `npm run build`.
+   All must pass before committing.
+6. Tick the checkbox of the step (`- [x]`) in this file.
+7. Stage all changes (code + this file) and commit according to the commit rules below.
+8. Continue with the next step, or stop if asked to.
+
+## Commit rules
+
+- One commit per step; the ticked checkbox in `PLAN.md` is part of that commit.
+- Generate the message exclusively from the staged changes (`git --no-pager diff --staged`).
+- Conventional Commits format: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`, `test:`, `style:`.
+- First line: imperative mood, lowercase type, max 50-72 characters, no trailing period.
+- Always add a body after a blank line with a `Reason:` explaining why the commit was made.
+
+Example:
+
+```
+feat: add dish validation to catalogue
+
+Reason: Dishes without a title must be rejected before they reach
+storage, as the title is the only required field.
+```
+
+## General conventions
+
+- Source code lives in `src/`, grouped by feature: `src/domain`, `src/storage`, `src/features/<feature>`, `src/shared`.
+- Domain logic is pure TypeScript (no React) and unit-tested with Vitest.
+- Components are tested with Testing Library (user-visible behaviour, not implementation details).
+- Always use braces for control statements; ASCII only outside string literals.
+- UI texts in English (as the README); keep them in one place per feature so they are easy to translate later.
+
+---
+
+## Phase 1 - Foundation
+
+### 1.1 Project scaffold
+- [ ] Initialise a Vite + React + TypeScript project in the repository root
+  (`package.json`, `tsconfig*.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`).
+  Add `.gitignore` (node_modules, dist, coverage, caches) and `.editorconfig`.
+  Remove stale, untracked `node_modules` before `npm install`.
+  Done when `npm run dev` and `npm run build` work.
+
+### 1.2 Linting and formatting
+- [ ] Add ESLint (TypeScript + React hooks rules) and Prettier with npm scripts `lint` and `format`.
+  Format the existing code. Done when `npm run lint` passes.
+
+### 1.3 Test setup
+- [ ] Add Vitest, jsdom, Testing Library (`@testing-library/react`, `user-event`, `jest-dom`),
+  a setup file and the scripts `test` and `test:coverage`. Add a smoke test rendering `App`.
+  From now on the quality gate applies.
+
+### 1.4 PWA basics
+- [ ] Add `vite-plugin-pwa` with manifest (name, short name, theme colour, display `standalone`),
+  auto-updating service worker and app icons (192, 512, maskable, Apple touch icon).
+  Done when the build output contains `manifest.webmanifest` and a service worker.
+
+### 1.5 Domain types
+- [ ] Define domain types in `src/domain`: `DishId`, `Dish` (title, categoryIds, ingredients,
+  source, variant), `Category` (id, name), `Catalogue` (categories, dishes), and an id generator.
+  Default categories: Potatoes, Pasta, Rice.
+
+### 1.6 Dish operations
+- [ ] Implement pure functions `addDish`, `updateDish`, `removeDish` with validation
+  (title required and trimmed; ingredients normalised; empty optional fields become `null`).
+  Return explicit results/errors instead of throwing for user errors. Unit tests.
+
+### 1.7 Category operations
+- [ ] Implement pure functions `createCategory`, `renameCategory`, `deleteCategory`
+  (names unique case-insensitively, not empty; deleting removes the category from all dishes
+  but keeps the dishes). Unit tests.
+
+### 1.8 Local storage repository
+- [ ] Implement a versioned `localStorage` repository (`loadCatalogue`, `saveCatalogue`)
+  with a schema version, defaults on first start and explicit handling of corrupt or
+  unavailable storage (reported to the caller, never silently ignored). Unit tests.
+
+### 1.9 Catalogue state hook
+- [ ] Implement `useCatalogue` (reducer around the domain functions + persistence via the
+  repository). Hook tests.
+
+### 1.10 App shell and navigation
+- [ ] Create the app layout with a simple tab navigation (Dishes, Plan, Data) without a router
+  library, mobile-first base styles (CSS modules or plain CSS) and an error banner component.
+
+### 1.11 Dish list
+- [ ] Show all dishes grouped by category (dishes without category in "Uncategorised"),
+  with an empty state. Component tests.
+
+### 1.12 Dish form
+- [ ] Add a form to create and edit dishes (title, category multi-select, ingredients,
+  source, variant) with validation messages. Component tests.
+
+### 1.13 Delete dish
+- [ ] Delete a dish after a confirmation dialog. Component tests.
+
+### 1.14 Category management
+- [ ] UI to create, rename and delete categories (delete with confirmation, hint that dishes
+  are kept). Component tests.
+
+## Phase 2 - Import / export
+
+### 2.1 Export serializer
+- [ ] Pure function converting the catalogue into the JSON export format (version 1,
+  category names instead of ids) as described in the README. Unit tests.
+
+### 2.2 Import parser
+- [ ] Pure function validating and parsing export JSON (version check, required fields,
+  type checks) with clear error messages. Unit tests incl. invalid input.
+
+### 2.3 Import merge
+- [ ] Merge imported data into the existing catalogue (create missing categories, skip
+  duplicates by title case-insensitively) and return a summary (added / skipped). Unit tests.
+
+### 2.4 Import / export UI
+- [ ] "Data" tab: export as downloadable `.json` file, import via file picker, show the
+  summary or errors. Optional button to load the README example data. Component tests.
+
+## Phase 3 - Planning workflow
+
+### 3.1 Plan domain model
+- [ ] Types for `PlanningSession` (selected suggestions, phase), `Plan` (start date, days),
+  `PlanDay` (date, up to two entries) and `PlanEntry` (dish or leftover referencing a dish).
+  Unit tests for invariants (max two entries per day).
+
+### 3.2 Plan storage
+- [ ] Persist the current planning session/plan in `localStorage` (versioned, like 1.8)
+  and a `usePlanning` hook. Tests.
+
+### 3.3 Phase 1 logic - pick suggestions
+- [ ] Pure functions to select/deselect dishes as suggestions, grouped per category. Unit tests.
+
+### 3.4 Phase 1 UI
+- [ ] Per category a list of dishes to pick suggestions from; counter of picked dishes.
+  Component tests.
+
+### 3.5 Phase 2 logic - assign to days
+- [ ] Choose start date, add/remove days (flexible period), assign suggestions to a day
+  (one or two dishes), unassign. Weekday names derived from dates. Unit tests.
+
+### 3.6 Phase 2 UI
+- [ ] Day list with assignment via tap (select suggestion, then day) as accessible baseline.
+  Component tests.
+
+### 3.7 Drag and drop assignment
+- [ ] Add `@dnd-kit/core` drag and drop from suggestions to days (touch + pointer sensors),
+  keeping the tap-based assignment. Tests for the drop handler logic.
+
+### 3.8 Leftovers
+- [ ] Add "Rest" entries on later days referencing a dish of an earlier day; logic + UI.
+  Unit and component tests.
+
+### 3.9 Phase 3 - discard remaining suggestions
+- [ ] Show unassigned suggestions and discard them (all or individually). Tests.
+
+### 3.10 Phase 4 logic - swap and reorder days
+- [ ] Pure functions to swap two days' entries and move a day's entries to another position
+  while dates stay in order. Unit tests.
+
+### 3.11 Phase 4 UI
+- [ ] Reorder days via drag and drop (`@dnd-kit/sortable`) and swap via buttons. Tests.
+
+### 3.12 Wizard navigation
+- [ ] Step indicator and back/next navigation across the four phases, start new plan
+  (with confirmation if a plan exists). Component tests.
+
+### 3.13 Compact overview
+- [ ] Read-only compact overview of the finished plan (weekday, date, dishes, leftovers).
+  Component tests.
+
+## Phase 4 - Plan image and sharing
+
+### 4.1 Image layout
+- [ ] Pure function computing the image layout (lines, text positions, sizes) from a plan,
+  including text wrapping via an injected text-measure function. Unit tests.
+
+### 4.2 Canvas rendering
+- [ ] Draw the layout onto a canvas and export it as PNG blob (`canvas.toBlob`) with
+  high-DPI support; preview in the overview. Tests with a mocked canvas.
+
+### 4.3 Sharing
+- [ ] Share the PNG via the Web Share API (`navigator.canShare({ files })`), fallback to
+  download; handle user cancellation and errors explicitly. Tests with mocked `navigator`.
+
+## Phase 5 - Deployment
+
+### 5.1 GitHub Pages configuration
+- [ ] Set the Vite `base` path for GitHub Pages and verify PWA scope/start URL with it.
+
+### 5.2 GitHub Actions workflow
+- [ ] Workflow running lint, tests and build on push/PR and deploying `dist` to GitHub Pages
+  on `main`.
+
+### 5.3 README update
+- [ ] Update "Getting started" (scripts, tests, deployment, installing the PWA on Android/iPhone).
+
+## Phase 6 - Polish
+
+### 6.1 Search
+- [ ] Search dishes by title and ingredients in the catalogue and in planning phase 1. Tests.
+
+### 6.2 Dark mode
+- [ ] Dark mode following `prefers-color-scheme` with a manual toggle (persisted). Tests.
+
+### 6.3 Accessibility review
+- [ ] Check labels, focus handling, keyboard use and contrast; fix findings.
+
+### 6.4 Test coverage review
+- [ ] Run `npm run test:coverage`, close relevant gaps, remove dead code.
