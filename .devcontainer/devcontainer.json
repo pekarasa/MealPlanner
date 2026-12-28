@@ -1,0 +1,51 @@
+{
+    "name": "MealPlanner",
+    "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+    "workspaceFolder": "/workspaces/MealPlanner",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "editor.formatOnSave": true,
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.eslint": "explicit"
+                }
+            },
+            "extensions": [
+                "editorconfig.editorconfig",
+                "dbaeumer.vscode-eslint",
+                "esbenp.prettier-vscode",
+                "vitest.explorer"
+            ]
+        }
+    },
+    "forwardPorts": [5173],
+    "portsAttributes": {
+        "5173": {
+            "label": "Vite dev server",
+            "onAutoForward": "notify"
+        }
+    },
+    "mounts": [
+        "source=${localEnv:DEV_CA_BUNDLE},target=/home/node/.certs/ca-bundle.pem,type=bind,readonly"
+    ],
+    "containerEnv": {
+        "HTTP_PROXY": "http://host.docker.internal:9000",
+        "HTTPS_PROXY": "http://host.docker.internal:9000",
+        "NO_PROXY": "localhost,127.0.0.1",
+        "http_proxy": "http://host.docker.internal:9000",
+        "https_proxy": "http://host.docker.internal:9000",
+        "no_proxy": "localhost,127.0.0.1",
+        "NODE_EXTRA_CA_CERTS": "/home/node/.certs/ca-bundle.pem",
+        "SSL_CERT_FILE": "/home/node/.certs/ca-bundle.pem",
+        "REQUESTS_CA_BUNDLE": "/home/node/.certs/ca-bundle.pem",
+        "CURL_CA_BUNDLE": "/home/node/.certs/ca-bundle.pem",
+        "GIT_SSL_CAINFO": "/home/node/.certs/ca-bundle.pem"
+    },
+    "remoteEnv": {
+        "SYNAPSE_API_KEY": "${localEnv:SYNAPSE_API_KEY}",
+        "OPENCODE_SERVER_PASSWORD": "${localEnv:OPENCODE_SERVER_PASSWORD}"
+    },
+    "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
+    "remoteUser": "node"
+}
