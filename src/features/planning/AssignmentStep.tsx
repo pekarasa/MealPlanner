@@ -1,12 +1,5 @@
 import { useId, useState } from 'react';
-import {
-  DndContext,
-  PointerSensor,
-  TouchSensor,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
+import { DndContext, type DragEndEvent } from '@dnd-kit/core';
 import type { Catalogue } from '../../domain/catalogue';
 import { parseIsoDate, type IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
@@ -31,6 +24,7 @@ import {
 import { DayCard } from './DayCard';
 import { dishTitle } from './dishTitle';
 import { placementFromDrop } from './dragDrop';
+import { usePlanningSensors } from './sensors';
 import { UnplacedDish } from './UnplacedDish';
 import type { PlanningController } from './usePlanning';
 import { describePlanningError, PLANNING_TEXT } from './messages';
@@ -61,10 +55,7 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
   const [startText, setStartText] = useState(plan?.startDate ?? '');
   const [selectedDishId, setSelectedDishId] = useState<DishId | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
-  );
+  const sensors = usePlanningSensors();
 
   function run(change: PlanningChange): boolean {
     const result = planning.update(change);

@@ -4,6 +4,7 @@ import type { DishId } from './ids';
 import type { Plan, PlanDay, PlanEntry } from './plan';
 
 export type ReorderError =
+  | { readonly code: 'noPlan' }
   | { readonly code: 'dayNotFound'; readonly date: IsoDate }
   | { readonly code: 'leftoverBeforeDish'; readonly dishId: DishId; readonly date: IsoDate };
 

@@ -41,6 +41,10 @@ function readDishDragData(data: unknown): DishDragData | null {
   return { kind: 'dish', dishId: data.dishId as DishId };
 }
 
+export function readDayDragData(data: unknown): IsoDate | null {
+  return readDayDropData(data)?.date ?? null;
+}
+
 function readDayDropData(data: unknown): DayDropData | null {
   if (!isObject(data) || data.kind !== 'day' || !isString(data.date)) {
     return null;

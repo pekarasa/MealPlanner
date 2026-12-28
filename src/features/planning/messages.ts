@@ -1,5 +1,6 @@
 import { weekdayName, type IsoDate } from '../../domain/dates';
 import type { AssignmentError } from '../../domain/planEditing';
+import type { ReorderError } from '../../domain/planReordering';
 import type { SuggestionError } from '../../domain/suggestions';
 import { describeStorageError } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
@@ -38,6 +39,15 @@ export const PLANNING_TEXT = {
   addLeftover: 'Add leftover',
   addLeftoverFrom: 'Rest from',
   noPlan: 'Start planning first.',
+  leftoverBeforeDish:
+    'This change would place a leftover before its dish. Remove the leftover first.',
+  reorderHeading: 'Reorder days',
+  reorderHint:
+    'Drag a day to another day or use the swap buttons. Only the dishes move, the dates stay.',
+  reorderEmpty: 'Add days first.',
+  swapPrevious: 'Swap with previous day',
+  swapNext: 'Swap with next day',
+  moveHandle: 'Move',
 } as const;
 
 export function pickedCountLabel(count: number): string {
@@ -49,7 +59,7 @@ export function dayLabel(date: IsoDate): string {
 }
 
 export function describePlanningError(
-  error: SuggestionError | AssignmentError | StorageError,
+  error: SuggestionError | AssignmentError | ReorderError | StorageError,
 ): string {
   switch (error.code) {
     case 'dishNotFound':
@@ -66,6 +76,8 @@ export function describePlanningError(
       return PLANNING_TEXT.leftoverNotAvailable;
     case 'noPlan':
       return PLANNING_TEXT.noPlan;
+    case 'leftoverBeforeDish':
+      return PLANNING_TEXT.leftoverBeforeDish;
     case 'unavailable':
     case 'corrupt':
     case 'unsupportedVersion':

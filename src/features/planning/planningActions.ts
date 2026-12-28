@@ -13,6 +13,7 @@ import {
   type AssignmentError,
 } from '../../domain/planEditing';
 import type { Plan, PlanningState } from '../../domain/plan';
+import { moveDayEntries, swapDays, type ReorderError } from '../../domain/planReordering';
 import {
   deselectSuggestion,
   selectSuggestion,
@@ -99,6 +100,36 @@ export function unplaceLeftover(
   dishId: DishId,
 ): Result<PlanningState, AssignmentError> {
   return updatePlan(state, (plan) => removeLeftover(plan, date, dishId));
+}
+
+export function swapPlanDays(
+  state: PlanningState,
+  firstDate: IsoDate,
+  secondDate: IsoDate,
+): Result<PlanningState, ReorderError> {
+  if (state.plan === null) {
+    return err({ code: 'noPlan' });
+  }
+  const swapped = swapDays(state.plan, firstDate, secondDate);
+  if (!swapped.ok) {
+    return swapped;
+  }
+  return ok({ ...state, plan: swapped.value });
+}
+
+export function movePlanDayContents(
+  state: PlanningState,
+  fromDate: IsoDate,
+  toDate: IsoDate,
+): Result<PlanningState, ReorderError> {
+  if (state.plan === null) {
+    return err({ code: 'noPlan' });
+  }
+  const moved = moveDayEntries(state.plan, fromDate, toDate);
+  if (!moved.ok) {
+    return moved;
+  }
+  return ok({ ...state, plan: moved.value });
 }
 
 function updatePlan(

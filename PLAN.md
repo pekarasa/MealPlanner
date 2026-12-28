@@ -172,7 +172,7 @@ storage, as the title is the only required field.
   while dates stay in order. Unit tests.
 
 ### 3.11 Phase 4 UI
-- [ ] Reorder days via drag and drop (`@dnd-kit/sortable`) and swap via buttons. Tests.
+- [x] Reorder days via drag and drop (`@dnd-kit/sortable`) and swap via buttons. Tests.
 
 ### 3.12 Wizard navigation
 - [ ] Step indicator and back/next navigation across the four phases, start new plan
