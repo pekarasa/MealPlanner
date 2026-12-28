@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
 import { STORAGE_ERROR_MESSAGES } from './features/app/messages';
+import { DISH_TEXT } from './features/dishes/messages';
 import { CATALOGUE_STORAGE_KEY } from './storage/catalogueRepository';
 
 describe('App', () => {
@@ -17,6 +18,12 @@ describe('App', () => {
 
     expect(screen.getByRole('tab', { name: 'Dishes' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('heading', { level: 2, name: 'Dishes' })).toBeInTheDocument();
+  });
+
+  it('shows the empty dish list on first start', () => {
+    render(<App />);
+
+    expect(screen.getByText(DISH_TEXT.emptyState)).toBeInTheDocument();
   });
 
   it('shows the selected section when a tab is clicked', async () => {

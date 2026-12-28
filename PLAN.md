@@ -98,7 +98,7 @@ storage, as the title is the only required field.
   library, mobile-first base styles (CSS modules or plain CSS) and an error banner component.
 
 ### 1.11 Dish list
-- [ ] Show all dishes grouped by category (dishes without category in "Uncategorised"),
+- [x] Show all dishes grouped by category (dishes without category in "Uncategorised"),
   with an empty state. Component tests.
 
 ### 1.12 Dish form
