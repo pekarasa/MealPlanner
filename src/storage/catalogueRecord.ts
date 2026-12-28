@@ -1,11 +1,10 @@
 import type { Catalogue, Category, Dish } from '../domain/catalogue';
 import type { CategoryId, DishId } from '../domain/ids';
+import { isObject, isString, isStringArray, isStringOrNull, type JsonObject } from '../shared/json';
 import { err, ok, type Result } from '../shared/result';
 import type { StorageError } from './storageError';
 
 export const CATALOGUE_SCHEMA_VERSION = 1;
-
-type JsonObject = Record<string, unknown>;
 
 export function toCatalogueRecord(catalogue: Catalogue): JsonObject {
   return {
@@ -118,20 +117,4 @@ function findDanglingCategoryReference(categories: Category[], dishes: Dish[]): 
 
 function corrupt(reason: string): Result<never, StorageError> {
   return err({ code: 'corrupt', reason });
-}
-
-function isObject(value: unknown): value is JsonObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isString(value: unknown): value is string {
-  return typeof value === 'string';
-}
-
-function isStringOrNull(value: unknown): value is string | null {
-  return value === null || isString(value);
-}
-
-function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every(isString);
 }

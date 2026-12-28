@@ -119,7 +119,7 @@ storage, as the title is the only required field.
   category names instead of ids) as described in the README. Unit tests.
 
 ### 2.2 Import parser
-- [ ] Pure function validating and parsing export JSON (version check, required fields,
+- [x] Pure function validating and parsing export JSON (version check, required fields,
   type checks) with clear error messages. Unit tests incl. invalid input.
 
 ### 2.3 Import merge
