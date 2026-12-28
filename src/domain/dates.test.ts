@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, parseIsoDate, type IsoDate } from './dates';
+import { addDays, parseIsoDate, weekdayName, type IsoDate } from './dates';
 
 describe('parseIsoDate', () => {
   it('accepts a calendar date in YYYY-MM-DD format', () => {
@@ -37,5 +37,13 @@ describe('addDays', () => {
   it('moves backward and keeps the date when adding zero', () => {
     expect(addDays('2026-01-01' as IsoDate, -1)).toBe('2025-12-31');
     expect(addDays('2026-05-17' as IsoDate, 0)).toBe('2026-05-17');
+  });
+});
+
+describe('weekdayName', () => {
+  it('names the weekday of a date in English', () => {
+    expect(weekdayName('2026-12-28' as IsoDate)).toBe('Monday');
+    expect(weekdayName('2026-12-27' as IsoDate)).toBe('Sunday');
+    expect(weekdayName('2028-02-29' as IsoDate)).toBe('Tuesday');
   });
 });

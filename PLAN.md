@@ -149,7 +149,7 @@ storage, as the title is the only required field.
   Component tests.
 
 ### 3.5 Phase 2 logic - assign to days
-- [ ] Choose start date, add/remove days (flexible period), assign suggestions to a day
+- [x] Choose start date, add/remove days (flexible period), assign suggestions to a day
   (one or two dishes), unassign. Weekday names derived from dates. Unit tests.
 
 ### 3.6 Phase 2 UI
