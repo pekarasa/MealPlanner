@@ -147,6 +147,12 @@ The workflow in `.github/workflows/ci.yml` runs on every push and pull request
 (lint, tests, build). A push to `main` builds the app with the GitHub Pages base path
 and deploys it. The repository must have Pages set to "GitHub Actions" as its source.
 
+To set that source from the command line (GitHub CLI, logged in with admin rights):
+
+```bash
+scripts/enable-pages.sh
+```
+
 ### Installing the app on a phone
 
 The app works offline after the first visit and can be installed like a native app.
