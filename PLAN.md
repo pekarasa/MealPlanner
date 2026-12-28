@@ -206,7 +206,7 @@ storage, as the title is the only required field.
   on `main`.
 
 ### 5.3 README update
-- [ ] Update "Getting started" (scripts, tests, deployment, installing the PWA on Android/iPhone).
+- [x] Update "Getting started" (scripts, tests, deployment, installing the PWA on Android/iPhone).
 
 ## Phase 6 - Polish
 

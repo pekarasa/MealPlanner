@@ -107,6 +107,8 @@ All code in this project must follow **Clean Code** principles:
 
 ## Getting started
 
+Requirements: Node.js 24 (the dev container uses the same version).
+
 ```bash
 git clone https://github.com/pekarasa/MealPlanner.git
 cd MealPlanner
@@ -114,7 +116,46 @@ npm install
 npm run dev
 ```
 
-Setup instructions will be extended once the project is initialised.
+The app runs at http://localhost:5173.
+
+### Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Type-check and build the production bundle into `dist/` |
+| `npm run preview` | Serve the built `dist/` locally |
+| `npm run lint` | Run ESLint on the whole project |
+| `npm run format` | Format the project with Prettier |
+| `npm run test -- --run` | Run the unit and component tests once (Vitest) |
+| `npm run test:coverage` | Run the tests with a coverage report |
+
+### Tests
+
+Domain logic is unit tested with Vitest. Components are tested with Testing Library and
+describe what the user sees and does. Most tests use an in-memory fake instead of the
+browser's local storage. Run all checks before pushing:
+
+```bash
+npm run lint && npm run test -- --run && npm run build
+```
+
+### Deployment
+
+The app is published to GitHub Pages at `https://pekarasa.github.io/MealPlanner/`.
+The workflow in `.github/workflows/ci.yml` runs on every push and pull request
+(lint, tests, build). A push to `main` builds the app with the GitHub Pages base path
+and deploys it. The repository must have Pages set to "GitHub Actions" as its source.
+
+### Installing the app on a phone
+
+The app works offline after the first visit and can be installed like a native app.
+No app store is needed.
+
+- **Android:** Open the page in Chrome, open the menu (three dots) and choose
+  "Install app" or "Add to Home screen".
+- **iPhone:** Open the page in Safari, tap the share button and choose
+  "Add to Home Screen".
 
 ## License
 
