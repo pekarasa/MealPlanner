@@ -3,9 +3,12 @@ import type { IsoDate } from './dates';
 import type { DishId } from './ids';
 import {
   addDay,
+  addLeftover,
   assignDish,
   changeStartDate,
+  leftoverCandidates,
   removeDay,
+  removeLeftover,
   startPlan,
   unassignDish,
   unassignedSuggestions,
@@ -182,5 +185,84 @@ describe('unassignedSuggestions', () => {
     const state = assigned(assignDish(stateWith(planWithDays(1)), D2, MONDAY));
 
     expect(unassignedSuggestions(state)).toEqual([D1, D3]);
+  });
+});
+
+describe('leftovers', () => {
+  function placedOnMonday(): PlanningState {
+    return assigned(assignDish(stateWith(planWithDays(3)), D1, MONDAY));
+  }
+
+  it('offers dishes of earlier days only', () => {
+    const plan = placedOnMonday().plan ?? planWithDays(0);
+
+    expect(leftoverCandidates(plan, MONDAY)).toEqual([]);
+    expect(leftoverCandidates(plan, TUESDAY)).toEqual([D1]);
+    expect(leftoverCandidates(plan, WEDNESDAY)).toEqual([D1]);
+  });
+
+  it('adds a leftover that refers to a dish of an earlier day', () => {
+    const state = assigned(addLeftover(placedOnMonday(), D1, TUESDAY));
+
+    expect(state.plan?.days[1].entries).toEqual([{ kind: 'leftover', dishId: D1 }]);
+  });
+
+  it('does not add a leftover on the day of its dish', () => {
+    expect(addLeftover(placedOnMonday(), D1, MONDAY)).toEqual({
+      ok: false,
+      error: { code: 'leftoverNotAvailable', dishId: D1, date: MONDAY },
+    });
+  });
+
+  it('does not add a leftover for a dish that is not placed', () => {
+    expect(addLeftover(placedOnMonday(), D2, TUESDAY)).toEqual({
+      ok: false,
+      error: { code: 'leftoverNotAvailable', dishId: D2, date: TUESDAY },
+    });
+  });
+
+  it('does not add the same leftover twice to one day', () => {
+    const state = assigned(addLeftover(placedOnMonday(), D1, TUESDAY));
+
+    expect(addLeftover(state, D1, TUESDAY)).toEqual({
+      ok: false,
+      error: { code: 'leftoverNotAvailable', dishId: D1, date: TUESDAY },
+    });
+  });
+
+  it('counts a leftover towards the two entries of its day', () => {
+    let state = placedOnMonday();
+    state = assigned(assignDish(state, D2, TUESDAY));
+    state = assigned(assignDish(state, D3, TUESDAY));
+
+    expect(addLeftover(state, D1, TUESDAY)).toEqual({
+      ok: false,
+      error: { code: 'dayFull', date: TUESDAY },
+    });
+  });
+
+  it('removes only the given leftover', () => {
+    const state = assigned(addLeftover(placedOnMonday(), D1, TUESDAY));
+
+    const plan = removeLeftover(state.plan ?? planWithDays(0), TUESDAY, D1);
+
+    expect(plan.days[1].entries).toEqual([]);
+    expect(plan.days[0].entries).toEqual([{ kind: 'dish', dishId: D1 }]);
+  });
+
+  it('removes the leftovers of a dish when the dish is unassigned', () => {
+    const state = assigned(addLeftover(placedOnMonday(), D1, TUESDAY));
+
+    const plan = unassignDish(state.plan ?? planWithDays(0), D1);
+
+    expect(plan.days.flatMap((day) => day.entries)).toEqual([]);
+  });
+
+  it('removes the leftovers of a dish when the day of the dish is removed', () => {
+    const state = assigned(addLeftover(placedOnMonday(), D1, TUESDAY));
+
+    const result = removeDay(state.plan ?? planWithDays(0), MONDAY);
+
+    expect(result.ok && result.value.days.flatMap((day) => day.entries)).toEqual([]);
   });
 });

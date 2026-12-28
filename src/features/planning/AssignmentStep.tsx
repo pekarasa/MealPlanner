@@ -10,8 +10,12 @@ import {
 import type { Catalogue } from '../../domain/catalogue';
 import { parseIsoDate, type IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
-import { unassignedSuggestions, type AssignmentError } from '../../domain/planEditing';
-import type { PlanningState } from '../../domain/plan';
+import {
+  leftoverCandidates,
+  unassignedSuggestions,
+  type AssignmentError,
+} from '../../domain/planEditing';
+import type { PlanEntry, PlanningState } from '../../domain/plan';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import { ok, type Result } from '../../shared/result';
 import {
@@ -19,8 +23,10 @@ import {
   beginPlanning,
   changePlanStart,
   placeDish,
+  placeLeftover,
   removePlanDay,
   unplaceDish,
+  unplaceLeftover,
 } from './planningActions';
 import { DayCard } from './DayCard';
 import { dishTitle } from './dishTitle';
@@ -36,6 +42,16 @@ interface AssignmentStepProps {
 }
 
 type PlanningChange = (state: PlanningState) => Result<PlanningState, AssignmentError>;
+
+function removeEntry(
+  state: PlanningState,
+  entry: PlanEntry,
+  date: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  return entry.kind === 'dish'
+    ? unplaceDish(state, entry.dishId)
+    : unplaceLeftover(state, date, entry.dishId);
+}
 
 export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
   const headingId = useId();
@@ -139,8 +155,12 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
                 day={day}
                 catalogue={catalogue}
                 selectedDishId={selectedDishId}
+                leftoverCandidates={leftoverCandidates(plan, day.date)}
                 onPlaceSelected={handlePlaceSelected}
-                onRemoveEntry={(dishId) => run((current) => unplaceDish(current, dishId))}
+                onAddLeftover={(dishId) =>
+                  run((current) => placeLeftover(current, dishId, day.date))
+                }
+                onRemoveEntry={(entry) => run((current) => removeEntry(current, entry, day.date))}
                 onRemoveDay={() => run((current) => removePlanDay(current, day.date))}
               />
             ))}

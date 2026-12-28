@@ -110,6 +110,58 @@ describe('AssignmentStep days', () => {
   });
 });
 
+describe('AssignmentStep leftovers', () => {
+  it('adds a leftover from an earlier day to a later day', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
+    await startPlanWithDay(user, '2026-12-28');
+    await placeOn(user, 'Gnocchi', MONDAY);
+    await user.click(screen.getByRole('button', { name: PLANNING_TEXT.addDay }));
+
+    await user.click(
+      screen.getByRole('button', { name: `${PLANNING_TEXT.addLeftover} Gnocchi on ${TUESDAY}` }),
+    );
+
+    expect(
+      within(dayCard(TUESDAY)).getByText(`${PLANNING_TEXT.leftover}: Gnocchi`),
+    ).toBeInTheDocument();
+    expect(
+      within(dayCard(MONDAY)).queryByText(`${PLANNING_TEXT.leftover}: Gnocchi`),
+    ).not.toBeInTheDocument();
+  });
+
+  it('offers no leftovers on the day of the dish or before it', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
+    await startPlanWithDay(user, '2026-12-28');
+    await placeOn(user, 'Gnocchi', MONDAY);
+
+    expect(screen.queryByText(PLANNING_TEXT.addLeftoverFrom)).not.toBeInTheDocument();
+  });
+
+  it('removes a leftover from its day', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
+    await startPlanWithDay(user, '2026-12-28');
+    await placeOn(user, 'Gnocchi', MONDAY);
+    await user.click(screen.getByRole('button', { name: PLANNING_TEXT.addDay }));
+    await user.click(
+      screen.getByRole('button', { name: `${PLANNING_TEXT.addLeftover} Gnocchi on ${TUESDAY}` }),
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: `${PLANNING_TEXT.remove} Gnocchi from ${TUESDAY}` }),
+    );
+
+    expect(
+      within(dayCard(TUESDAY)).queryByText(`${PLANNING_TEXT.leftover}: Gnocchi`),
+    ).not.toBeInTheDocument();
+  });
+});
+
 describe('AssignmentStep placing dishes', () => {
   it('places a picked dish on a tapped day', async () => {
     const user = userEvent.setup();

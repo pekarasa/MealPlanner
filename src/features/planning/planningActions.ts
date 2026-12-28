@@ -3,9 +3,11 @@ import type { IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
 import {
   addDay,
+  addLeftover,
   assignDish,
   changeStartDate,
   removeDay,
+  removeLeftover,
   startPlan,
   unassignDish,
   type AssignmentError,
@@ -81,6 +83,22 @@ export function unplaceDish(
   dishId: DishId,
 ): Result<PlanningState, AssignmentError> {
   return updatePlan(state, (plan) => unassignDish(plan, dishId));
+}
+
+export function placeLeftover(
+  state: PlanningState,
+  dishId: DishId,
+  date: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  return addLeftover(state, dishId, date);
+}
+
+export function unplaceLeftover(
+  state: PlanningState,
+  date: IsoDate,
+  dishId: DishId,
+): Result<PlanningState, AssignmentError> {
+  return updatePlan(state, (plan) => removeLeftover(plan, date, dishId));
 }
 
 function updatePlan(

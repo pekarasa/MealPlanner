@@ -8,7 +8,8 @@ export type AssignmentError =
   | { readonly code: 'dishNotSuggested'; readonly dishId: DishId }
   | { readonly code: 'dishAlreadyAssigned'; readonly dishId: DishId }
   | { readonly code: 'dayNotFound'; readonly date: IsoDate }
-  | { readonly code: 'dayFull'; readonly date: IsoDate };
+  | { readonly code: 'dayFull'; readonly date: IsoDate }
+  | { readonly code: 'leftoverNotAvailable'; readonly dishId: DishId; readonly date: IsoDate };
 
 export function startPlan(startDate: IsoDate): Plan {
   return { startDate, days: [] };
@@ -29,7 +30,7 @@ export function removeDay(plan: Plan, date: IsoDate): Result<Plan, AssignmentErr
   }
 
   const remaining = plan.days.filter((day) => day.date !== date);
-  return ok({ ...plan, days: redateDays(plan.startDate, remaining) });
+  return ok({ ...plan, days: pruneLeftovers(redateDays(plan.startDate, remaining)) });
 }
 
 export function assignDish(
@@ -64,8 +65,66 @@ export function assignDish(
 export function unassignDish(plan: Plan, dishId: DishId): Plan {
   const days = plan.days.map((day) => ({
     ...day,
-    entries: day.entries.filter((entry) => entry.kind !== 'dish' || entry.dishId !== dishId),
+    entries: day.entries.filter((entry) => entry.dishId !== dishId),
   }));
+  return { ...plan, days: pruneLeftovers(days) };
+}
+
+export function leftoverCandidates(plan: Plan, date: IsoDate): DishId[] {
+  const dayIndex = plan.days.findIndex((day) => day.date === date);
+  if (dayIndex === -1) {
+    return [];
+  }
+
+  const day = plan.days[dayIndex];
+  const earlierDishIds = plan.days
+    .slice(0, dayIndex)
+    .flatMap((earlier) => earlier.entries)
+    .filter((entry) => entry.kind === 'dish')
+    .map((entry) => entry.dishId);
+  return earlierDishIds.filter(
+    (dishId) => !day.entries.some((entry) => entry.kind === 'leftover' && entry.dishId === dishId),
+  );
+}
+
+export function addLeftover(
+  state: PlanningState,
+  dishId: DishId,
+  date: IsoDate,
+): Result<PlanningState, AssignmentError> {
+  const plan = state.plan;
+  if (plan === null) {
+    return err({ code: 'noPlan' });
+  }
+
+  const day = plan.days.find((candidate) => candidate.date === date);
+  if (day === undefined) {
+    return err({ code: 'dayNotFound', date });
+  }
+  if (!leftoverCandidates(plan, date).includes(dishId)) {
+    return err({ code: 'leftoverNotAvailable', dishId, date });
+  }
+
+  const updated = addEntryToDay(day, { kind: 'leftover', dishId });
+  if (!updated.ok) {
+    return err({ code: 'dayFull', date });
+  }
+
+  const days = plan.days.map((candidate) => (candidate.date === date ? updated.value : candidate));
+  return ok({ ...state, plan: { ...plan, days } });
+}
+
+export function removeLeftover(plan: Plan, date: IsoDate, dishId: DishId): Plan {
+  const days = plan.days.map((day) =>
+    day.date !== date
+      ? day
+      : {
+          ...day,
+          entries: day.entries.filter(
+            (entry) => entry.kind !== 'leftover' || entry.dishId !== dishId,
+          ),
+        },
+  );
   return { ...plan, days };
 }
 
@@ -80,6 +139,22 @@ function isAssigned(plan: Plan, dishId: DishId): boolean {
   return plan.days.some((day) =>
     day.entries.some((entry) => entry.kind === 'dish' && entry.dishId === dishId),
   );
+}
+
+function pruneLeftovers(days: readonly PlanDay[]): PlanDay[] {
+  return days.map((day, index) => {
+    const earlierDishIds = days
+      .slice(0, index)
+      .flatMap((earlier) => earlier.entries)
+      .filter((entry) => entry.kind === 'dish')
+      .map((entry) => entry.dishId);
+    return {
+      ...day,
+      entries: day.entries.filter(
+        (entry) => entry.kind === 'dish' || earlierDishIds.includes(entry.dishId),
+      ),
+    };
+  });
 }
 
 function redateDays(startDate: IsoDate, days: readonly PlanDay[]): PlanDay[] {

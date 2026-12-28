@@ -28,6 +28,11 @@ export const PLANNING_TEXT = {
   dishAlreadyPlaced: 'This dish is already placed on a day.',
   dayNotFound: 'This day is no longer part of the plan.',
   dayFull: 'This day already has two dishes.',
+  leftoverNotAvailable:
+    'A leftover needs a dish from an earlier day that is not yet a leftover here.',
+  leftover: 'Rest',
+  addLeftover: 'Add leftover',
+  addLeftoverFrom: 'Rest from',
   noPlan: 'Start planning first.',
 } as const;
 
@@ -53,6 +58,8 @@ export function describePlanningError(
       return PLANNING_TEXT.dayNotFound;
     case 'dayFull':
       return PLANNING_TEXT.dayFull;
+    case 'leftoverNotAvailable':
+      return PLANNING_TEXT.leftoverNotAvailable;
     case 'noPlan':
       return PLANNING_TEXT.noPlan;
     case 'unavailable':

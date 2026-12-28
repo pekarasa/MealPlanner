@@ -161,7 +161,7 @@ storage, as the title is the only required field.
   keeping the tap-based assignment. Tests for the drop handler logic.
 
 ### 3.8 Leftovers
-- [ ] Add "Rest" entries on later days referencing a dish of an earlier day; logic + UI.
+- [x] Add "Rest" entries on later days referencing a dish of an earlier day; logic + UI.
   Unit and component tests.
 
 ### 3.9 Phase 3 - discard remaining suggestions
