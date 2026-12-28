@@ -70,7 +70,7 @@ storage, as the title is the only required field.
   Done when the build output contains `manifest.webmanifest` and a service worker.
 
 ### 1.5 Domain types
-- [ ] Define domain types in `src/domain`: `DishId`, `Dish` (title, categoryIds, ingredients,
+- [x] Define domain types in `src/domain`: `DishId`, `Dish` (title, categoryIds, ingredients,
   source, variant), `Category` (id, name), `Catalogue` (categories, dishes), and an id generator.
   Default categories: Potatoes, Pasta, Rice.
 
