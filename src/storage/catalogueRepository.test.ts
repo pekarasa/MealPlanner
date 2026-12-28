@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Catalogue } from '../domain/catalogue';
 import type { CategoryId, DishId } from '../domain/ids';
+import { createMemoryStore } from '../test/memoryStore';
 import {
   CATALOGUE_STORAGE_KEY,
   loadCatalogue,
@@ -8,19 +9,6 @@ import {
   saveCatalogue,
   type KeyValueStore,
 } from './catalogueRepository';
-
-function createMemoryStore(initial: Record<string, string> = {}): KeyValueStore & {
-  values: Map<string, string>;
-} {
-  const values = new Map<string, string>(Object.entries(initial));
-  return {
-    values,
-    getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => {
-      values.set(key, value);
-    },
-  };
-}
 
 function sequentialIds(): () => string {
   let next = 0;

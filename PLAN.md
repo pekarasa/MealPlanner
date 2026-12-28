@@ -90,7 +90,7 @@ storage, as the title is the only required field.
   unavailable storage (reported to the caller, never silently ignored). Unit tests.
 
 ### 1.9 Catalogue state hook
-- [ ] Implement `useCatalogue` (reducer around the domain functions + persistence via the
+- [x] Implement `useCatalogue` (reducer around the domain functions + persistence via the
   repository). Hook tests.
 
 ### 1.10 App shell and navigation
