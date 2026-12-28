@@ -185,7 +185,7 @@ storage, as the title is the only required field.
 ## Phase 4 - Plan image and sharing
 
 ### 4.1 Image layout
-- [ ] Pure function computing the image layout (lines, text positions, sizes) from a plan,
+- [x] Pure function computing the image layout (lines, text positions, sizes) from a plan,
   including text wrapping via an injected text-measure function. Unit tests.
 
 ### 4.2 Canvas rendering
