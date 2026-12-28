@@ -56,7 +56,7 @@ storage, as the title is the only required field.
   Done when `npm run dev` and `npm run build` work.
 
 ### 1.2 Linting and formatting
-- [ ] Add ESLint (TypeScript + React hooks rules) and Prettier with npm scripts `lint` and `format`.
+- [x] Add ESLint (TypeScript + React hooks rules) and Prettier with npm scripts `lint` and `format`.
   Format the existing code. Done when `npm run lint` passes.
 
 ### 1.3 Test setup
