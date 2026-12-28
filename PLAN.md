@@ -85,7 +85,7 @@ storage, as the title is the only required field.
   but keeps the dishes). Unit tests.
 
 ### 1.8 Local storage repository
-- [ ] Implement a versioned `localStorage` repository (`loadCatalogue`, `saveCatalogue`)
+- [x] Implement a versioned `localStorage` repository (`loadCatalogue`, `saveCatalogue`)
   with a schema version, defaults on first start and explicit handling of corrupt or
   unavailable storage (reported to the caller, never silently ignored). Unit tests.
 
