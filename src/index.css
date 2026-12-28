@@ -10,9 +10,9 @@
   --on-accent: #ffffff;
   --border: #c8d6c9;
   --border-soft: #e3ebe4;
-  --input-border: #9bb09d;
+  --input-border: #7a9a7e;
   --disabled-border: #b8c7ba;
-  --disabled-text: #8a9a8d;
+  --disabled-text: #637467;
   --focus-ring: #a5d6a7;
   --danger: #b71c1c;
   --danger-solid: #b71c1c;
@@ -45,7 +45,7 @@
   --border-soft: #2b3a2c;
   --input-border: #66806a;
   --disabled-border: #3d4f3f;
-  --disabled-text: #7a8c7d;
+  --disabled-text: #7b9580;
   --focus-ring: #66bb6a;
   --danger: #ef9a9a;
   --danger-solid: #b71c1c;

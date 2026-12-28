@@ -217,7 +217,7 @@ storage, as the title is the only required field.
 - [x] Dark mode following `prefers-color-scheme` with a manual toggle (persisted). Tests.
 
 ### 6.3 Accessibility review
-- [ ] Check labels, focus handling, keyboard use and contrast; fix findings.
+- [x] Check labels, focus handling, keyboard use and contrast; fix findings.
 
 ### 6.4 Test coverage review
 - [ ] Run `npm run test:coverage`, close relevant gaps, remove dead code.

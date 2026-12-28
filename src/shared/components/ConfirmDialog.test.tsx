@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -58,5 +59,47 @@ describe('ConfirmDialog', () => {
     renderDialog();
 
     expect(screen.getByRole('button', { name: 'Keep' })).toHaveFocus();
+  });
+
+  it('keeps the keyboard focus inside the dialog', async () => {
+    const user = userEvent.setup();
+    renderDialog();
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Keep' })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveFocus();
+  });
+
+  it('gives the focus back to the element that opened it', async () => {
+    const user = userEvent.setup();
+    function Opener() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open
+          </button>
+          {open && (
+            <ConfirmDialog
+              title="Delete?"
+              message="Cannot be undone."
+              confirmLabel="Delete"
+              cancelLabel="Keep"
+              onConfirm={() => setOpen(false)}
+              onCancel={() => setOpen(false)}
+            />
+          )}
+        </>
+      );
+    }
+    render(<Opener />);
+    await user.click(screen.getByRole('button', { name: 'Open' }));
+
+    await user.click(screen.getByRole('button', { name: 'Keep' }));
+
+    expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus();
   });
 });

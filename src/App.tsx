@@ -29,23 +29,25 @@ export function App() {
         <ThemeSelect theme={theme} />
       </header>
 
-      {controller.loadError !== null && (
-        <ErrorBanner message={describeCatalogueError(controller.loadError)} />
-      )}
-      {planning.loadError !== null && (
-        <ErrorBanner message={describeStorageError(planning.loadError)} />
-      )}
+      <main className={styles.content}>
+        {controller.loadError !== null && (
+          <ErrorBanner message={describeCatalogueError(controller.loadError)} />
+        )}
+        {planning.loadError !== null && (
+          <ErrorBanner message={describeStorageError(planning.loadError)} />
+        )}
 
-      <TabBar activeTab={activeTab} onSelect={setActiveTab} />
+        <TabBar activeTab={activeTab} onSelect={setActiveTab} />
 
-      <main
-        role="tabpanel"
-        id={panelId(activeTab)}
-        aria-labelledby={tabId(activeTab)}
-        className={styles.content}
-      >
-        <h2>{TAB_LABELS[activeTab]}</h2>
-        {renderSection(activeTab, controller, planning)}
+        <div
+          role="tabpanel"
+          id={panelId(activeTab)}
+          aria-labelledby={tabId(activeTab)}
+          className={styles.panel}
+        >
+          <h2>{TAB_LABELS[activeTab]}</h2>
+          {renderSection(activeTab, controller, planning)}
+        </div>
       </main>
     </div>
   );

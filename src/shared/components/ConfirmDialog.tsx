@@ -1,4 +1,4 @@
-import { useId, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, type KeyboardEvent } from 'react';
 import styles from './ConfirmDialog.module.css';
 
 interface ConfirmDialogProps {
@@ -20,16 +20,33 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const titleId = useId();
   const messageId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement;
+    cancelRef.current?.focus();
+    return () => {
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus();
+      }
+    };
+  }, []);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {
       onCancel();
+      return;
+    }
+    if (event.key === 'Tab') {
+      keepFocusInside(event, dialogRef.current);
     }
   }
 
   return (
     <div className={styles.backdrop}>
       <div
+        ref={dialogRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -42,7 +59,7 @@ export function ConfirmDialog({
         </h3>
         <p id={messageId}>{message}</p>
         <div className={styles.actions}>
-          <button type="button" autoFocus onClick={onCancel}>
+          <button ref={cancelRef} type="button" onClick={onCancel}>
             {cancelLabel}
           </button>
           <button type="button" className={styles.confirm} onClick={onConfirm}>
@@ -52,4 +69,21 @@ export function ConfirmDialog({
       </div>
     </div>
   );
+}
+
+function keepFocusInside(event: KeyboardEvent<HTMLDivElement>, container: HTMLElement | null) {
+  const buttons = container?.querySelectorAll<HTMLElement>('button') ?? [];
+  if (buttons.length === 0) {
+    return;
+  }
+
+  const first = buttons[0];
+  const last = buttons[buttons.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
