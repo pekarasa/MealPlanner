@@ -49,7 +49,7 @@ storage, as the title is the only required field.
 ## Phase 1 - Foundation
 
 ### 1.1 Project scaffold
-- [ ] Initialise a Vite + React + TypeScript project in the repository root
+- [x] Initialise a Vite + React + TypeScript project in the repository root
   (`package.json`, `tsconfig*.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`).
   Add `.gitignore` (node_modules, dist, coverage, caches) and `.editorconfig`.
   Remove stale, untracked `node_modules` before `npm install`.

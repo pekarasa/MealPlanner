@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+*.local
+.vite
+.cache
+.eslintcache
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
