@@ -103,6 +103,15 @@
   box-shadow: 0 0 0 3px #a5d6a7;
 }
 
+.dragging {
+  opacity: 0.6;
+}
+
+.dropTarget {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
 .unplaced {
   display: flex;
   flex-direction: column;

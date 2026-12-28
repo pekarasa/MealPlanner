@@ -157,7 +157,7 @@ storage, as the title is the only required field.
   Component tests.
 
 ### 3.7 Drag and drop assignment
-- [ ] Add `@dnd-kit/core` drag and drop from suggestions to days (touch + pointer sensors),
+- [x] Add `@dnd-kit/core` drag and drop from suggestions to days (touch + pointer sensors),
   keeping the tap-based assignment. Tests for the drop handler logic.
 
 ### 3.8 Leftovers

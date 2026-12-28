@@ -1,9 +1,17 @@
 import { useId, useState } from 'react';
+import {
+  DndContext,
+  PointerSensor,
+  TouchSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core';
 import type { Catalogue } from '../../domain/catalogue';
 import { parseIsoDate, type IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
 import { unassignedSuggestions, type AssignmentError } from '../../domain/planEditing';
-import type { PlanDay, PlanningState } from '../../domain/plan';
+import type { PlanningState } from '../../domain/plan';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import { ok, type Result } from '../../shared/result';
 import {
@@ -14,8 +22,12 @@ import {
   removePlanDay,
   unplaceDish,
 } from './planningActions';
+import { DayCard } from './DayCard';
+import { dishTitle } from './dishTitle';
+import { placementFromDrop } from './dragDrop';
+import { UnplacedDish } from './UnplacedDish';
 import type { PlanningController } from './usePlanning';
-import { dayLabel, describePlanningError, PLANNING_TEXT } from './messages';
+import { describePlanningError, PLANNING_TEXT } from './messages';
 import styles from './AssignmentStep.module.css';
 
 interface AssignmentStepProps {
@@ -33,6 +45,10 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
   const [startText, setStartText] = useState(plan?.startDate ?? '');
   const [selectedDishId, setSelectedDishId] = useState<DishId | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 150, tolerance: 5 } }),
+  );
 
   function run(change: PlanningChange): boolean {
     const result = planning.update(change);
@@ -63,11 +79,19 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
     }
   }
 
+  function placeOnDay(dishId: DishId, date: IsoDate): boolean {
+    return run((current) => placeDish(current, dishId, date));
+  }
+
   function handlePlaceSelected(date: IsoDate) {
-    if (selectedDishId === null) {
-      return;
+    if (selectedDishId !== null && placeOnDay(selectedDishId, date)) {
+      setSelectedDishId(null);
     }
-    if (run((current) => placeDish(current, selectedDishId, date))) {
+  }
+
+  function handleDragEnd(event: DragEndEvent) {
+    const placement = placementFromDrop(event.active.data.current, event.over?.data.current);
+    if (placement !== null && placeOnDay(placement.dishId, placement.date)) {
       setSelectedDishId(null);
     }
   }
@@ -104,7 +128,7 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
       </div>
 
       {plan !== null && (
-        <>
+        <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
           {plan.days.length === 0 && <p>{PLANNING_TEXT.noDays}</p>}
           {selectedDishId !== null && <p className={styles.hint}>{PLANNING_TEXT.selectHint}</p>}
 
@@ -115,7 +139,7 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
                 day={day}
                 catalogue={catalogue}
                 selectedDishId={selectedDishId}
-                onPlaceSelected={() => handlePlaceSelected(day.date)}
+                onPlaceSelected={handlePlaceSelected}
                 onRemoveEntry={(dishId) => run((current) => unplaceDish(current, dishId))}
                 onRemoveDay={() => run((current) => removePlanDay(current, day.date))}
               />
@@ -138,84 +162,19 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
               <ul className={styles.choices}>
                 {unplaced.map((dishId) => (
                   <li key={dishId}>
-                    <button
-                      type="button"
-                      aria-pressed={selectedDishId === dishId}
-                      className={selectedDishId === dishId ? styles.selected : undefined}
-                      onClick={() => toggleSelection(dishId)}
-                    >
-                      {dishTitle(catalogue, dishId)}
-                    </button>
+                    <UnplacedDish
+                      dishId={dishId}
+                      title={dishTitle(catalogue, dishId)}
+                      isSelected={selectedDishId === dishId}
+                      onToggleSelection={() => toggleSelection(dishId)}
+                    />
                   </li>
                 ))}
               </ul>
             )}
           </section>
-        </>
+        </DndContext>
       )}
     </section>
-  );
-}
-
-interface DayCardProps {
-  readonly day: PlanDay;
-  readonly catalogue: Catalogue;
-  readonly selectedDishId: DishId | null;
-  readonly onPlaceSelected: () => void;
-  readonly onRemoveEntry: (dishId: DishId) => void;
-  readonly onRemoveDay: () => void;
-}
-
-function DayCard({
-  day,
-  catalogue,
-  selectedDishId,
-  onPlaceSelected,
-  onRemoveEntry,
-  onRemoveDay,
-}: DayCardProps) {
-  const label = dayLabel(day.date);
-
-  return (
-    <li className={styles.day}>
-      <h4>{label}</h4>
-      <ul className={styles.entries}>
-        {day.entries.map((entry) => {
-          const title = dishTitle(catalogue, entry.dishId);
-          return (
-            <li key={`${entry.kind}-${entry.dishId}`} className={styles.entry}>
-              <span>{title}</span>
-              <button
-                type="button"
-                aria-label={`${PLANNING_TEXT.remove} ${title} from ${label}`}
-                onClick={() => onRemoveEntry(entry.dishId)}
-              >
-                {PLANNING_TEXT.remove}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <div className={styles.dayActions}>
-        {selectedDishId !== null && (
-          <button type="button" className={styles.primary} onClick={onPlaceSelected}>
-            {`${PLANNING_TEXT.placeOn} ${label}`}
-          </button>
-        )}
-        <button
-          type="button"
-          aria-label={`${PLANNING_TEXT.removeDay} ${label}`}
-          onClick={onRemoveDay}
-        >
-          {PLANNING_TEXT.removeDay}
-        </button>
-      </div>
-    </li>
-  );
-}
-
-function dishTitle(catalogue: Catalogue, dishId: DishId): string {
-  return (
-    catalogue.dishes.find((dish) => dish.id === dishId)?.title ?? PLANNING_TEXT.dishNoLongerExists
   );
 }

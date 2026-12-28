@@ -125,6 +125,20 @@ describe('AssignmentStep placing dishes', () => {
     ).not.toBeInTheDocument();
   });
 
+  it('makes unplaced dishes draggable while keeping them tappable', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
+    await startPlanWithDay(user, '2026-12-28');
+
+    const dish = screen.getByRole('button', { name: 'Gnocchi', pressed: false });
+    expect(dish).toHaveAttribute('aria-roledescription', 'draggable');
+
+    await user.click(dish);
+
+    expect(screen.getByRole('button', { name: 'Gnocchi', pressed: true })).toBeInTheDocument();
+  });
+
   it('shows the place buttons only after a dish has been chosen', async () => {
     const user = userEvent.setup();
     render(<Harness />);
