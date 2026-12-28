@@ -202,7 +202,7 @@ storage, as the title is the only required field.
 - [x] Set the Vite `base` path for GitHub Pages and verify PWA scope/start URL with it.
 
 ### 5.2 GitHub Actions workflow
-- [ ] Workflow running lint, tests and build on push/PR and deploying `dist` to GitHub Pages
+- [x] Workflow running lint, tests and build on push/PR and deploying `dist` to GitHub Pages
   on `main`.
 
 ### 5.3 README update
