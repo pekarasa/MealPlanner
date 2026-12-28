@@ -1,5 +1,6 @@
 import { err, ok, type Result } from '../shared/result';
 import type { Catalogue, Category } from './catalogue';
+import { caseInsensitiveKey } from '../shared/text';
 import { createCategoryId, type CategoryId, type IdGenerator } from './ids';
 
 export type CategoryError =
@@ -73,9 +74,9 @@ function validateName(
     return err({ code: 'nameRequired' });
   }
 
-  const key = trimmed.toLowerCase();
+  const key = caseInsensitiveKey(trimmed);
   const isTaken = catalogue.categories.some(
-    (category) => category.id !== ownCategoryId && category.name.toLowerCase() === key,
+    (category) => category.id !== ownCategoryId && caseInsensitiveKey(category.name) === key,
   );
   if (isTaken) {
     return err({ code: 'nameTaken', name: trimmed });

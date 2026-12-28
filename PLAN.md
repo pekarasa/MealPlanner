@@ -123,7 +123,7 @@ storage, as the title is the only required field.
   type checks) with clear error messages. Unit tests incl. invalid input.
 
 ### 2.3 Import merge
-- [ ] Merge imported data into the existing catalogue (create missing categories, skip
+- [x] Merge imported data into the existing catalogue (create missing categories, skip
   duplicates by title case-insensitively) and return a summary (added / skipped). Unit tests.
 
 ### 2.4 Import / export UI

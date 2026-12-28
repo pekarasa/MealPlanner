@@ -1,5 +1,6 @@
 import { isObject, isString } from '../../shared/json';
 import { err, ok, type Result } from '../../shared/result';
+import { caseInsensitiveKey } from '../../shared/text';
 import {
   EXCHANGE_FORMAT_VERSION,
   type ExchangeDish,
@@ -131,7 +132,7 @@ function parseOptionalText(value: unknown, path: string): Result<string | null, 
 function findDuplicateCategory(names: readonly string[]): string | null {
   const seenKeys = new Set<string>();
   for (const name of names) {
-    const key = name.trim().toLowerCase();
+    const key = caseInsensitiveKey(name);
     if (seenKeys.has(key)) {
       return name;
     }
