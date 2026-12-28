@@ -1,6 +1,8 @@
 export const DISH_TEXT = {
   uncategorisedGroup: 'Uncategorised',
   emptyState: 'No dishes yet.',
+  searchLabel: 'Search by title or ingredient',
+  noMatches: 'No dishes match your search.',
   addDish: 'Add dish',
   newDishHeading: 'New dish',
   editDishHeading: 'Edit dish',

@@ -25,6 +25,8 @@ export const PLANNING_TEXT = {
   cancel: 'Cancel',
   suggestionsHeading: 'Pick suggestions',
   noDishes: 'There are no dishes yet. Add dishes in the Dishes tab first.',
+  searchLabel: 'Search by title or ingredient',
+  noMatches: 'No dishes match your search.',
   uncategorisedGroup: 'Uncategorised',
   assignmentHeading: 'Place dishes on days',
   startHeading: 'Start date',

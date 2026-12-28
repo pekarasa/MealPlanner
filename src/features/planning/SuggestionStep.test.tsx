@@ -100,6 +100,32 @@ describe('SuggestionStep', () => {
     expect(store.values.get(PLANNING_STORAGE_KEY)).toContain('"d2"');
   });
 
+  it('filters the options by search while keeping the picks', async () => {
+    const user = userEvent.setup();
+    renderStep();
+    await user.click(screen.getByRole('checkbox', { name: 'Gnocchi' }));
+
+    await user.type(screen.getByRole('searchbox', { name: PLANNING_TEXT.searchLabel }), 'rot');
+
+    expect(screen.queryByRole('checkbox', { name: 'Gnocchi' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('checkbox', { name: 'Rotkraut' })[0]).not.toBeChecked();
+    expect(screen.getByText('1 picked')).toBeInTheDocument();
+
+    await user.clear(screen.getByRole('searchbox', { name: PLANNING_TEXT.searchLabel }));
+
+    expect(screen.getByRole('checkbox', { name: 'Gnocchi' })).toBeChecked();
+  });
+
+  it('says so when no dish matches the search', async () => {
+    const user = userEvent.setup();
+    renderStep();
+
+    await user.type(screen.getByRole('searchbox', { name: PLANNING_TEXT.searchLabel }), 'pizza');
+
+    expect(screen.getByText(PLANNING_TEXT.noMatches)).toBeInTheDocument();
+    expect(screen.queryByText(PLANNING_TEXT.noDishes)).not.toBeInTheDocument();
+  });
+
   it('shows an empty message when the catalogue has no dishes', () => {
     renderStep(ok(createMemoryStore()), { categories: CATALOGUE_FIXTURE.categories, dishes: [] });
 

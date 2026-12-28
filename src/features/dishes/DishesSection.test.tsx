@@ -105,6 +105,32 @@ describe('DishesSection', () => {
     expect(within(uncategorised).getByText('Gnocchi')).toBeInTheDocument();
   });
 
+  it('filters the dishes by title or ingredient while typing in the search', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await addDish(user, 'Gnocchi');
+    await addDish(user, 'Rotkraut');
+
+    await user.type(screen.getByRole('searchbox', { name: DISH_TEXT.searchLabel }), 'gnoc');
+
+    expect(screen.getByText('Gnocchi')).toBeInTheDocument();
+    expect(screen.queryByText('Rotkraut')).not.toBeInTheDocument();
+  });
+
+  it('says so when no dish matches the search and shows all dishes again when cleared', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await addDish(user, 'Gnocchi');
+    const search = screen.getByRole('searchbox', { name: DISH_TEXT.searchLabel });
+
+    await user.type(search, 'pizza');
+    expect(screen.getByText(DISH_TEXT.noMatches)).toBeInTheDocument();
+
+    await user.clear(search);
+    expect(screen.getByText('Gnocchi')).toBeInTheDocument();
+    expect(screen.queryByText(DISH_TEXT.noMatches)).not.toBeInTheDocument();
+  });
+
   it('closes the form without saving when cancel is clicked', async () => {
     const user = userEvent.setup();
     render(<Harness />);

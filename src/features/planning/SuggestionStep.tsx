@@ -3,6 +3,8 @@ import type { Catalogue } from '../../domain/catalogue';
 import type { SuggestionOption } from '../../domain/suggestions';
 import { groupSuggestionOptions } from '../../domain/suggestions';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
+import { SearchField } from '../../shared/components/SearchField';
+import { searchDishes } from '../../domain/search';
 import type { PlanningController } from './usePlanning';
 import { toggleSuggestion } from './planningActions';
 import { describePlanningError, PLANNING_TEXT, pickedCountLabel } from './messages';
@@ -16,8 +18,15 @@ interface SuggestionStepProps {
 export function SuggestionStep({ catalogue, planning }: SuggestionStepProps) {
   const headingId = useId();
   const [error, setError] = useState<string | null>(null);
+  const searchId = useId();
+  const [query, setQuery] = useState('');
   const { session } = planning.state;
-  const groups = groupSuggestionOptions(catalogue, session);
+  const matchingDishes = searchDishes(catalogue.dishes, query);
+  const groups = groupSuggestionOptions(
+    { categories: catalogue.categories, dishes: matchingDishes },
+    session,
+  );
+  const hasNoMatches = query.trim() !== '' && matchingDishes.length === 0;
 
   function handleToggle(option: SuggestionOption) {
     const result = planning.update((state) =>
@@ -35,7 +44,15 @@ export function SuggestionStep({ catalogue, planning }: SuggestionStepProps) {
 
       {error !== null && <ErrorBanner message={error} />}
 
-      {groups.length === 0 && <p>{PLANNING_TEXT.noDishes}</p>}
+      <SearchField
+        id={searchId}
+        label={PLANNING_TEXT.searchLabel}
+        value={query}
+        onChange={setQuery}
+      />
+
+      {hasNoMatches && <p>{PLANNING_TEXT.noMatches}</p>}
+      {groups.length === 0 && !hasNoMatches && <p>{PLANNING_TEXT.noDishes}</p>}
 
       {groups.map((group) => {
         const groupKey = group.category?.id ?? 'uncategorised';

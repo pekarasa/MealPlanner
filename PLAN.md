@@ -211,7 +211,7 @@ storage, as the title is the only required field.
 ## Phase 6 - Polish
 
 ### 6.1 Search
-- [ ] Search dishes by title and ingredients in the catalogue and in planning phase 1. Tests.
+- [x] Search dishes by title and ingredients in the catalogue and in planning phase 1. Tests.
 
 ### 6.2 Dark mode
 - [ ] Dark mode following `prefers-color-scheme` with a manual toggle (persisted). Tests.

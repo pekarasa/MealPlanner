@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { DishDraft } from '../../domain/dishes';
 import type { DishId } from '../../domain/ids';
 import type { CatalogueController, CatalogueError } from '../catalogue/useCatalogue';
 import { ok, type Result } from '../../shared/result';
 import { CategoryManager } from '../categories/CategoryManager';
+import { SearchField } from '../../shared/components/SearchField';
+import { searchDishes } from '../../domain/search';
 import { DishForm } from './DishForm';
 import { DishList } from './DishList';
 import { DISH_TEXT } from './messages';
@@ -17,7 +19,11 @@ interface DishesSectionProps {
 
 export function DishesSection({ controller }: DishesSectionProps) {
   const { catalogue } = controller;
+  const searchId = useId();
   const [editor, setEditor] = useState<DishEditor | null>(null);
+  const [query, setQuery] = useState('');
+  const matchingDishes = searchDishes(catalogue.dishes, query);
+  const hasNoMatches = query.trim() !== '' && matchingDishes.length === 0;
 
   const editedDish =
     editor?.kind === 'edit'
@@ -75,7 +81,16 @@ export function DishesSection({ controller }: DishesSectionProps) {
         </section>
       )}
 
-      <DishList catalogue={catalogue} onEdit={(dishId) => setEditor({ kind: 'edit', dishId })} />
+      <SearchField id={searchId} label={DISH_TEXT.searchLabel} value={query} onChange={setQuery} />
+
+      {hasNoMatches ? (
+        <p>{DISH_TEXT.noMatches}</p>
+      ) : (
+        <DishList
+          catalogue={{ categories: catalogue.categories, dishes: matchingDishes }}
+          onEdit={(dishId) => setEditor({ kind: 'edit', dishId })}
+        />
+      )}
 
       <CategoryManager controller={controller} />
     </div>

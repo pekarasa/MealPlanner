@@ -1,0 +1,13 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field input {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #9bb09d;
+  border-radius: 4px;
+  font: inherit;
+}
