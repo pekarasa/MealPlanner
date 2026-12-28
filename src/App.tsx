@@ -7,7 +7,7 @@ import { DataSection } from './features/exchange/DataSection';
 import { TabBar } from './features/app/TabBar';
 import { APP_TABS, panelId, tabId, type AppTab } from './features/app/tabs';
 import { ErrorBanner } from './shared/components/ErrorBanner';
-import { openLocalStorage } from './storage/catalogueRepository';
+import { openLocalStorage } from './storage/keyValueStore';
 import styles from './App.module.css';
 
 export function App() {

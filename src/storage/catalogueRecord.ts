@@ -1,6 +1,13 @@
 import type { Catalogue, Category, Dish } from '../domain/catalogue';
 import type { CategoryId, DishId } from '../domain/ids';
-import { isObject, isString, isStringArray, isStringOrNull, type JsonObject } from '../shared/json';
+import {
+  isObject,
+  isString,
+  isStringArray,
+  isStringOrNull,
+  parseArray,
+  type JsonObject,
+} from '../shared/json';
 import { err, ok, type Result } from '../shared/result';
 import type { StorageError } from './storageError';
 
@@ -88,19 +95,11 @@ function parseList<T>(
   field: string,
   parseItem: (item: unknown) => Result<T, string>,
 ): Result<T[], StorageError> {
-  if (!Array.isArray(value)) {
-    return corrupt(`"${field}" must be an array`);
+  const parsed = parseArray(value, (item) => parseItem(item));
+  if (!parsed.ok) {
+    return corrupt(`"${field}" ${parsed.error}`);
   }
-
-  const items: T[] = [];
-  for (const item of value) {
-    const parsed = parseItem(item);
-    if (!parsed.ok) {
-      return corrupt(`invalid entry in "${field}": ${parsed.error}`);
-    }
-    items.push(parsed.value);
-  }
-  return ok(items);
+  return ok(parsed.value);
 }
 
 function findDanglingCategoryReference(categories: Category[], dishes: Dish[]): string | null {

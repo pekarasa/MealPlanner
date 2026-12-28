@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { DishDraft } from '../../domain/dishes';
 import type { CategoryId } from '../../domain/ids';
 import { err, ok } from '../../shared/result';
-import { CATALOGUE_STORAGE_KEY, type KeyValueStore } from '../../storage/catalogueRepository';
+import { CATALOGUE_STORAGE_KEY } from '../../storage/catalogueRepository';
+import type { KeyValueStore } from '../../storage/keyValueStore';
 import { createMemoryStore } from '../../test/memoryStore';
 import { useCatalogue } from './useCatalogue';
 

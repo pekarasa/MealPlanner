@@ -2,13 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Catalogue } from '../domain/catalogue';
 import type { CategoryId, DishId } from '../domain/ids';
 import { createMemoryStore } from '../test/memoryStore';
-import {
-  CATALOGUE_STORAGE_KEY,
-  loadCatalogue,
-  openLocalStorage,
-  saveCatalogue,
-  type KeyValueStore,
-} from './catalogueRepository';
+import { CATALOGUE_STORAGE_KEY, loadCatalogue, saveCatalogue } from './catalogueRepository';
+import { openLocalStorage, type KeyValueStore } from './keyValueStore';
 
 function sequentialIds(): () => string {
   let next = 0;
@@ -125,7 +120,7 @@ describe('loadCatalogue', () => {
       ok: false,
       error: {
         code: 'corrupt',
-        reason: 'invalid entry in "dishes": dish "Fischstaebchen" has invalid ingredients',
+        reason: '"dishes" entry 0: dish "Fischstaebchen" has invalid ingredients',
       },
     });
   });
@@ -138,7 +133,7 @@ describe('loadCatalogue', () => {
       ok: false,
       error: {
         code: 'corrupt',
-        reason: 'invalid entry in "categories": category name must be a string',
+        reason: '"categories" entry 0: category name must be a string',
       },
     });
   });

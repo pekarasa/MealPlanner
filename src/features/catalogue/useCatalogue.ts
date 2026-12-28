@@ -1,4 +1,3 @@
-import { useReducer } from 'react';
 import { createDefaultCatalogue, type Catalogue } from '../../domain/catalogue';
 import {
   createCategory,
@@ -14,24 +13,20 @@ import {
   type DishError,
 } from '../../domain/dishes';
 import { generateId, type CategoryId, type DishId } from '../../domain/ids';
+import { loadCatalogue, saveCatalogue } from '../../storage/catalogueRepository';
 import {
-  loadCatalogue,
-  saveCatalogue,
-  type KeyValueStore,
-} from '../../storage/catalogueRepository';
+  usePersistedState,
+  type StateCodec,
+  type StorageResult,
+} from '../../storage/usePersistedState';
 import type { StorageError } from '../../storage/storageError';
-import { err, ok, type Result } from '../../shared/result';
+import { ok, type Result } from '../../shared/result';
 
 export type CatalogueError = DishError | CategoryError | StorageError;
 
-export interface CatalogueState {
+export interface CatalogueController {
   readonly catalogue: Catalogue;
   readonly loadError: StorageError | null;
-}
-
-type CatalogueAction = { readonly type: 'committed'; readonly catalogue: Catalogue };
-
-export interface CatalogueController extends CatalogueState {
   addDish(draft: DishDraft): Result<void, CatalogueError>;
   updateDish(dishId: DishId, draft: DishDraft): Result<void, CatalogueError>;
   removeDish(dishId: DishId): Result<void, CatalogueError>;
@@ -41,60 +36,26 @@ export interface CatalogueController extends CatalogueState {
   replaceCatalogue(catalogue: Catalogue): Result<void, CatalogueError>;
 }
 
-type StorageResult = Result<KeyValueStore, StorageError>;
+const catalogueCodec: StateCodec<Catalogue> = {
+  load: (store) => loadCatalogue(store, generateId),
+  save: saveCatalogue,
+  createInitial: () => createDefaultCatalogue(generateId),
+};
 
 export function useCatalogue(storage: StorageResult): CatalogueController {
-  const [state, dispatch] = useReducer(catalogueReducer, storage, initialState);
-
-  const commit = (
-    change: (catalogue: Catalogue) => Result<Catalogue, DishError | CategoryError>,
-  ): Result<void, CatalogueError> => {
-    if (state.loadError !== null) {
-      return err(state.loadError);
-    }
-    if (!storage.ok) {
-      return err(storage.error);
-    }
-
-    const changed = change(state.catalogue);
-    if (!changed.ok) {
-      return changed;
-    }
-
-    const saved = saveCatalogue(storage.value, changed.value);
-    if (!saved.ok) {
-      return saved;
-    }
-
-    dispatch({ type: 'committed', catalogue: changed.value });
-    return ok(undefined);
-  };
+  const persisted = usePersistedState(storage, catalogueCodec);
+  const { update } = persisted;
 
   return {
-    ...state,
-    addDish: (draft) => commit((catalogue) => addDish(catalogue, draft, generateId)),
-    updateDish: (dishId, draft) => commit((catalogue) => updateDish(catalogue, dishId, draft)),
-    removeDish: (dishId) => commit((catalogue) => removeDish(catalogue, dishId)),
-    createCategory: (name) => commit((catalogue) => createCategory(catalogue, name, generateId)),
+    catalogue: persisted.state,
+    loadError: persisted.loadError,
+    addDish: (draft) => update((catalogue) => addDish(catalogue, draft, generateId)),
+    updateDish: (dishId, draft) => update((catalogue) => updateDish(catalogue, dishId, draft)),
+    removeDish: (dishId) => update((catalogue) => removeDish(catalogue, dishId)),
+    createCategory: (name) => update((catalogue) => createCategory(catalogue, name, generateId)),
     renameCategory: (categoryId, name) =>
-      commit((catalogue) => renameCategory(catalogue, categoryId, name)),
-    deleteCategory: (categoryId) => commit((catalogue) => deleteCategory(catalogue, categoryId)),
-    replaceCatalogue: (replacement) => commit(() => ok(replacement)),
+      update((catalogue) => renameCategory(catalogue, categoryId, name)),
+    deleteCategory: (categoryId) => update((catalogue) => deleteCategory(catalogue, categoryId)),
+    replaceCatalogue: (replacement) => update(() => ok(replacement)),
   };
-}
-
-function catalogueReducer(state: CatalogueState, action: CatalogueAction): CatalogueState {
-  return { ...state, catalogue: action.catalogue };
-}
-
-function initialState(storage: StorageResult): CatalogueState {
-  if (!storage.ok) {
-    return { catalogue: createDefaultCatalogue(generateId), loadError: storage.error };
-  }
-
-  const loaded = loadCatalogue(storage.value, generateId);
-  if (!loaded.ok) {
-    return { catalogue: createDefaultCatalogue(generateId), loadError: loaded.error };
-  }
-  return { catalogue: loaded.value, loadError: null };
 }

@@ -6,7 +6,7 @@ import { useCatalogue } from '../catalogue/useCatalogue';
 import { STORAGE_ERROR_MESSAGES } from '../catalogue/messages';
 import type { StorageError } from '../../storage/storageError';
 import { createMemoryStore } from '../../test/memoryStore';
-import type { KeyValueStore } from '../../storage/catalogueRepository';
+import type { KeyValueStore } from '../../storage/keyValueStore';
 import { DataSection } from './DataSection';
 import { EXCHANGE_TEXT, EXPORT_FILE_NAME } from './messages';
 

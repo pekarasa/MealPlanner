@@ -138,7 +138,7 @@ storage, as the title is the only required field.
   Unit tests for invariants (max two entries per day).
 
 ### 3.2 Plan storage
-- [ ] Persist the current planning session/plan in `localStorage` (versioned, like 1.8)
+- [x] Persist the current planning session/plan in `localStorage` (versioned, like 1.8)
   and a `usePlanning` hook. Tests.
 
 ### 3.3 Phase 1 logic - pick suggestions

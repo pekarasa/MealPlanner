@@ -4,7 +4,13 @@ import type { DishId } from './ids';
 
 export const MAX_ENTRIES_PER_DAY = 2;
 
+export const PLANNING_PHASES: readonly PlanningPhase[] = [1, 2, 3, 4];
+
 export type PlanningPhase = 1 | 2 | 3 | 4;
+
+export function isPlanningPhase(value: unknown): value is PlanningPhase {
+  return PLANNING_PHASES.some((phase) => phase === value);
+}
 
 export interface DishEntry {
   readonly kind: 'dish';
@@ -31,6 +37,11 @@ export interface Plan {
 export interface PlanningSession {
   readonly phase: PlanningPhase;
   readonly suggestedDishIds: readonly DishId[];
+}
+
+export interface PlanningState {
+  readonly session: PlanningSession;
+  readonly plan: Plan | null;
 }
 
 export type PlanError =
@@ -61,4 +72,8 @@ export function createPlan(startDate: IsoDate, days: readonly PlanDay[]): Result
 
 export function createPlanningSession(): PlanningSession {
   return { phase: 1, suggestedDishIds: [] };
+}
+
+export function createInitialPlanningState(): PlanningState {
+  return { session: createPlanningSession(), plan: null };
 }
