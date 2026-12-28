@@ -14,27 +14,27 @@
 .danger {
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1b5e20;
+  background: var(--surface);
+  color: var(--accent-strong);
   font: inherit;
   cursor: pointer;
 }
 
 .navigation button:disabled {
-  border-color: #b8c7ba;
-  color: #8a9a8d;
+  border-color: var(--disabled-border);
+  color: var(--disabled-text);
   cursor: default;
 }
 
 .navigation .primary {
-  background: #2e7d32;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .danger {
   align-self: flex-start;
-  border-color: #b71c1c;
-  color: #b71c1c;
+  border-color: var(--danger);
+  color: var(--danger);
 }

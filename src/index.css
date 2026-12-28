@@ -1,4 +1,25 @@
 :root {
+  color-scheme: light;
+  --background: #f5f8f5;
+  --surface: #ffffff;
+  --text: #1f2a22;
+  --text-soft: #33463a;
+  --muted: #5b6b5e;
+  --accent: #2e7d32;
+  --accent-strong: #1b5e20;
+  --on-accent: #ffffff;
+  --border: #c8d6c9;
+  --border-soft: #e3ebe4;
+  --input-border: #9bb09d;
+  --disabled-border: #b8c7ba;
+  --disabled-text: #8a9a8d;
+  --focus-ring: #a5d6a7;
+  --danger: #b71c1c;
+  --danger-solid: #b71c1c;
+  --danger-text: #5f1212;
+  --danger-surface: #fdecea;
+  --success-surface: #e8f5e9;
+
   font-family:
     system-ui,
     -apple-system,
@@ -6,8 +27,31 @@
     Roboto,
     sans-serif;
   line-height: 1.5;
-  color: #1f2a22;
-  background: #f5f8f5;
+  color: var(--text);
+  background: var(--background);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #121812;
+  --surface: #1c251d;
+  --text: #e6eee7;
+  --text-soft: #c9d6cb;
+  --muted: #a3b5a6;
+  --accent: #2e7d32;
+  --accent-strong: #a5d6a7;
+  --on-accent: #ffffff;
+  --border: #3a4d3c;
+  --border-soft: #2b3a2c;
+  --input-border: #66806a;
+  --disabled-border: #3d4f3f;
+  --disabled-text: #7a8c7d;
+  --focus-ring: #66bb6a;
+  --danger: #ef9a9a;
+  --danger-solid: #b71c1c;
+  --danger-text: #ffcdd2;
+  --danger-surface: #3b1f1f;
+  --success-surface: #1d2e1f;
 }
 
 html,

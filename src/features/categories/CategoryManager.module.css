@@ -2,13 +2,13 @@
   margin-top: 1.5rem;
   padding: 1rem;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .section h3 {
   margin: 0 0 0.75rem;
-  color: #1b5e20;
+  color: var(--accent-strong);
 }
 
 .list {
@@ -20,9 +20,9 @@
 .error {
   margin-bottom: 0.75rem;
   padding: 0.5rem 0.75rem;
-  border-left: 4px solid #b71c1c;
-  background: #fdecea;
-  color: #5f1212;
+  border-left: 4px solid var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger-text);
 }
 
 .addForm {
@@ -40,7 +40,7 @@
 .addRow input {
   flex: 1 1 160px;
   padding: 0.5rem;
-  border: 1px solid #9bb09d;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
   font: inherit;
 }
@@ -50,8 +50,8 @@
   padding: 0 1rem;
   border: none;
   border-radius: 4px;
-  background: #2e7d32;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   cursor: pointer;
 }

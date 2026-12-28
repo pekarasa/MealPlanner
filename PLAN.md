@@ -214,7 +214,7 @@ storage, as the title is the only required field.
 - [x] Search dishes by title and ingredients in the catalogue and in planning phase 1. Tests.
 
 ### 6.2 Dark mode
-- [ ] Dark mode following `prefers-color-scheme` with a manual toggle (persisted). Tests.
+- [x] Dark mode following `prefers-color-scheme` with a manual toggle (persisted). Tests.
 
 ### 6.3 Accessibility review
 - [ ] Check labels, focus handling, keyboard use and contrast; fix findings.

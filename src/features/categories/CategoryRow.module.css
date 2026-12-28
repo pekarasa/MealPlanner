@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-top: 1px solid #e3ebe4;
+  border-top: 1px solid var(--border-soft);
 }
 
 .row:first-child {
@@ -27,7 +27,7 @@
 .renameForm input {
   flex: 1 1 160px;
   padding: 0.5rem;
-  border: 1px solid #9bb09d;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
   font: inherit;
 }
@@ -35,15 +35,15 @@
 .row button {
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1b5e20;
+  background: var(--surface);
+  color: var(--accent-strong);
   font: inherit;
   cursor: pointer;
 }
 
 .row .danger {
-  border-color: #b71c1c;
-  color: #b71c1c;
+  border-color: var(--danger);
+  color: var(--danger);
 }

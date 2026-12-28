@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { App } from './App';
 import { STORAGE_ERROR_MESSAGES } from './shared/messages';
 import { DISH_TEXT } from './features/dishes/messages';
+import { THEME_TEXT } from './features/app/messages';
 import { CATALOGUE_STORAGE_KEY } from './storage/catalogueRepository';
 
 describe('App', () => {
@@ -49,5 +50,14 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.corrupt);
+  });
+
+  it('switches the theme from the header and applies it to the page', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.selectOptions(screen.getByRole('combobox', { name: THEME_TEXT.label }), 'dark');
+
+    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 });

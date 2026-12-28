@@ -14,13 +14,13 @@
   max-width: 420px;
   padding: 1rem;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 .title {
   margin: 0 0 0.5rem;
-  color: #5f1212;
+  color: var(--danger-text);
 }
 
 .actions {
@@ -33,15 +33,15 @@
 .actions button {
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid #5b6b5e;
+  border: 1px solid var(--muted);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--surface);
   font: inherit;
   cursor: pointer;
 }
 
 .actions .confirm {
-  border-color: #b71c1c;
-  background: #b71c1c;
-  color: #ffffff;
+  border-color: var(--danger);
+  background: var(--danger-solid);
+  color: var(--on-accent);
 }

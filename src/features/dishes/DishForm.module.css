@@ -16,13 +16,13 @@
 .field input[type='text'],
 .field textarea {
   padding: 0.5rem;
-  border: 1px solid #9bb09d;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
   font: inherit;
 }
 
 .field input[aria-invalid='true'] {
-  border-color: #b71c1c;
+  border-color: var(--danger);
 }
 
 .option {
@@ -35,19 +35,19 @@
 .hint {
   margin: 0;
   font-size: 0.875rem;
-  color: #5b6b5e;
+  color: var(--muted);
 }
 
 .fieldError {
   margin: 0;
-  color: #b71c1c;
+  color: var(--danger);
 }
 
 .formError {
   padding: 0.5rem 0.75rem;
-  border-left: 4px solid #b71c1c;
-  background: #fdecea;
-  color: #5f1212;
+  border-left: 4px solid var(--danger);
+  background: var(--danger-surface);
+  color: var(--danger-text);
 }
 
 .actions {
@@ -58,30 +58,30 @@
 .actions button {
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: #ffffff;
+  background: var(--surface);
   font: inherit;
   cursor: pointer;
 }
 
 .actions .primary {
-  background: #2e7d32;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .deleteArea {
   padding-top: 0.75rem;
-  border-top: 1px solid #e3ebe4;
+  border-top: 1px solid var(--border-soft);
 }
 
 .danger {
   min-height: 44px;
   padding: 0 1rem;
-  border: 1px solid #b71c1c;
+  border: 1px solid var(--danger);
   border-radius: 4px;
-  background: #ffffff;
-  color: #b71c1c;
+  background: var(--surface);
+  color: var(--danger);
   font: inherit;
   cursor: pointer;
 }

@@ -7,6 +7,8 @@ import { DataSection } from './features/exchange/DataSection';
 import { PlanSection } from './features/planning/PlanSection';
 import { usePlanning, type PlanningController } from './features/planning/usePlanning';
 import { TabBar } from './features/app/TabBar';
+import { ThemeSelect } from './features/app/ThemeSelect';
+import { useTheme } from './features/app/useTheme';
 import { APP_TABS, panelId, tabId, type AppTab } from './features/app/tabs';
 import { ErrorBanner } from './shared/components/ErrorBanner';
 import { describeStorageError } from './shared/messages';
@@ -17,12 +19,14 @@ export function App() {
   const [storage] = useState(openLocalStorage);
   const controller = useCatalogue(storage);
   const planning = usePlanning(storage);
+  const theme = useTheme(storage);
   const [activeTab, setActiveTab] = useState<AppTab>(APP_TABS[0]);
 
   return (
     <div className={styles.app}>
       <header className={styles.header}>
         <h1 className={styles.title}>{APP_TEXT.title}</h1>
+        <ThemeSelect theme={theme} />
       </header>
 
       {controller.loadError !== null && (

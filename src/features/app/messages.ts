@@ -9,3 +9,12 @@ export const TAB_LABELS = {
   plan: 'Plan',
   data: 'Data',
 } as const;
+
+export const THEME_TEXT = {
+  label: 'Theme',
+  options: {
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
+  },
+} as const;

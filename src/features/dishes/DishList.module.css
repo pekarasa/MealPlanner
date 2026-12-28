@@ -7,14 +7,14 @@
 .group {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .groupTitle {
   margin: 0 0 0.5rem;
   font-size: 1rem;
-  color: #1b5e20;
+  color: var(--accent-strong);
 }
 
 .dishes {
@@ -29,7 +29,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.5rem 0;
-  border-top: 1px solid #e3ebe4;
+  border-top: 1px solid var(--border-soft);
 }
 
 .dish:first-child {
@@ -39,10 +39,10 @@
 .editButton {
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1b5e20;
+  background: var(--surface);
+  color: var(--accent-strong);
   font: inherit;
   cursor: pointer;
 }

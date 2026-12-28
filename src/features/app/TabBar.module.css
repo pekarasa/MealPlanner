@@ -1,7 +1,7 @@
 .tabBar {
   display: flex;
-  border-bottom: 1px solid #c8d6c9;
-  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .tab {
@@ -12,17 +12,17 @@
   border-bottom: 3px solid transparent;
   background: none;
   font: inherit;
-  color: #33463a;
+  color: var(--text-soft);
   cursor: pointer;
 }
 
 .tab:focus-visible {
-  outline: 2px solid #2e7d32;
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 
 .active {
-  border-bottom-color: #2e7d32;
+  border-bottom-color: var(--accent);
   font-weight: 600;
-  color: #1b5e20;
+  color: var(--accent-strong);
 }

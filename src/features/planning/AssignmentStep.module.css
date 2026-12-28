@@ -4,13 +4,13 @@
   gap: 1rem;
   padding: 1rem;
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 .step h3 {
   margin: 0;
-  color: #1b5e20;
+  color: var(--accent-strong);
 }
 
 .step h4 {
@@ -28,7 +28,7 @@
 .startRow input {
   min-height: 44px;
   padding: 0 0.5rem;
-  border: 1px solid #9bb09d;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
   font: inherit;
 }
@@ -36,7 +36,7 @@
 .hint {
   margin: 0;
   font-size: 0.875rem;
-  color: #5b6b5e;
+  color: var(--muted);
 }
 
 .days {
@@ -50,7 +50,7 @@
 
 .day {
   padding: 0.75rem;
-  border: 1px solid #e3ebe4;
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
 }
 
@@ -77,17 +77,17 @@
 .step button {
   min-height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid #2e7d32;
+  border: 1px solid var(--accent);
   border-radius: 4px;
-  background: #ffffff;
-  color: #1b5e20;
+  background: var(--surface);
+  color: var(--accent-strong);
   font: inherit;
   cursor: pointer;
 }
 
 .step .primary {
-  background: #2e7d32;
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .choices {
@@ -100,7 +100,7 @@
 }
 
 .selected {
-  box-shadow: 0 0 0 3px #a5d6a7;
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .dragging {
@@ -108,8 +108,8 @@
 }
 
 .dropTarget {
-  border-color: #2e7d32;
-  background: #e8f5e9;
+  border-color: var(--accent);
+  background: var(--success-surface);
 }
 
 .unplaced {
