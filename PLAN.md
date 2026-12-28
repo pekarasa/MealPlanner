@@ -221,3 +221,74 @@ storage, as the title is the only required field.
 
 ### 6.4 Test coverage review
 - [x] Run `npm run test:coverage`, close relevant gaps, remove dead code.
+
+## Phase 7 - Open decisions and follow-ups
+
+Each step is a question from the review. First decide the open point with the user, then implement
+the chosen option as its own commit. Steps marked `[x]` are already resolved.
+
+### 7.1 GitHub Pages source
+- [x] Set the GitHub Pages source to "GitHub Actions" (done by the user; `scripts/enable-pages.sh`
+  prepared). Also CI checkout works with the SHA-256 object format of the repository.
+
+### 7.2 App icons
+- [ ] Decide: final icon artwork from the user, or design icons here. Replace the placeholder icons
+  (192, 512, maskable, Apple touch icon) and check the manifest again.
+
+### 7.3 Dependency audit warnings
+- [ ] Decide: fix the 4 moderate `npm audit` findings in the build tooling
+  (`vite-plugin-pwa` -> `workbox-build` -> `glob`/`minimatch`). `npm audit fix --force` would
+  downgrade `vite-plugin-pwa` to 1.1.0. Then update or accept, and document the decision.
+
+### 7.4 Reset for corrupt stored data
+- [ ] Decide: add a "reset data" action for corrupt or unsupported stored data, optionally with
+  a backup export first. Currently corrupt data blocks all changes and cannot be recovered in
+  the app. Implement the chosen option with tests.
+
+### 7.5 Deleting dishes referenced by the plan
+- [ ] Decide: when a dish is deleted from the catalogue, remove it from suggestions, the plan
+  and leftovers automatically, or keep the "This dish no longer exists." message. Implement the
+  chosen behaviour with tests.
+
+### 7.6 Deleting dishes from the list
+- [ ] Decide: allow deleting a dish directly from the dish list (in addition to the edit form).
+  Implement with confirmation and component tests if wanted.
+
+### 7.7 Import rules
+- [ ] Decide: which import fields are required (currently title, categories, ingredients; source
+  and variant optional), and whether duplicates are skipped (current) or updated. Adjust parser
+  and merge with tests if the answer differs.
+
+### 7.8 Tab layout
+- [ ] Decide: keep categories in the Dishes tab and the planning wizard in the Plan tab, or
+  change the layout (e.g. own Categories tab). Implement the chosen layout with tests.
+
+### 7.9 Real device checks
+- [ ] Test drag and drop, touch sensors and the share/download fallback on a real Android and
+  iPhone device (installed PWA). Record findings and fix them in follow-up steps.
+
+### 7.10 Image content
+- [ ] Decide: add the date or date range to the shared image (currently only the title
+  "Meal plan" and the day lines). Implement the chosen content with tests.
+
+### 7.11 Coverage threshold in CI
+- [ ] Decide: let CI fail when coverage drops below a threshold (e.g. 90 %). If yes, configure
+  `test:coverage` thresholds in `vite.config.ts` and check the workflow.
+
+### 7.12 Formatting of devcontainer.json
+- [ ] Decide: keep Prettier's 2-space indentation in `.devcontainer/devcontainer.json` (current)
+  or restore the original 4-space indentation and exclude that file from Prettier.
+
+### 7.13 Line endings
+- [ ] Decide: one line-ending convention for the project. `README.md` uses CRLF, while
+  `.editorconfig` requires LF. Align the files and `.editorconfig` accordingly.
+
+### 7.14 Undo for the plan
+- [ ] Decide: is an undo for destructive plan actions wanted (remove day, unassign, discard
+  suggestions, start new plan)? If yes, design a small history for the planning state and
+  implement it with tests.
+
+### 7.15 Outer repository
+- [ ] Decide how `/workspaces/opencode` should treat the untracked `src/` folder that contains
+  the MealPlanner repository: ignore it in the outer repo, add it as a submodule, or move it.
+  Apply the chosen option and document it.
