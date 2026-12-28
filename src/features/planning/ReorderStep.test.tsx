@@ -4,12 +4,15 @@ import { describe, expect, it } from 'vitest';
 import { ok } from '../../shared/result';
 import { createMemoryStore } from '../../test/memoryStore';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
+import { goToStep } from '../../test/planningSteps';
 import { PlanSection } from './PlanSection';
 import { PLANNING_TEXT } from './messages';
 import { usePlanning } from './usePlanning';
 
 const MONDAY = 'Monday, 2026-12-28';
 const TUESDAY = 'Tuesday, 2026-12-29';
+
+type UserEvent = ReturnType<typeof userEvent.setup>;
 
 function Harness() {
   const planning = usePlanning(ok(createMemoryStore()));
@@ -33,7 +36,13 @@ function slotOf(label: string): HTMLElement {
   return slot;
 }
 
-async function startWithDays(user: ReturnType<typeof userEvent.setup>, dayCount: number) {
+async function pickSuggestion(user: UserEvent, dishTitle: string) {
+  await goToStep(user, 1);
+  await user.click(screen.getAllByRole('checkbox', { name: dishTitle })[0]);
+}
+
+async function startWithDays(user: UserEvent, dayCount: number) {
+  await goToStep(user, 2);
   fireEvent.change(screen.getByLabelText(PLANNING_TEXT.startDateLabel), {
     target: { value: '2026-12-28' },
   });
@@ -43,15 +52,29 @@ async function startWithDays(user: ReturnType<typeof userEvent.setup>, dayCount:
   }
 }
 
-async function placeOn(user: ReturnType<typeof userEvent.setup>, dishTitle: string, label: string) {
-  await user.click(screen.getAllByRole('checkbox', { name: dishTitle })[0]);
+async function placeOn(user: UserEvent, dishTitle: string, label: string) {
+  await goToStep(user, 2);
   await user.click(screen.getByRole('button', { name: dishTitle, pressed: false }));
   await user.click(screen.getByRole('button', { name: `${PLANNING_TEXT.placeOn} ${label}` }));
 }
 
+async function addLeftover(user: UserEvent, dishTitle: string, label: string) {
+  await goToStep(user, 2);
+  await user.click(
+    screen.getByRole('button', { name: `${PLANNING_TEXT.addLeftover} ${dishTitle} on ${label}` }),
+  );
+}
+
+async function openReorderStep(user: UserEvent) {
+  await goToStep(user, 4);
+}
+
 describe('ReorderStep', () => {
-  it('asks for days first when the plan has none', () => {
+  it('asks for days first when the plan has none', async () => {
+    const user = userEvent.setup();
     render(<Harness />);
+
+    await openReorderStep(user);
 
     expect(within(reorderSection()).getByText(PLANNING_TEXT.reorderEmpty)).toBeInTheDocument();
   });
@@ -59,8 +82,10 @@ describe('ReorderStep', () => {
   it('swaps the contents of a day with the next day and keeps the dates', async () => {
     const user = userEvent.setup();
     render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
     await startWithDays(user, 2);
     await placeOn(user, 'Gnocchi', MONDAY);
+    await openReorderStep(user);
 
     await user.click(
       within(slotOf(MONDAY)).getByRole('button', {
@@ -77,8 +102,10 @@ describe('ReorderStep', () => {
   it('swaps a day with the previous day', async () => {
     const user = userEvent.setup();
     render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
     await startWithDays(user, 2);
     await placeOn(user, 'Gnocchi', TUESDAY);
+    await openReorderStep(user);
 
     await user.click(
       within(slotOf(TUESDAY)).getByRole('button', {
@@ -93,6 +120,7 @@ describe('ReorderStep', () => {
     const user = userEvent.setup();
     render(<Harness />);
     await startWithDays(user, 2);
+    await openReorderStep(user);
 
     expect(
       within(slotOf(MONDAY)).queryByRole('button', {
@@ -109,11 +137,11 @@ describe('ReorderStep', () => {
   it('explains when a swap would put a leftover before its dish', async () => {
     const user = userEvent.setup();
     render(<Harness />);
+    await pickSuggestion(user, 'Gnocchi');
     await startWithDays(user, 2);
     await placeOn(user, 'Gnocchi', MONDAY);
-    await user.click(
-      screen.getByRole('button', { name: `${PLANNING_TEXT.addLeftover} Gnocchi on ${TUESDAY}` }),
-    );
+    await addLeftover(user, 'Gnocchi', TUESDAY);
+    await openReorderStep(user);
 
     await user.click(
       within(slotOf(MONDAY)).getByRole('button', {
@@ -129,6 +157,7 @@ describe('ReorderStep', () => {
     const user = userEvent.setup();
     render(<Harness />);
     await startWithDays(user, 1);
+    await openReorderStep(user);
 
     expect(
       within(slotOf(MONDAY)).getByRole('button', { name: `${PLANNING_TEXT.moveHandle} ${MONDAY}` }),

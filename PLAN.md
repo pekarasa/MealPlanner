@@ -175,7 +175,7 @@ storage, as the title is the only required field.
 - [x] Reorder days via drag and drop (`@dnd-kit/sortable`) and swap via buttons. Tests.
 
 ### 3.12 Wizard navigation
-- [ ] Step indicator and back/next navigation across the four phases, start new plan
+- [x] Step indicator and back/next navigation across the four phases, start new plan
   (with confirmation if a plan exists). Component tests.
 
 ### 3.13 Compact overview

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ok } from '../../shared/result';
 import { createMemoryStore } from '../../test/memoryStore';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
+import { goToStep } from '../../test/planningSteps';
 import type { StorageResult } from '../../storage/usePersistedState';
 import { PlanSection } from './PlanSection';
 import { PLANNING_TEXT } from './messages';
@@ -27,10 +28,12 @@ function dayCard(label: string): HTMLElement {
 }
 
 async function pickSuggestion(user: ReturnType<typeof userEvent.setup>, dishTitle: string) {
+  await goToStep(user, 1);
   await user.click(screen.getAllByRole('checkbox', { name: dishTitle })[0]);
 }
 
 async function startPlanningAt(user: ReturnType<typeof userEvent.setup>, date: string) {
+  await goToStep(user, 2);
   fireEvent.change(screen.getByLabelText(PLANNING_TEXT.startDateLabel), {
     target: { value: date },
   });
@@ -43,6 +46,7 @@ async function startPlanWithDay(user: ReturnType<typeof userEvent.setup>, date: 
 }
 
 async function placeOn(user: ReturnType<typeof userEvent.setup>, dishTitle: string, label: string) {
+  await goToStep(user, 2);
   await user.click(screen.getByRole('button', { name: dishTitle, pressed: false }));
   await user.click(screen.getByRole('button', { name: `${PLANNING_TEXT.placeOn} ${label}` }));
 }
@@ -247,6 +251,7 @@ describe('AssignmentStep placing dishes', () => {
     await placeOn(user, 'Gnocchi', MONDAY);
 
     await pickSuggestion(user, 'Gnocchi');
+    await goToStep(user, 2);
 
     expect(within(dayCard(MONDAY)).queryByText('Gnocchi')).not.toBeInTheDocument();
     expect(

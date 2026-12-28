@@ -2,10 +2,27 @@ import { weekdayName, type IsoDate } from '../../domain/dates';
 import type { AssignmentError } from '../../domain/planEditing';
 import type { ReorderError } from '../../domain/planReordering';
 import type { SuggestionError } from '../../domain/suggestions';
+import type { PlanningPhase } from '../../domain/plan';
 import { describeStorageError } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
 
+export const STEP_LABELS: Record<PlanningPhase, string> = {
+  1: 'Pick',
+  2: 'Place',
+  3: 'Discard',
+  4: 'Reorder',
+};
+
 export const PLANNING_TEXT = {
+  stepsLabel: 'Planning steps',
+  back: 'Back',
+  next: 'Next',
+  startNewPlan: 'Start new plan',
+  startNewPlanTitle: 'Start a new plan?',
+  startNewPlanMessage:
+    'The current plan and all picked suggestions are removed. Dishes in the catalogue are kept.',
+  startNewPlanConfirm: 'Start new plan',
+  cancel: 'Cancel',
   suggestionsHeading: 'Pick suggestions',
   noDishes: 'There are no dishes yet. Add dishes in the Dishes tab first.',
   uncategorisedGroup: 'Uncategorised',
@@ -84,4 +101,8 @@ export function describePlanningError(
     case 'writeFailed':
       return describeStorageError(error);
   }
+}
+
+export function stepButtonLabel(phase: PlanningPhase): string {
+  return `${phase}. ${STEP_LABELS[phase]}`;
 }

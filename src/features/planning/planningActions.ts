@@ -12,7 +12,12 @@ import {
   unassignDish,
   type AssignmentError,
 } from '../../domain/planEditing';
-import type { Plan, PlanningState } from '../../domain/plan';
+import {
+  createInitialPlanningState,
+  type Plan,
+  type PlanningPhase,
+  type PlanningState,
+} from '../../domain/plan';
 import { moveDayEntries, swapDays, type ReorderError } from '../../domain/planReordering';
 import {
   deselectSuggestion,
@@ -39,6 +44,14 @@ export function toggleSuggestion(
     return selection;
   }
   return ok({ ...state, session: selection.value });
+}
+
+export function goToPhase(state: PlanningState, phase: PlanningPhase): PlanningState {
+  return { ...state, session: { ...state.session, phase } };
+}
+
+export function startNewPlan(): PlanningState {
+  return createInitialPlanningState();
 }
 
 export function beginPlanning(state: PlanningState, startDate: IsoDate): PlanningState {

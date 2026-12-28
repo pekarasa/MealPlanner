@@ -1,0 +1,40 @@
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.navigation button,
+.danger {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #2e7d32;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1b5e20;
+  font: inherit;
+  cursor: pointer;
+}
+
+.navigation button:disabled {
+  border-color: #b8c7ba;
+  color: #8a9a8d;
+  cursor: default;
+}
+
+.navigation .primary {
+  background: #2e7d32;
+  color: #ffffff;
+}
+
+.danger {
+  align-self: flex-start;
+  border-color: #b71c1c;
+  color: #b71c1c;
+}

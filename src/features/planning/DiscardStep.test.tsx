@@ -4,9 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { ok } from '../../shared/result';
 import { createMemoryStore } from '../../test/memoryStore';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
+import { goToStep } from '../../test/planningSteps';
 import { PlanSection } from './PlanSection';
 import { PLANNING_TEXT } from './messages';
 import { usePlanning } from './usePlanning';
+
+type UserEvent = ReturnType<typeof userEvent.setup>;
 
 function Harness() {
   const planning = usePlanning(ok(createMemoryStore()));
@@ -22,15 +25,23 @@ function discardSection(): HTMLElement {
   return section;
 }
 
-async function pickSuggestions(user: ReturnType<typeof userEvent.setup>, titles: string[]) {
+async function pickSuggestions(user: UserEvent, titles: string[]) {
+  await goToStep(user, 1);
   for (const title of titles) {
     await user.click(screen.getAllByRole('checkbox', { name: title })[0]);
   }
 }
 
+async function openDiscardStep(user: UserEvent) {
+  await goToStep(user, 3);
+}
+
 describe('DiscardStep', () => {
-  it('says that nothing is left to discard before any suggestion is picked', () => {
+  it('says that nothing is left to discard before any suggestion is picked', async () => {
+    const user = userEvent.setup();
     render(<Harness />);
+
+    await openDiscardStep(user);
 
     expect(within(discardSection()).getByText(PLANNING_TEXT.discardEmpty)).toBeInTheDocument();
   });
@@ -40,8 +51,9 @@ describe('DiscardStep', () => {
     render(<Harness />);
     await pickSuggestions(user, ['Rotkraut', 'Gnocchi']);
 
-    const section = within(discardSection());
+    await openDiscardStep(user);
 
+    const section = within(discardSection());
     expect(section.getByRole('button', { name: 'Discard Rotkraut' })).toBeInTheDocument();
     expect(section.getByRole('button', { name: 'Discard Gnocchi' })).toBeInTheDocument();
   });
@@ -50,6 +62,7 @@ describe('DiscardStep', () => {
     const user = userEvent.setup();
     render(<Harness />);
     await pickSuggestions(user, ['Rotkraut', 'Gnocchi']);
+    await openDiscardStep(user);
 
     await user.click(within(discardSection()).getByRole('button', { name: 'Discard Gnocchi' }));
 
@@ -59,6 +72,7 @@ describe('DiscardStep', () => {
     expect(
       within(discardSection()).getByRole('button', { name: 'Discard Rotkraut' }),
     ).toBeInTheDocument();
+    await goToStep(user, 1);
     expect(screen.getByText('1 picked')).toBeInTheDocument();
   });
 
@@ -66,12 +80,14 @@ describe('DiscardStep', () => {
     const user = userEvent.setup();
     render(<Harness />);
     await pickSuggestions(user, ['Rotkraut', 'Gnocchi']);
+    await openDiscardStep(user);
 
     await user.click(
       within(discardSection()).getByRole('button', { name: PLANNING_TEXT.discardAll }),
     );
 
     expect(within(discardSection()).getByText(PLANNING_TEXT.discardEmpty)).toBeInTheDocument();
+    await goToStep(user, 1);
     expect(screen.getByText('0 picked')).toBeInTheDocument();
   });
 
@@ -79,6 +95,7 @@ describe('DiscardStep', () => {
     const user = userEvent.setup();
     render(<Harness />);
     await pickSuggestions(user, ['Gnocchi', 'Rotkraut']);
+    await goToStep(user, 2);
     fireEvent.change(screen.getByLabelText(PLANNING_TEXT.startDateLabel), {
       target: { value: '2026-12-28' },
     });
@@ -88,12 +105,16 @@ describe('DiscardStep', () => {
     await user.click(
       screen.getByRole('button', { name: `${PLANNING_TEXT.placeOn} Monday, 2026-12-28` }),
     );
+    await openDiscardStep(user);
 
     await user.click(
       within(discardSection()).getByRole('button', { name: PLANNING_TEXT.discardAll }),
     );
 
+    expect(
+      within(discardSection()).queryByRole('button', { name: 'Discard Gnocchi' }),
+    ).not.toBeInTheDocument();
+    await goToStep(user, 1);
     expect(screen.getByText('1 picked')).toBeInTheDocument();
-    expect(screen.getByText('Gnocchi', { selector: 'span' })).toBeInTheDocument();
   });
 });
