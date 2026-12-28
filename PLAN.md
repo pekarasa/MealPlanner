@@ -60,7 +60,7 @@ storage, as the title is the only required field.
   Format the existing code. Done when `npm run lint` passes.
 
 ### 1.3 Test setup
-- [ ] Add Vitest, jsdom, Testing Library (`@testing-library/react`, `user-event`, `jest-dom`),
+- [x] Add Vitest, jsdom, Testing Library (`@testing-library/react`, `user-event`, `jest-dom`),
   a setup file and the scripts `test` and `test:coverage`. Add a smoke test rendering `App`.
   From now on the quality gate applies.
 
