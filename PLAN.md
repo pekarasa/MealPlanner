@@ -189,7 +189,7 @@ storage, as the title is the only required field.
   including text wrapping via an injected text-measure function. Unit tests.
 
 ### 4.2 Canvas rendering
-- [ ] Draw the layout onto a canvas and export it as PNG blob (`canvas.toBlob`) with
+- [x] Draw the layout onto a canvas and export it as PNG blob (`canvas.toBlob`) with
   high-DPI support; preview in the overview. Tests with a mocked canvas.
 
 ### 4.3 Sharing

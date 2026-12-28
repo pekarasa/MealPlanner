@@ -1,6 +1,8 @@
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
 import type { Catalogue } from '../../domain/catalogue';
 import type { Plan } from '../../domain/plan';
+import { PlanImagePreview } from '../share/PlanImagePreview';
+import { planImageDays } from '../share/planImageDays';
 import { dishTitle } from './dishTitle';
 import { dayLabel, PLANNING_TEXT } from './messages';
 import styles from './PlanOverview.module.css';
@@ -13,6 +15,10 @@ interface PlanOverviewProps {
 export function PlanOverview({ catalogue, plan }: PlanOverviewProps) {
   const headingId = useId();
   const days = plan?.days ?? [];
+  const imageDays = useMemo(
+    () => (plan === null ? [] : planImageDays(plan, catalogue)),
+    [plan, catalogue],
+  );
 
   return (
     <section className={styles.overview} aria-labelledby={headingId}>
@@ -42,6 +48,8 @@ export function PlanOverview({ catalogue, plan }: PlanOverviewProps) {
           ))}
         </ol>
       )}
+
+      {imageDays.length > 0 && <PlanImagePreview days={imageDays} />}
     </section>
   );
 }

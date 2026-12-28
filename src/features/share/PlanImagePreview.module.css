@@ -1,0 +1,7 @@
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e3ebe4;
+  border-radius: 8px;
+}

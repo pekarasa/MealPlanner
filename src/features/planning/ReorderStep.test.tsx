@@ -149,7 +149,9 @@ describe('ReorderStep', () => {
       }),
     );
 
-    expect(screen.getByRole('alert')).toHaveTextContent(PLANNING_TEXT.leftoverBeforeDish);
+    expect(within(reorderSection()).getByRole('alert')).toHaveTextContent(
+      PLANNING_TEXT.leftoverBeforeDish,
+    );
     expect(within(slotOf(MONDAY)).getByText('Gnocchi')).toBeInTheDocument();
   });
 

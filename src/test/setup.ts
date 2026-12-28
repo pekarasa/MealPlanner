@@ -13,6 +13,8 @@ if (typeof Blob.prototype.text !== 'function') {
   };
 }
 
+HTMLCanvasElement.prototype.getContext = () => null;
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

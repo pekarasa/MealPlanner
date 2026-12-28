@@ -2,26 +2,31 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_IMAGE_STYLE, layoutPlanImage, wrapText, type TextMeasure } from './imageLayout';
 
 const CHARACTER_WIDTH: TextMeasure = (text) => text.length * 10;
+const SIZED_CHARACTER_WIDTH = (text: string) => text.length * 10;
 
 describe('wrapText', () => {
   it('keeps a text that fits on one line', () => {
-    expect(wrapText('Gnocchi', 100, CHARACTER_WIDTH, 16)).toEqual(['Gnocchi']);
+    expect(wrapText('Gnocchi', 100, SIZED_CHARACTER_WIDTH, 16)).toEqual(['Gnocchi']);
   });
 
   it('wraps at word boundaries', () => {
-    expect(wrapText('Rotkraut mit Kartoffelstock', 150, CHARACTER_WIDTH, 16)).toEqual([
+    expect(wrapText('Rotkraut mit Kartoffelstock', 150, SIZED_CHARACTER_WIDTH, 16)).toEqual([
       'Rotkraut mit',
       'Kartoffelstock',
     ]);
   });
 
   it('breaks a single word that is wider than the line', () => {
-    expect(wrapText('Kartoffelstock', 50, CHARACTER_WIDTH, 16)).toEqual(['Karto', 'ffels', 'tock']);
+    expect(wrapText('Kartoffelstock', 50, SIZED_CHARACTER_WIDTH, 16)).toEqual([
+      'Karto',
+      'ffels',
+      'tock',
+    ]);
   });
 
   it('collapses repeated spaces and returns one empty line for empty text', () => {
-    expect(wrapText('  Gnocchi   Reis ', 200, CHARACTER_WIDTH, 16)).toEqual(['Gnocchi Reis']);
-    expect(wrapText('', 100, CHARACTER_WIDTH, 16)).toEqual(['']);
+    expect(wrapText('  Gnocchi   Reis ', 200, SIZED_CHARACTER_WIDTH, 16)).toEqual(['Gnocchi Reis']);
+    expect(wrapText('', 100, SIZED_CHARACTER_WIDTH, 16)).toEqual(['']);
   });
 
   it('passes the font size to the measure function', () => {
@@ -74,7 +79,7 @@ describe('layoutPlanImage', () => {
     const layout = layoutPlanImage('Meal plan', days, CHARACTER_WIDTH, style);
 
     for (const block of layout.blocks) {
-      const right = block.x + CHARACTER_WIDTH(block.text, block.fontSize);
+      const right = block.x + CHARACTER_WIDTH(block.text, block.fontSize, block.weight);
       expect(right).toBeLessThanOrEqual(style.width - style.padding);
     }
   });

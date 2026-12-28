@@ -1,6 +1,10 @@
 import type { PlanImageDay } from './planImageDays';
 
-export type TextMeasure = (text: string, fontSize: number) => number;
+export type FontWeight = 'bold' | 'regular';
+
+export type TextMeasure = (text: string, fontSize: number, weight: FontWeight) => number;
+
+type SizeMeasure = (text: string, fontSize: number) => number;
 
 export interface ImageStyle {
   readonly width: number;
@@ -29,7 +33,7 @@ export interface TextBlock {
   readonly x: number;
   readonly y: number;
   readonly fontSize: number;
-  readonly weight: 'bold' | 'regular';
+  readonly weight: FontWeight;
 }
 
 export interface ImageLayout {
@@ -53,9 +57,14 @@ export function layoutPlanImage(
     x: number,
     maxWidth: number,
     fontSize: number,
-    weight: TextBlock['weight'],
+    weight: FontWeight,
   ) => {
-    for (const line of wrapText(text, maxWidth, measure, fontSize)) {
+    for (const line of wrapText(
+      text,
+      maxWidth,
+      (value, size) => measure(value, size, weight),
+      fontSize,
+    )) {
       blocks.push({ text: line, x, y, fontSize, weight });
       y += fontSize * style.lineSpacing;
     }
@@ -83,7 +92,7 @@ export function layoutPlanImage(
 export function wrapText(
   text: string,
   maxWidth: number,
-  measure: TextMeasure,
+  measure: SizeMeasure,
   fontSize: number,
 ): string[] {
   const fits = (value: string) => measure(value, fontSize) <= maxWidth;
