@@ -109,6 +109,8 @@
     "listLabel": "Menüs",
     "emptyCatalogue": "Noch keine Menüs. Tippe auf +, um dein erstes Menü hinzuzufügen.",
     "allPicked": "Alle Menüs sind für den Plan ausgewählt.",
+    "search": "Menüs oder Zutaten durchsuchen",
+    "noResults": "Keine Menüs gefunden.",
     "pick": "Auswählen",
     "pickLabel": "{title} auswählen",
     "swipeHint": "Wische ein Menü nach rechts, um es für den Plan auszuwählen."

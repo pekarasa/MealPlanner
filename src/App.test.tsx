@@ -57,6 +57,17 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Rotkraut' })).toBeInTheDocument();
   });
 
+  it('filters the meals on the start screen with the search field', async () => {
+    storeFixture();
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByRole('searchbox', { name: HOME_TEXT.search }), 'gnocchi');
+
+    expect(within(mealList()).getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Gnocchi' })).toBeInTheDocument();
+  });
+
   it('adds a meal on its own screen and returns to the list', async () => {
     const user = userEvent.setup();
     storeWithoutDishes();

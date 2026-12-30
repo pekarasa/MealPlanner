@@ -420,9 +420,11 @@ user first, then implemented as its own commit. Steps marked `[x]` are already r
   area until dragged onto a day?
 
 ### 10.3 Search for meals
-- [ ] Decide: the search (6.1) was only part of the removed wizard. `searchDishes` stays in the
+- [x] Decide: the search (6.1) was only part of the removed wizard. `searchDishes` stays in the
   domain without a user interface. Should search (title and ingredients) return to the start screen
   for picking meals, or should the function be removed?
+  Decided: search returns to the start screen above the meal list (title and ingredients, live
+  filter, empty result message).
 
 ## Phase 11 - Detailed share image
 
@@ -476,9 +478,10 @@ others can be implemented directly. Each step is its own commit.
   in 9.9). Run `npm install` and the quality gate.
 
 ### 12.2 Unused search code
-- [ ] Decide together with 10.3: `src/shared/components/SearchField.tsx` (+ CSS module) is not
+- [x] Decide together with 10.3: `src/shared/components/SearchField.tsx` (+ CSS module) is not
   used anywhere (0 % coverage) and `searchDishes` is only used by its tests. Either bring search
   back to the start screen or remove both (incl. `search.test.ts`).
+  Decided: bring search back to the start screen (see 10.3).
 
 ### 12.3 Example data vs. starter categories
 - [ ] Decide: the example document (`exampleDocument.ts`, README "Example data" and "Export

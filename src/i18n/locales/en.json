@@ -109,6 +109,8 @@
     "listLabel": "Meals",
     "emptyCatalogue": "No meals yet. Tap + to add your first meal.",
     "allPicked": "All meals are picked for the plan.",
+    "search": "Search meals or ingredients",
+    "noResults": "No meals found.",
     "pick": "Pick",
     "pickLabel": "Pick {title}",
     "swipeHint": "Swipe a meal to the right to pick it for the plan."

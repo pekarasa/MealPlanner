@@ -3,11 +3,13 @@ import type { Catalogue } from '../../domain/catalogue';
 import type { DishId } from '../../domain/ids';
 import { pickDish } from '../../domain/picks';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
+import { SearchField } from '../../shared/components/SearchField';
 import { CalendarIcon, GearIcon, PlusIcon } from '../../shared/components/icons';
 import { planButtonLabel, SCREEN_TEXT } from '../app/messages';
 import { describeCatalogueError } from '../catalogue/messages';
 import type { PicksController } from './usePicks';
 import { MealList } from './MealList';
+import { HOME_TEXT } from './messages';
 import styles from './HomeScreen.module.css';
 
 interface HomeScreenProps {
@@ -31,6 +33,7 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
   const pickedDishIds = picks.state;
   const pickedCount = pickedDishIds.length;
 
@@ -76,10 +79,12 @@ export function HomeScreen({
       </h2>
 
       <div className={styles.content}>
+        <SearchField id="meal-search" label={HOME_TEXT.search} value={query} onChange={setQuery} />
         {error !== null && <ErrorBanner message={error} />}
         <MealList
           catalogue={catalogue}
           pickedDishIds={pickedDishIds}
+          query={query}
           onPick={pick}
           onOpen={onEditDish}
         />
