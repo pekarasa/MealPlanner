@@ -9,9 +9,10 @@ import styles from './MealList.module.css';
 interface MealListProps {
   readonly catalogue: Catalogue;
   readonly pickedDishIds: readonly DishId[];
+  readonly onPick: (dishId: DishId) => void;
 }
 
-export function MealList({ catalogue, pickedDishIds }: MealListProps) {
+export function MealList({ catalogue, pickedDishIds, onPick }: MealListProps) {
   const meals = listMeals(catalogue, pickedDishIds);
 
   if (meals.length === 0) {
@@ -23,12 +24,19 @@ export function MealList({ catalogue, pickedDishIds }: MealListProps) {
   }
 
   return (
-    <ul className={styles.list} aria-label={HOME_TEXT.listLabel}>
-      {meals.map((dish) => (
-        <li key={dish.id}>
-          <MealCard dish={dish} colour={dishColour(catalogue, dish)} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <p className={styles.hint}>{HOME_TEXT.swipeHint}</p>
+      <ul className={styles.list} aria-label={HOME_TEXT.listLabel}>
+        {meals.map((dish) => (
+          <li key={dish.id}>
+            <MealCard
+              dish={dish}
+              colour={dishColour(catalogue, dish)}
+              onPick={() => onPick(dish.id)}
+            />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

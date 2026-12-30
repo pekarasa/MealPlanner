@@ -316,7 +316,7 @@ dish form on its own screen. Further screens are designed later with the user.
   Component tests.
 
 ### 8.4 Swipe to pick
-- [ ] Swipe a meal card to the right to pick it as a suggestion of the planning wizard (pointer
+- [x] Swipe a meal card to the right to pick it as a suggestion of the planning wizard (pointer
   events, threshold, snap back below it) with an accessible button as alternative. Tests.
 
 ### 8.5 Start screen navigation

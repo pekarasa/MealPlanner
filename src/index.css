@@ -19,6 +19,8 @@
   --danger-text: #5f1212;
   --danger-surface: #fdecea;
   --success-surface: #e8f5e9;
+  --pick-surface: #e5e5ea;
+  --pick-text: #1c1c1e;
 
   font-family:
     system-ui,
@@ -52,6 +54,8 @@
   --danger-text: #ffcdd2;
   --danger-surface: #3b1f1f;
   --success-surface: #1d2e1f;
+  --pick-surface: #3a3a3c;
+  --pick-text: #ffffff;
 }
 
 html,

@@ -1,4 +1,22 @@
+.swipeArea {
+  position: relative;
+  border-radius: 16px;
+}
+
+.action {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 1.25rem;
+  border-radius: 16px;
+  background: var(--pick-surface);
+  color: var(--pick-text);
+  font-weight: 600;
+}
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,6 +31,14 @@
     0 4px 12px rgba(0, 0, 0, 0.08);
   text-align: center;
   overflow-wrap: anywhere;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dragging {
+  transition: none;
 }
 
 .title {
@@ -24,4 +50,26 @@
 .variant {
   font-size: 0.9375rem;
   opacity: 0.9;
+}
+
+.pickButton {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  transform: translateY(-50%);
+  clip-path: inset(50%);
+}
+
+.pickButton:focus-visible {
+  clip-path: none;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
