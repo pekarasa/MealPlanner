@@ -12,6 +12,8 @@ import { describeWeekActionError, WEEK_TEXT } from './messages';
 import { WeekDayRow } from './WeekDayRow';
 import { WeekDiscardArea } from './WeekDiscardArea';
 import { WeekMoveDialog } from './WeekMoveDialog';
+import { WeekShareButton, type ShareStatus } from './WeekShareButton';
+import { weekImageDays } from './weekImage';
 import { weekMoveFromDrop } from './weekDragDrop';
 import type { WeekActionError } from './weekActions';
 import { discardedDishes, moveOptions, weekDayViews } from './weekView';
@@ -29,6 +31,7 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
   const headingId = useId();
   const sensors = useDragSensors();
   const [error, setError] = useState<string | null>(null);
+  const [shareStatus, setShareStatus] = useState<ShareStatus | null>(null);
   const [selectedDishId, setSelectedDishId] = useState<DishId | null>(null);
   const [isConfirmingFinish, setIsConfirmingFinish] = useState(false);
   const selectedDish = catalogue.dishes.find((dish) => dish.id === selectedDishId);
@@ -52,6 +55,11 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
       </h2>
 
       {error !== null && <ErrorBanner message={error} />}
+      {shareStatus !== null && (
+        <p role={shareStatus.isError ? 'alert' : 'status'} className={styles.status}>
+          {shareStatus.text}
+        </p>
+      )}
 
       {week === null ? (
         <p className={styles.empty}>{WEEK_TEXT.empty}</p>
@@ -79,6 +87,11 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
         <button type="button" onClick={onBack}>
           {WEEK_TEXT.back}
         </button>
+        <WeekShareButton
+          days={week === null ? [] : weekImageDays(catalogue, week)}
+          disabled={week === null}
+          onStatus={setShareStatus}
+        />
         <button
           type="button"
           className={styles.primary}

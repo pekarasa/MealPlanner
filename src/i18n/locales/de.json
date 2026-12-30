@@ -201,6 +201,7 @@
     "cancel": "Abbrechen",
     "moveTitle": "{title} verschieben",
     "moveHint": "Wähle den Tag oder den Verwerfen-Bereich.",
+    "share": "Teilen",
     "errors": {
       "dishNotInWeek": "Dieses Menü ist nicht mehr in der Woche.",
       "dayNotFound": "Dieser Tag gehört nicht mehr zur Woche."

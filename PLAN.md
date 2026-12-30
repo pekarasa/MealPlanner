@@ -395,7 +395,7 @@ user taps "Done" / "Fertig" to start a new planning.
   day or the discard area (labels in German and English). Component tests.
 
 ### 9.8 Share button
-- [ ] "Share" button in the action bar creates the PNG of the week and shares it through the Phase 4
+- [x] "Share" button in the action bar creates the PNG of the week and shares it through the Phase 4
   logic. The image text follows the current language setting. Adapt the image layout (4.1) and renderer (4.2) to `WeekPlan` (no leftovers, discard area
   not shown). Tests with mocked canvas and `navigator`.
 

@@ -201,6 +201,7 @@
     "cancel": "Cancel",
     "moveTitle": "Move {title}",
     "moveHint": "Choose the day or the discard area.",
+    "share": "Share",
     "errors": {
       "dishNotInWeek": "This meal is no longer in the week.",
       "dayNotFound": "This day is no longer part of the week."

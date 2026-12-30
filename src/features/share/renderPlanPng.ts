@@ -45,6 +45,15 @@ export async function renderPlanPng(
   return blob === null ? err({ code: 'encodingFailed' }) : ok(blob);
 }
 
+export function renderPlanPngInBrowser(
+  days: readonly PlanImageDay[],
+): Promise<Result<Blob, RenderError>> {
+  return renderPlanPng(days, {
+    devicePixelRatio: window.devicePixelRatio || 1,
+    createCanvas: () => document.createElement('canvas'),
+  });
+}
+
 function createTextMeasure(context: CanvasRenderingContext2D): TextMeasure {
   return (text, fontSize, weight) => {
     context.font = fontFor(fontSize, weight);

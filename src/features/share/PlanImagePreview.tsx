@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Result } from '../../shared/result';
 import { SHARE_TEXT } from './messages';
-import { renderPlanPng, type RenderError } from './renderPlanPng';
+import { renderPlanPngInBrowser, type RenderError } from './renderPlanPng';
 import { browserShareEnvironment, sharePlanImage, type ShareOutcome } from './sharePlanImage';
 import type { PlanImageDay } from './planImageDays';
 import styles from './PlanImagePreview.module.css';
@@ -20,7 +20,7 @@ interface PlanImagePreviewProps {
   readonly render?: PlanImageRenderer;
 }
 
-export function PlanImagePreview({ days, render = renderInBrowser }: PlanImagePreviewProps) {
+export function PlanImagePreview({ days, render = renderPlanPngInBrowser }: PlanImagePreviewProps) {
   const [preview, setPreview] = useState<PreviewState>({ status: 'loading' });
   const [shareMessage, setShareMessage] = useState<string | null>(null);
   const [shareFailed, setShareFailed] = useState(false);
@@ -76,11 +76,4 @@ export function PlanImagePreview({ days, render = renderInBrowser }: PlanImagePr
       {shareFailed && <p role="alert">{SHARE_TEXT.shareFailed}</p>}
     </div>
   );
-}
-
-function renderInBrowser(days: readonly PlanImageDay[]) {
-  return renderPlanPng(days, {
-    devicePixelRatio: window.devicePixelRatio || 1,
-    createCanvas: () => document.createElement('canvas'),
-  });
 }

@@ -201,3 +201,21 @@ describe('WeekScreen move dialog', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(WEEK_TEXT.errors.dayNotFound);
   });
 });
+
+describe('WeekScreen sharing', () => {
+  beforeEach(() => {
+    setActiveLanguage('en');
+  });
+
+  it('disables sharing when there is no week', () => {
+    renderWeek(null);
+
+    expect(screen.getByRole('button', { name: WEEK_TEXT.share })).toBeDisabled();
+  });
+
+  it('enables sharing when there is a week', () => {
+    renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    expect(screen.getByRole('button', { name: WEEK_TEXT.share })).toBeEnabled();
+  });
+});
