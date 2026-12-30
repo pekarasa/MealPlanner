@@ -522,7 +522,7 @@ others can be implemented directly. Each step is its own commit.
   - Lint tooling: `eslint` and `@eslint/js` 9 -> 10, `eslint-plugin-react-refresh` 0.4 -> 0.5,
     `globals` 16 -> 17. Done.
   - `typescript` 5.9 -> 6.0. Version 7 is not possible yet: `typescript-eslint` supports
-    `<6.1.0` only.
+    `<6.1.0` only. Done (6.0.3).
   - `@types/node` stays on 24 to match Node 24 (latest is 26).
   - `@dnd-kit/core` 6.3.1 is current but has had no release since 2024; keep it for now.
 
