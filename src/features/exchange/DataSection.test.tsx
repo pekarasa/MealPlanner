@@ -6,6 +6,8 @@ import { useCatalogue } from '../catalogue/useCatalogue';
 import { STORAGE_ERROR_MESSAGES } from '../../shared/messages';
 import type { StorageError } from '../../storage/storageError';
 import { createMemoryStore } from '../../test/memoryStore';
+import { createStoreWithoutDishes } from '../../test/catalogueStore';
+import { STARTER_DISHES } from '../../domain/starterDishes';
 import type { KeyValueStore } from '../../storage/keyValueStore';
 import { DataSection } from './DataSection';
 import { EXCHANGE_TEXT, EXPORT_FILE_NAME } from './messages';
@@ -47,7 +49,7 @@ describe('DataSection export', () => {
     ) {
       clicks.push({ href: this.href, download: this.download });
     });
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
 
     await user.click(screen.getByRole('button', { name: EXCHANGE_TEXT.exportButton }));
 
@@ -67,7 +69,7 @@ describe('DataSection export', () => {
 describe('DataSection import', () => {
   it('imports a chosen file and reports the summary', async () => {
     const user = userEvent.setup();
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
 
     await user.upload(
       screen.getByLabelText(EXCHANGE_TEXT.importLabel),
@@ -83,7 +85,7 @@ describe('DataSection import', () => {
 
   it('reports a file that is not valid JSON and keeps the catalogue', async () => {
     const user = userEvent.setup();
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
 
     await user.upload(
       screen.getByLabelText(EXCHANGE_TEXT.importLabel),
@@ -96,7 +98,7 @@ describe('DataSection import', () => {
 
   it('reports the location of invalid data', async () => {
     const user = userEvent.setup();
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
     const invalid = {
       ...SINGLE_DISH_DOCUMENT,
       dishes: [{ ...SINGLE_DISH_DOCUMENT.dishes[0], title: ' ' }],
@@ -125,7 +127,7 @@ describe('DataSection import', () => {
 
   it('reports a file that cannot be read', async () => {
     const user = userEvent.setup();
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
     const file = validFile(SINGLE_DISH_DOCUMENT);
     vi.spyOn(file, 'text').mockRejectedValue(new Error('NotReadableError'));
 
@@ -160,14 +162,14 @@ describe('DataSection import', () => {
     await user.click(screen.getByRole('button', { name: EXCHANGE_TEXT.exampleButton }));
 
     expect(screen.getByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.corrupt);
-    expect(screen.getByLabelText('dish count')).toHaveTextContent('0');
+    expect(screen.getByLabelText('dish count')).toHaveTextContent(String(STARTER_DISHES.length));
   });
 });
 
 describe('DataSection example data', () => {
   it('loads the example dishes and skips them on the second load', async () => {
     const user = userEvent.setup();
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
     const loadExample = screen.getByRole('button', { name: EXCHANGE_TEXT.exampleButton });
 
     await user.click(loadExample);
@@ -186,7 +188,7 @@ describe('DataSection example data', () => {
   });
 
   it('does nothing when the file picker is closed without a file', () => {
-    render(<Harness storage={ok(createMemoryStore())} />);
+    render(<Harness storage={ok(createStoreWithoutDishes())} />);
 
     fireEvent.change(screen.getByLabelText(EXCHANGE_TEXT.importLabel), { target: { files: [] } });
 

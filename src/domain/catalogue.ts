@@ -1,4 +1,11 @@
-import { createCategoryId, type CategoryId, type DishId, type IdGenerator } from './ids';
+import {
+  createCategoryId,
+  createDishId,
+  type CategoryId,
+  type DishId,
+  type IdGenerator,
+} from './ids';
+import { STARTER_CATEGORY_NAMES, STARTER_DISHES } from './starterDishes';
 
 export interface Category {
   readonly id: CategoryId;
@@ -19,14 +26,23 @@ export interface Catalogue {
   readonly dishes: readonly Dish[];
 }
 
-const DEFAULT_CATEGORY_NAMES: readonly string[] = ['Potatoes', 'Pasta', 'Rice'];
-
 export function createDefaultCatalogue(generate: IdGenerator): Catalogue {
-  return {
-    categories: DEFAULT_CATEGORY_NAMES.map((name) => ({
-      id: createCategoryId(generate),
-      name,
-    })),
-    dishes: [],
-  };
+  const categories: Category[] = STARTER_CATEGORY_NAMES.map((name) => ({
+    id: createCategoryId(generate),
+    name,
+  }));
+
+  const dishes: Dish[] = STARTER_DISHES.map((starter) => {
+    const category = categories.find((candidate) => candidate.name === starter.category);
+    return {
+      id: createDishId(generate),
+      title: starter.title,
+      categoryIds: category === undefined ? [] : [category.id],
+      ingredients: [...starter.ingredients],
+      source: starter.source,
+      variant: starter.variant,
+    };
+  });
+
+  return { categories, dishes };
 }

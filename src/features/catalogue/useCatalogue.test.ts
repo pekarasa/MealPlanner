@@ -6,6 +6,8 @@ import { err, ok } from '../../shared/result';
 import { CATALOGUE_STORAGE_KEY } from '../../storage/catalogueRepository';
 import type { KeyValueStore } from '../../storage/keyValueStore';
 import { createMemoryStore } from '../../test/memoryStore';
+import { createStoreWithoutDishes } from '../../test/catalogueStore';
+import { STARTER_CATEGORY_NAMES, STARTER_DISHES } from '../../domain/starterDishes';
 import { useCatalogue } from './useCatalogue';
 
 const STORED_RECORD = JSON.stringify({
@@ -36,9 +38,11 @@ describe('useCatalogue', () => {
     const { result } = renderWithStore(store);
 
     expect(result.current.catalogue.categories.map((category) => category.name)).toEqual([
-      'Potatoes',
       'Pasta',
-      'Rice',
+      'Kartoffeln',
+      'Reis',
+      'Sonstige',
+      'Kuchen und Wähen',
     ]);
     expect(result.current.loadError).toBeNull();
     expect(store.values.size).toBe(0);
@@ -53,7 +57,7 @@ describe('useCatalogue', () => {
   });
 
   it('adds a dish to the state and persists it', () => {
-    const store = createMemoryStore();
+    const store = createStoreWithoutDishes();
     const { result } = renderWithStore(store);
     const potatoesId = result.current.catalogue.categories[0].id;
 
@@ -68,8 +72,9 @@ describe('useCatalogue', () => {
   });
 
   it('returns a validation error and changes neither state nor storage', () => {
-    const store = createMemoryStore();
+    const store = createStoreWithoutDishes();
     const { result } = renderWithStore(store);
+    const storedBefore = store.values.get(CATALOGUE_STORAGE_KEY);
 
     let outcome;
     act(() => {
@@ -78,11 +83,11 @@ describe('useCatalogue', () => {
 
     expect(outcome).toEqual({ ok: false, error: { code: 'titleRequired' } });
     expect(result.current.catalogue.dishes).toEqual([]);
-    expect(store.values.size).toBe(0);
+    expect(store.values.get(CATALOGUE_STORAGE_KEY)).toBe(storedBefore);
   });
 
   it('updates and removes dishes', () => {
-    const { result } = renderWithStore(createMemoryStore());
+    const { result } = renderWithStore(createStoreWithoutDishes());
 
     act(() => {
       result.current.addDish(draft());
@@ -100,7 +105,7 @@ describe('useCatalogue', () => {
   });
 
   it('manages categories and keeps dishes when a category is deleted', () => {
-    const { result } = renderWithStore(createMemoryStore());
+    const { result } = renderWithStore(createStoreWithoutDishes());
 
     act(() => {
       result.current.createCategory('Cakes');
@@ -132,7 +137,7 @@ describe('useCatalogue', () => {
       code: 'corrupt',
       reason: 'stored data is not valid JSON',
     });
-    expect(result.current.catalogue.categories).toHaveLength(3);
+    expect(result.current.catalogue.categories).toHaveLength(STARTER_CATEGORY_NAMES.length);
 
     let outcome;
     act(() => {
@@ -155,7 +160,7 @@ describe('useCatalogue', () => {
     });
 
     expect(outcome).toEqual({ ok: false, error: { code: 'unavailable', cause } });
-    expect(result.current.catalogue.categories).toHaveLength(3);
+    expect(result.current.catalogue.categories).toHaveLength(STARTER_CATEGORY_NAMES.length);
   });
 
   it('reports a failed write and keeps the previous catalogue', () => {
@@ -174,6 +179,6 @@ describe('useCatalogue', () => {
     });
 
     expect(outcome).toEqual({ ok: false, error: { code: 'writeFailed', cause } });
-    expect(result.current.catalogue.dishes).toEqual([]);
+    expect(result.current.catalogue.dishes).toHaveLength(STARTER_DISHES.length);
   });
 });

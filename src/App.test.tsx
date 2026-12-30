@@ -15,6 +15,7 @@ import { toCatalogueRecord } from './storage/catalogueRecord';
 import { PLANNING_STORAGE_KEY } from './storage/planningRepository';
 import { toPlanningRecord } from './storage/planningRecord';
 import { CATALOGUE_FIXTURE } from './test/catalogueFixture';
+import { CATALOGUE_WITHOUT_DISHES } from './test/catalogueStore';
 import { goToStep } from './test/planningSteps';
 
 function storeFixture(planning?: PlanningState) {
@@ -22,6 +23,13 @@ function storeFixture(planning?: PlanningState) {
   if (planning !== undefined) {
     localStorage.setItem(PLANNING_STORAGE_KEY, JSON.stringify(toPlanningRecord(planning)));
   }
+}
+
+function storeWithoutDishes() {
+  localStorage.setItem(
+    CATALOGUE_STORAGE_KEY,
+    JSON.stringify(toCatalogueRecord(CATALOGUE_WITHOUT_DISHES)),
+  );
 }
 
 function mealList() {
@@ -40,6 +48,8 @@ describe('App', () => {
   });
 
   it('starts with the meals screen', () => {
+    storeWithoutDishes();
+
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 2, name: SCREEN_TEXT.meals })).toBeInTheDocument();
@@ -57,6 +67,7 @@ describe('App', () => {
 
   it('adds a meal on its own screen and returns to the list', async () => {
     const user = userEvent.setup();
+    storeWithoutDishes();
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: SCREEN_TEXT.addMeal }));

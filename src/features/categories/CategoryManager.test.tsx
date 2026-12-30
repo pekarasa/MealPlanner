@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { ok } from '../../shared/result';
 import { useCatalogue } from '../catalogue/useCatalogue';
-import { createMemoryStore } from '../../test/memoryStore';
+import { createStoreWithoutDishes } from '../../test/catalogueStore';
 import { CategoryManager } from './CategoryManager';
 import { CATEGORY_TEXT } from './messages';
 
 function Harness() {
-  const controller = useCatalogue(ok(createMemoryStore()));
+  const controller = useCatalogue(ok(createStoreWithoutDishes()));
   return <CategoryManager controller={controller} />;
 }
 

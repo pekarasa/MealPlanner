@@ -10,15 +10,27 @@ function sequentialIds(): () => string {
 }
 
 describe('createDefaultCatalogue', () => {
-  it('creates the default categories in order without dishes', () => {
+  it('creates the default categories in order', () => {
     const catalogue = createDefaultCatalogue(sequentialIds());
 
     expect(catalogue.categories.map((category) => category.name)).toEqual([
-      'Potatoes',
       'Pasta',
-      'Rice',
+      'Kartoffeln',
+      'Reis',
+      'Sonstige',
+      'Kuchen und Wähen',
     ]);
-    expect(catalogue.dishes).toEqual([]);
+  });
+
+  it('pre-fills the starter dishes, each in one existing category', () => {
+    const catalogue = createDefaultCatalogue(sequentialIds());
+    const categoryIds = new Set(catalogue.categories.map((category) => category.id));
+
+    expect(catalogue.dishes.length).toBeGreaterThan(0);
+    for (const dish of catalogue.dishes) {
+      expect(dish.categoryIds).toHaveLength(1);
+      expect(categoryIds.has(dish.categoryIds[0])).toBe(true);
+    }
   });
 
   it('gives every default category a distinct id', () => {

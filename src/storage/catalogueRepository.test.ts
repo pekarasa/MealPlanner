@@ -57,9 +57,11 @@ describe('loadCatalogue', () => {
     const result = loadCatalogue(store, sequentialIds());
 
     expect(result.ok && result.value.categories.map((category) => category.name)).toEqual([
-      'Potatoes',
       'Pasta',
-      'Rice',
+      'Kartoffeln',
+      'Reis',
+      'Sonstige',
+      'Kuchen und Wähen',
     ]);
     expect(store.values.size).toBe(0);
   });

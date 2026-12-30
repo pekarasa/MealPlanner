@@ -8,7 +8,7 @@ MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categ
   - **Capture**: add menu suggestions with title (required), category (one or more), ingredients (optional), source/recipe reference (optional), variant notes (optional)
   - **Categorise**: assign one or more categories to each dish; categories are user-defined (create, rename, delete)
   - **Delete**: remove dishes from the catalogue (with confirmation); deleting a category removes it from the dishes but keeps the dishes themselves
-  - Default categories: Potatoes, Pasta, Rice
+  - Default categories: Pasta, Kartoffeln, Reis, Sonstige, Kuchen und Wähen, pre-filled with the starter dishes
 - **Guided planning in four phases**
   1. Pick a few suggestions per category
   2. Assign the suggestions to weekdays (one or two dishes per day)
