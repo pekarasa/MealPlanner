@@ -1,28 +1,20 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import type { IsoDate } from './domain/dates';
-import type { DishId } from './domain/ids';
-import type { PlanningState } from './domain/plan';
 import { App } from './App';
 import { STORAGE_ERROR_MESSAGES } from './shared/messages';
 import { DISH_TEXT } from './features/dishes/messages';
 import { HOME_TEXT, pickMealLabel } from './features/home/messages';
-import { pickedCountLabel } from './features/planning/messages';
 import { LANGUAGE_TEXT, planButtonLabel, SCREEN_TEXT, THEME_TEXT } from './features/app/messages';
+import { WEEK_TEXT } from './features/week/messages';
 import { CATALOGUE_STORAGE_KEY } from './storage/catalogueRepository';
 import { toCatalogueRecord } from './storage/catalogueRecord';
-import { PLANNING_STORAGE_KEY } from './storage/planningRepository';
-import { toPlanningRecord } from './storage/planningRecord';
+import { WEEK_STORAGE_KEY } from './storage/weekRepository';
 import { CATALOGUE_FIXTURE } from './test/catalogueFixture';
 import { CATALOGUE_WITHOUT_DISHES } from './test/catalogueStore';
-import { goToStep } from './test/planningSteps';
 
-function storeFixture(planning?: PlanningState) {
+function storeFixture() {
   localStorage.setItem(CATALOGUE_STORAGE_KEY, JSON.stringify(toCatalogueRecord(CATALOGUE_FIXTURE)));
-  if (planning !== undefined) {
-    localStorage.setItem(PLANNING_STORAGE_KEY, JSON.stringify(toPlanningRecord(planning)));
-  }
 }
 
 function storeWithoutDishes() {
@@ -103,7 +95,7 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: planButtonLabel(1) })).toHaveTextContent('1');
   });
 
-  it('hands picked meals over to the planning wizard', async () => {
+  it('shows the picked meals on the week screen', async () => {
     const user = userEvent.setup();
     storeFixture();
     render(<App />);
@@ -111,20 +103,20 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: pickMealLabel('Gnocchi') }));
     await user.click(screen.getByRole('button', { name: planButtonLabel(1) }));
 
-    expect(screen.getByRole('heading', { name: SCREEN_TEXT.plan })).toBeInTheDocument();
-    expect(screen.getByText(pickedCountLabel(1))).toBeInTheDocument();
-    expect(screen.getByRole('checkbox', { name: 'Gnocchi' })).toBeChecked();
+    expect(screen.getByRole('heading', { name: WEEK_TEXT.title })).toBeInTheDocument();
+    expect(screen.getByText(WEEK_TEXT.today)).toBeInTheDocument();
+    expect(screen.getByText('Gnocchi')).toBeInTheDocument();
   });
 
-  it('shows a meal again when it is unpicked in the wizard', async () => {
+  it('shows the meals again on the start screen after the week is finished', async () => {
     const user = userEvent.setup();
-    storeFixture({ session: { phase: 1, suggestedDishIds: ['d2' as DishId] }, plan: null });
+    storeFixture();
     render(<App />);
-    expect(screen.queryByRole('button', { name: 'Gnocchi' })).not.toBeInTheDocument();
-
+    await user.click(screen.getByRole('button', { name: pickMealLabel('Gnocchi') }));
     await user.click(screen.getByRole('button', { name: planButtonLabel(1) }));
-    await user.click(screen.getByRole('checkbox', { name: 'Gnocchi' }));
-    await user.click(backButton());
+
+    await user.click(screen.getByRole('button', { name: WEEK_TEXT.done }));
+    await user.click(screen.getByRole('button', { name: WEEK_TEXT.doneConfirm }));
 
     expect(screen.getByRole('button', { name: 'Gnocchi' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: planButtonLabel(0) })).toBeInTheDocument();
@@ -175,36 +167,29 @@ describe('App', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.corrupt);
   });
 
-  it('removes a deleted dish from the plan and the leftovers', async () => {
+  it('removes a deleted dish from the week', async () => {
     const user = userEvent.setup();
-    const rotkraut = 'd1' as DishId;
-    const gnocchi = 'd2' as DishId;
-    storeFixture({
-      session: { phase: 1, suggestedDishIds: [rotkraut] },
-      plan: {
-        startDate: '2026-01-05' as IsoDate,
-        days: [
-          { date: '2026-01-05' as IsoDate, entries: [{ kind: 'dish', dishId: gnocchi }] },
-          {
-            date: '2026-01-06' as IsoDate,
-            entries: [
-              { kind: 'dish', dishId: rotkraut },
-              { kind: 'leftover', dishId: gnocchi },
-            ],
-          },
-        ],
-      },
-    });
+    storeFixture();
+    localStorage.setItem(
+      WEEK_STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        week: {
+          startDate: '2026-01-05',
+          dayDishIds: [['d1'], [], [], [], [], [], []],
+          discardedDishIds: ['d2'],
+        },
+      }),
+    );
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Gnocchi' }));
     await user.click(screen.getByRole('button', { name: DISH_TEXT.delete }));
     await user.click(screen.getByRole('button', { name: DISH_TEXT.deleteConfirm }));
-    await user.click(screen.getByRole('button', { name: planButtonLabel(1) }));
+    await user.click(screen.getByRole('button', { name: planButtonLabel(0) }));
 
-    expect(localStorage.getItem(PLANNING_STORAGE_KEY)).not.toContain('"d2"');
-    await goToStep(user, 2);
-    expect(screen.queryByText('Gnocchi')).not.toBeInTheDocument();
+    expect(localStorage.getItem(WEEK_STORAGE_KEY)).not.toContain('"d2"');
     expect(screen.getByText('Rotkraut')).toBeInTheDocument();
+    expect(screen.queryByText('Gnocchi')).not.toBeInTheDocument();
   });
 });

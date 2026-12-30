@@ -376,14 +376,14 @@ user taps "Done" / "Fertig" to start a new planning.
   a fresh week. Tests.
 
 ### 9.5 Week screen (display)
-- [ ] Week screen with seven day rows and the discard area: first row "Today" / "Heute", others as
+- [x] Week screen with seven day rows and the discard area: first row "Today" / "Heute", others as
   two-letter weekday abbreviation. Chips in the category colour, the day row shows its colour as
   background tint, the discard area lists its menus. Mobile-first, portrait layout. Component tests.
-- [ ] Action bar at the bottom of the week screen with "Back" / "Zurück", "Done" / "Fertig" and
-  "Share" / "Teilen". "Back" returns to the start screen to pick more menus; the week stays stored.
+- [x] Action bar at the bottom of the week screen with "Back" / "Zurück", "Done" / "Fertig" and
+  "Share" / "Teilen". (The "Share" button is added in 9.8.) "Back" returns to the start screen to pick more menus; the week stays stored.
   "Done" starts a new planning: after a confirmation dialog the week and the picked menus are
   cleared and the user returns to the start screen. Share is described in 9.8. Component tests.
-- [ ] Calendar icon on the start screen opens the week screen (replaces the wizard entry).
+- [x] Calendar icon on the start screen opens the week screen (replaces the wizard entry).
 
 ### 9.6 Drag and drop
 - [ ] Drag a chip from a day or the discard area onto another day or the discard area with
@@ -402,3 +402,18 @@ user taps "Done" / "Fertig" to start a new planning.
 ### 9.9 Remove the old wizard
 - [ ] Remove the Phase 3 wizard UI, the leftover and day swap/reorder code, the old plan storage and
   the Plan tab remnants. Update the App and accessibility tests and the README.
+
+## Phase 10 - Open questions from Phase 9
+
+Questions that came up while implementing Phase 9 are collected here. Each step is decided with the
+user first, then implemented as its own commit. Steps marked `[x]` are already resolved.
+
+### 10.1 Week rollover
+- [ ] Decide: the week keeps its start date until it is finished ("Done"), so "Today" stays on the
+  day it was created. Should the week move to the current day automatically when the app is opened
+  on a later day (e.g. drop past days and fill up from the discard area)?
+
+### 10.2 Meals picked after the week was created
+- [ ] Decide: meals picked on the start screen after the week was created are added to the discard
+  area (current behaviour). Should they instead be distributed over the days, or stay in the discard
+  area until dragged onto a day?

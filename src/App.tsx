@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { DishId } from './domain/ids';
+import { isoDateOf } from './domain/dates';
 import { describeCatalogueError } from './features/catalogue/messages';
 import {
   useCatalogue,
@@ -14,12 +15,15 @@ import { useLanguage, type LanguageController } from './features/app/useLanguage
 import { useTheme, type ThemeController } from './features/app/useTheme';
 import { DishEditor } from './features/dishes/DishEditor';
 import { HomeScreen } from './features/home/HomeScreen';
-import { PlanSection } from './features/planning/PlanSection';
-import { removeDishFromPlanning } from './features/planning/planningActions';
+import { removeDishFromPlanning, startNewPlan } from './features/planning/planningActions';
 import { usePlanning, type PlanningController } from './features/planning/usePlanning';
+import { prepareWeek, dropDishFromWeek } from './features/week/weekActions';
+import { WeekScreen } from './features/week/WeekScreen';
+import { useWeekPlan, type WeekPlanController } from './features/week/useWeekPlan';
 import { ErrorBanner } from './shared/components/ErrorBanner';
 import { describeStorageError } from './shared/messages';
 import { ok, type Result } from './shared/result';
+import type { StorageError } from './storage/storageError';
 import { openLocalStorage } from './storage/keyValueStore';
 import styles from './App.module.css';
 
@@ -28,21 +32,51 @@ export function App() {
   const language = useLanguage(storage);
   const catalogue = useCatalogue(storage);
   const planning = usePlanning(storage);
+  const week = useWeekPlan(storage);
   const theme = useTheme(storage);
   const [screen, setScreen] = useState<Screen>(HOME_SCREEN);
   const [hasNavigated, setHasNavigated] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   function removeDish(dishId: DishId): Result<void, CatalogueError> {
     const removed = catalogue.removeDish(dishId);
     if (!removed.ok) {
       return removed;
     }
-    return planning.update((state) => ok(removeDishFromPlanning(state, dishId)));
+    const forgotten = planning.update((state) => ok(removeDishFromPlanning(state, dishId)));
+    if (!forgotten.ok) {
+      return forgotten;
+    }
+    return week.update((state) => ok(dropDishFromWeek(state, dishId)));
   }
 
   function navigate(target: Screen) {
     setHasNavigated(true);
     setScreen(target);
+  }
+
+  function reportOutcome(outcome: Result<void, StorageError>): boolean {
+    setActionError(outcome.ok ? null : describeStorageError(outcome.error));
+    return outcome.ok;
+  }
+
+  function openWeek() {
+    const today = isoDateOf(new Date());
+    const picked = planning.state.session.suggestedDishIds;
+    reportOutcome(
+      week.update((state) =>
+        ok(prepareWeek(catalogue.catalogue, state, picked, today, Math.random)),
+      ),
+    );
+    navigate({ kind: 'week' });
+  }
+
+  function finishWeek() {
+    if (!reportOutcome(week.update(() => ok(null)))) {
+      return;
+    }
+    reportOutcome(planning.update(() => ok(startNewPlan())));
+    navigate(HOME_SCREEN);
   }
 
   const controller: CatalogueController = { ...catalogue, removeDish };
@@ -51,7 +85,10 @@ export function App() {
     <main className={styles.app}>
       <h1 className={styles.visuallyHidden}>{APP_TEXT.title}</h1>
 
-      {(controller.loadError !== null || planning.loadError !== null) && (
+      {(controller.loadError !== null ||
+        planning.loadError !== null ||
+        week.loadError !== null ||
+        actionError !== null) && (
         <div className={styles.banners}>
           {controller.loadError !== null && (
             <ErrorBanner message={describeCatalogueError(controller.loadError)} />
@@ -59,10 +96,25 @@ export function App() {
           {planning.loadError !== null && (
             <ErrorBanner message={describeStorageError(planning.loadError)} />
           )}
+          {week.loadError !== null && (
+            <ErrorBanner message={describeStorageError(week.loadError)} />
+          )}
+          {actionError !== null && <ErrorBanner message={actionError} />}
         </div>
       )}
 
-      {renderScreen({ screen, controller, planning, theme, language, hasNavigated, navigate })}
+      {renderScreen({
+        screen,
+        controller,
+        planning,
+        week,
+        theme,
+        language,
+        hasNavigated,
+        navigate,
+        openWeek,
+        finishWeek,
+      })}
     </main>
   );
 }
@@ -71,29 +123,38 @@ interface ScreenContext {
   readonly screen: Screen;
   readonly controller: CatalogueController;
   readonly planning: PlanningController;
+  readonly week: WeekPlanController;
   readonly theme: ThemeController;
   readonly language: LanguageController;
   readonly hasNavigated: boolean;
   readonly navigate: (target: Screen) => void;
+  readonly openWeek: () => void;
+  readonly finishWeek: () => void;
 }
 
 function renderScreen({
   screen,
   controller,
   planning,
+  week,
   theme,
   language,
   hasNavigated,
   navigate,
+  openWeek,
+  finishWeek,
 }: ScreenContext) {
   const goHome = () => navigate(HOME_SCREEN);
 
   switch (screen.kind) {
-    case 'plan':
+    case 'week':
       return (
-        <SubScreen title={SCREEN_TEXT.plan} onBack={goHome}>
-          <PlanSection catalogue={controller.catalogue} planning={planning} />
-        </SubScreen>
+        <WeekScreen
+          catalogue={controller.catalogue}
+          week={week.state}
+          onBack={goHome}
+          onFinish={finishWeek}
+        />
       );
     case 'settings':
       return (
@@ -127,7 +188,7 @@ function renderScreen({
       catalogue={controller.catalogue}
       planning={planning}
       focusTitle={hasNavigated}
-      onOpenPlan={() => navigate({ kind: 'plan' })}
+      onOpenWeek={openWeek}
       onOpenSettings={() => navigate({ kind: 'settings' })}
       onAddDish={() => navigate({ kind: 'newDish' })}
       onEditDish={(dishId) => navigate({ kind: 'editDish', dishId })}

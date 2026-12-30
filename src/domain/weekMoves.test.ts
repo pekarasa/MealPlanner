@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IsoDate } from './dates';
 import type { DishId } from './ids';
-import { DISCARD_AREA, moveDish } from './weekMoves';
+import { addToDiscardArea, DISCARD_AREA, moveDish, removeDishFromWeek } from './weekMoves';
 import { createWeekPlan, WEEK_LENGTH, type WeekPlan } from './week';
 
 const MONDAY = '2026-12-28' as IsoDate;
@@ -107,5 +107,31 @@ describe('moveDish', () => {
     moveDish(week, GNOCCHI, DISCARD_AREA);
 
     expect(dishIdsOfDay(week, 0)).toEqual([GNOCCHI]);
+  });
+});
+
+describe('addToDiscardArea', () => {
+  it('adds dishes that are not in the week to the discard area', () => {
+    const week = weekWith({ 0: [GNOCCHI] });
+
+    const result = addToDiscardArea(week, [GNOCCHI, CURRY]);
+
+    expect(result.discardedDishIds).toEqual([CURRY]);
+    expect(dishIdsOfDay(result, 0)).toEqual([GNOCCHI]);
+  });
+
+  it('keeps the week unchanged when all dishes are already in it', () => {
+    const week = weekWith({ 0: [GNOCCHI] }, [CURRY]);
+
+    expect(addToDiscardArea(week, [GNOCCHI, CURRY])).toEqual(week);
+  });
+});
+
+describe('removeDishFromWeek', () => {
+  it('removes a dish from its day and from the discard area', () => {
+    const week = weekWith({ 1: [GNOCCHI, CURRY] }, [RISOTTO]);
+
+    expect(dishIdsOfDay(removeDishFromWeek(week, GNOCCHI), 1)).toEqual([CURRY]);
+    expect(removeDishFromWeek(week, RISOTTO).discardedDishIds).toEqual([]);
   });
 });

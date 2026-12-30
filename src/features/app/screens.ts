@@ -2,7 +2,7 @@ import type { DishId } from '../../domain/ids';
 
 export type Screen =
   | { readonly kind: 'home' }
-  | { readonly kind: 'plan' }
+  | { readonly kind: 'week' }
   | { readonly kind: 'settings' }
   | { readonly kind: 'newDish' }
   | { readonly kind: 'editDish'; readonly dishId: DishId };

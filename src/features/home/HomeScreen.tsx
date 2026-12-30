@@ -14,7 +14,7 @@ interface HomeScreenProps {
   readonly catalogue: Catalogue;
   readonly planning: PlanningController;
   readonly focusTitle: boolean;
-  readonly onOpenPlan: () => void;
+  readonly onOpenWeek: () => void;
   readonly onOpenSettings: () => void;
   readonly onAddDish: () => void;
   readonly onEditDish: (dishId: DishId) => void;
@@ -24,7 +24,7 @@ export function HomeScreen({
   catalogue,
   planning,
   focusTitle,
-  onOpenPlan,
+  onOpenWeek,
   onOpenSettings,
   onAddDish,
   onEditDish,
@@ -60,7 +60,7 @@ export function HomeScreen({
           type="button"
           className={styles.toolbarButton}
           aria-label={planButtonLabel(pickedCount)}
-          onClick={onOpenPlan}
+          onClick={onOpenWeek}
         >
           <CalendarIcon className={styles.icon} />
           {pickedCount > 0 && (

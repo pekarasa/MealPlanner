@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, parseIsoDate, weekdayIndex, type IsoDate } from './dates';
+import { addDays, isoDateOf, parseIsoDate, weekdayIndex, type IsoDate } from './dates';
 
 describe('parseIsoDate', () => {
   it('accepts a calendar date in YYYY-MM-DD format', () => {
@@ -45,5 +45,11 @@ describe('weekdayIndex', () => {
     expect(weekdayIndex('2026-12-28' as IsoDate)).toBe(1);
     expect(weekdayIndex('2026-12-27' as IsoDate)).toBe(0);
     expect(weekdayIndex('2028-02-29' as IsoDate)).toBe(2);
+  });
+});
+
+describe('isoDateOf', () => {
+  it('formats the local calendar date with two-digit month and day', () => {
+    expect(isoDateOf(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
   });
 });

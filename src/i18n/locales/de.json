@@ -185,5 +185,19 @@
     "shareButton": "Bild teilen",
     "downloaded": "Teilen ist hier nicht verfügbar, deshalb wurde das Bild heruntergeladen.",
     "shareFailed": "Das Bild konnte nicht geteilt werden."
+  },
+  "week": {
+    "title": "Woche",
+    "today": "Heute",
+    "dayEmpty": "Kein Menü",
+    "discardArea": "Verwerfen",
+    "discardEmpty": "Keine verworfenen Menüs.",
+    "empty": "Noch keine Menüs ausgewählt. Wische auf dem Menü-Bildschirm nach rechts, um Menüs auszuwählen.",
+    "back": "Zurück",
+    "done": "Fertig",
+    "doneTitle": "Planung abschliessen?",
+    "doneMessage": "Die Woche und alle ausgewählten Menüs werden entfernt. Danach kannst du eine neue Planung starten.",
+    "doneConfirm": "Fertig",
+    "cancel": "Abbrechen"
   }
 }

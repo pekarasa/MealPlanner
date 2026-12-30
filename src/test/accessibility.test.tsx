@@ -4,6 +4,7 @@ import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
 import { planButtonLabel, SCREEN_TEXT } from '../features/app/messages';
+import { WEEK_TEXT } from '../features/week/messages';
 import { STORAGE_ERROR_MESSAGES } from '../shared/messages';
 import { CATALOGUE_STORAGE_KEY } from '../storage/catalogueRepository';
 import { toCatalogueRecord } from '../storage/catalogueRecord';
@@ -17,10 +18,10 @@ async function expectNoAccessibilityViolations() {
 }
 
 const SCREEN_BUTTONS = [
-  planButtonLabel(0),
-  SCREEN_TEXT.settings,
-  SCREEN_TEXT.addMeal,
-  'Gnocchi',
+  { open: planButtonLabel(0), back: WEEK_TEXT.back },
+  { open: SCREEN_TEXT.settings, back: SCREEN_TEXT.back },
+  { open: SCREEN_TEXT.addMeal, back: SCREEN_TEXT.back },
+  { open: 'Gnocchi', back: SCREEN_TEXT.back },
 ] as const;
 
 describe('accessibility', () => {
@@ -33,10 +34,10 @@ describe('accessibility', () => {
     render(<App />);
     await expectNoAccessibilityViolations();
 
-    for (const name of SCREEN_BUTTONS) {
-      await user.click(screen.getByRole('button', { name }));
+    for (const { open, back } of SCREEN_BUTTONS) {
+      await user.click(screen.getByRole('button', { name: open }));
       await expectNoAccessibilityViolations();
-      await user.click(screen.getByRole('button', { name: SCREEN_TEXT.back }));
+      await user.click(screen.getByRole('button', { name: back }));
     }
   });
 

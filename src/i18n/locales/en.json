@@ -185,5 +185,19 @@
     "shareButton": "Share image",
     "downloaded": "Sharing is not available here, so the image was downloaded.",
     "shareFailed": "The image could not be shared."
+  },
+  "week": {
+    "title": "Week",
+    "today": "Today",
+    "dayEmpty": "No meal",
+    "discardArea": "Discard",
+    "discardEmpty": "Nothing discarded.",
+    "empty": "No meals picked yet. Swipe meals to the right on the meals screen to pick them.",
+    "back": "Back",
+    "done": "Done",
+    "doneTitle": "Finish this planning?",
+    "doneMessage": "The week and all picked meals are removed. You can start a new planning afterwards.",
+    "doneConfirm": "Finish",
+    "cancel": "Cancel"
   }
 }
