@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { DishId } from './domain/ids';
+import type { MoveTarget } from './domain/weekMoves';
 import { isoDateOf } from './domain/dates';
 import { describeCatalogueError } from './features/catalogue/messages';
 import {
@@ -17,7 +18,12 @@ import { DishEditor } from './features/dishes/DishEditor';
 import { HomeScreen } from './features/home/HomeScreen';
 import { removeDishFromPlanning, startNewPlan } from './features/planning/planningActions';
 import { usePlanning, type PlanningController } from './features/planning/usePlanning';
-import { prepareWeek, dropDishFromWeek } from './features/week/weekActions';
+import {
+  dropDishFromWeek,
+  moveDishInWeek,
+  prepareWeek,
+  type WeekActionError,
+} from './features/week/weekActions';
 import { WeekScreen } from './features/week/WeekScreen';
 import { useWeekPlan, type WeekPlanController } from './features/week/useWeekPlan';
 import { ErrorBanner } from './shared/components/ErrorBanner';
@@ -58,6 +64,10 @@ export function App() {
   function reportOutcome(outcome: Result<void, StorageError>): boolean {
     setActionError(outcome.ok ? null : describeStorageError(outcome.error));
     return outcome.ok;
+  }
+
+  function moveWeekDish(dishId: DishId, target: MoveTarget): Result<void, WeekActionError> {
+    return week.update((state) => moveDishInWeek(state, dishId, target));
   }
 
   function openWeek() {
@@ -113,6 +123,7 @@ export function App() {
         hasNavigated,
         navigate,
         openWeek,
+        moveWeekDish,
         finishWeek,
       })}
     </main>
@@ -129,6 +140,7 @@ interface ScreenContext {
   readonly hasNavigated: boolean;
   readonly navigate: (target: Screen) => void;
   readonly openWeek: () => void;
+  readonly moveWeekDish: (dishId: DishId, target: MoveTarget) => Result<void, WeekActionError>;
   readonly finishWeek: () => void;
 }
 
@@ -142,6 +154,7 @@ function renderScreen({
   hasNavigated,
   navigate,
   openWeek,
+  moveWeekDish,
   finishWeek,
 }: ScreenContext) {
   const goHome = () => navigate(HOME_SCREEN);
@@ -152,6 +165,7 @@ function renderScreen({
         <WeekScreen
           catalogue={controller.catalogue}
           week={week.state}
+          onMove={moveWeekDish}
           onBack={goHome}
           onFinish={finishWeek}
         />

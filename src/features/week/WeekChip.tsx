@@ -1,5 +1,8 @@
+import { useDraggable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
 import type { Catalogue, Dish } from '../../domain/catalogue';
 import { dishColour, type CategoryColour } from '../home/categoryColours';
+import { weekDishDragId, type WeekDishDragData } from './weekDragDrop';
 import styles from './WeekChip.module.css';
 
 interface WeekChipProps {
@@ -8,9 +11,28 @@ interface WeekChipProps {
 }
 
 export function WeekChip({ dish, colour }: WeekChipProps) {
+  const data: WeekDishDragData = { kind: 'weekDish', dishId: dish.id };
+  const { setNodeRef, attributes, listeners, transform, isDragging } = useDraggable({
+    id: weekDishDragId(dish.id),
+    data,
+  });
+
   return (
-    <li className={styles.chip} style={{ backgroundColor: colour.background, color: colour.text }}>
-      {dish.title}
+    <li>
+      <button
+        ref={setNodeRef}
+        type="button"
+        {...attributes}
+        {...listeners}
+        className={isDragging ? `${styles.chip} ${styles.dragging}` : styles.chip}
+        style={{
+          backgroundColor: colour.background,
+          color: colour.text,
+          transform: CSS.Translate.toString(transform),
+        }}
+      >
+        {dish.title}
+      </button>
     </li>
   );
 }

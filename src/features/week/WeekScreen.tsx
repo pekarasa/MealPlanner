@@ -1,23 +1,43 @@
 import { useId, useState } from 'react';
+import { DndContext, type DragEndEvent } from '@dnd-kit/core';
 import type { Catalogue } from '../../domain/catalogue';
+import type { DishId } from '../../domain/ids';
 import type { WeekPlan } from '../../domain/week';
+import type { MoveTarget } from '../../domain/weekMoves';
 import { ConfirmDialog } from '../../shared/components/ConfirmDialog';
-import { ChipList } from './WeekChip';
+import { ErrorBanner } from '../../shared/components/ErrorBanner';
+import { useDragSensors } from '../../shared/dragSensors';
+import type { Result } from '../../shared/result';
+import { describeWeekActionError, WEEK_TEXT } from './messages';
 import { WeekDayRow } from './WeekDayRow';
-import { WEEK_TEXT } from './messages';
+import { WeekDiscardArea } from './WeekDiscardArea';
+import { weekMoveFromDrop } from './weekDragDrop';
+import type { WeekActionError } from './weekActions';
 import { discardedDishes, weekDayViews } from './weekView';
 import styles from './WeekScreen.module.css';
 
 interface WeekScreenProps {
   readonly catalogue: Catalogue;
   readonly week: WeekPlan | null;
+  readonly onMove: (dishId: DishId, target: MoveTarget) => Result<void, WeekActionError>;
   readonly onBack: () => void;
   readonly onFinish: () => void;
 }
 
-export function WeekScreen({ catalogue, week, onBack, onFinish }: WeekScreenProps) {
+export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekScreenProps) {
   const headingId = useId();
+  const sensors = useDragSensors();
+  const [error, setError] = useState<string | null>(null);
   const [isConfirmingFinish, setIsConfirmingFinish] = useState(false);
+
+  function handleDragEnd(event: DragEndEvent) {
+    const move = weekMoveFromDrop(event.active.data.current, event.over?.data.current);
+    if (move === null) {
+      return;
+    }
+    const outcome = onMove(move.dishId, move.target);
+    setError(outcome.ok ? null : describeWeekActionError(outcome.error));
+  }
 
   return (
     <section className={styles.screen} aria-labelledby={headingId}>
@@ -25,24 +45,19 @@ export function WeekScreen({ catalogue, week, onBack, onFinish }: WeekScreenProp
         {WEEK_TEXT.title}
       </h2>
 
+      {error !== null && <ErrorBanner message={error} />}
+
       {week === null ? (
         <p className={styles.empty}>{WEEK_TEXT.empty}</p>
       ) : (
-        <>
+        <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
           <ol className={styles.days}>
             {weekDayViews(catalogue, week).map((day) => (
               <WeekDayRow key={day.date} day={day} catalogue={catalogue} />
             ))}
           </ol>
-          <section className={styles.discard} aria-label={WEEK_TEXT.discardArea}>
-            <h3 className={styles.discardTitle}>{WEEK_TEXT.discardArea}</h3>
-            {week.discardedDishIds.length === 0 ? (
-              <p className={styles.muted}>{WEEK_TEXT.discardEmpty}</p>
-            ) : (
-              <ChipList dishes={discardedDishes(catalogue, week)} catalogue={catalogue} />
-            )}
-          </section>
-        </>
+          <WeekDiscardArea dishes={discardedDishes(catalogue, week)} catalogue={catalogue} />
+        </DndContext>
       )}
 
       <div className={styles.actionBar}>

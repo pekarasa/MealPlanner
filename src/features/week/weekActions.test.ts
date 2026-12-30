@@ -3,7 +3,8 @@ import type { IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
 import { createEmptyWeekPlan, createWeekPlan, WEEK_LENGTH } from '../../domain/week';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
-import { dropDishFromWeek, prepareWeek } from './weekActions';
+import { DISCARD_AREA } from '../../domain/weekMoves';
+import { dropDishFromWeek, moveDishInWeek, prepareWeek } from './weekActions';
 
 const TODAY = '2026-01-05' as IsoDate;
 const ROTKRAUT = 'd1' as DishId;
@@ -72,5 +73,27 @@ describe('dropDishFromWeek', () => {
 
   it('keeps the absence of a week', () => {
     expect(dropDishFromWeek(null, GNOCCHI)).toBeNull();
+  });
+});
+
+describe('moveDishInWeek', () => {
+  it('moves the dish inside the week', () => {
+    const week = weekWithDiscard([GNOCCHI]);
+
+    const result = moveDishInWeek(week, GNOCCHI, 0);
+
+    expect(result.ok && result.value?.days[0].dishIds).toEqual([GNOCCHI]);
+    expect(result.ok && result.value?.discardedDishIds).toEqual([]);
+  });
+
+  it('reports a dish that is not in the week', () => {
+    expect(moveDishInWeek(weekWithDiscard([]), GNOCCHI, DISCARD_AREA)).toEqual({
+      ok: false,
+      error: { code: 'dishNotInWeek', dishId: GNOCCHI },
+    });
+  });
+
+  it('does nothing when there is no week', () => {
+    expect(moveDishInWeek(null, GNOCCHI, 0)).toEqual({ ok: true, value: null });
   });
 });

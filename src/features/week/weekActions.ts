@@ -7,10 +7,28 @@ import {
   type RandomSource,
   type WeekCandidate,
 } from '../../domain/weekDistribution';
-import { addToDiscardArea, removeDishFromWeek } from '../../domain/weekMoves';
+import {
+  addToDiscardArea,
+  moveDish,
+  removeDishFromWeek,
+  type MoveError,
+  type MoveTarget,
+} from '../../domain/weekMoves';
+import { ok, type Result } from '../../shared/result';
+import type { StorageError } from '../../storage/storageError';
 import { primaryCategory } from '../home/categoryColours';
 
 const UNCATEGORISED_COLOUR_KEY = 'uncategorised';
+
+export type WeekActionError = MoveError | StorageError;
+
+export function moveDishInWeek(
+  week: WeekPlan | null,
+  dishId: DishId,
+  target: MoveTarget,
+): Result<WeekPlan | null, MoveError> {
+  return week === null ? ok(null) : moveDish(week, dishId, target);
+}
 
 export function prepareWeek(
   catalogue: Catalogue,

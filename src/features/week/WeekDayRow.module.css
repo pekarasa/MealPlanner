@@ -11,8 +11,17 @@
   background: color-mix(in srgb, var(--tint) 18%, var(--surface));
 }
 
+.over {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
 .label {
   flex: 0 0 4.5rem;
   font-weight: 700;
   color: var(--text-soft);
+}
+
+.empty {
+  color: var(--muted);
 }

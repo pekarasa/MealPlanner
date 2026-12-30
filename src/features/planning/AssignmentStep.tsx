@@ -24,7 +24,7 @@ import {
 import { DayCard } from './DayCard';
 import { dishTitle } from './dishTitle';
 import { placementFromDrop } from './dragDrop';
-import { usePlanningSensors } from './sensors';
+import { useDragSensors } from '../../shared/dragSensors';
 import { UnplacedDish } from './UnplacedDish';
 import type { PlanningController } from './usePlanning';
 import { describePlanningError, PLANNING_TEXT } from './messages';
@@ -55,7 +55,7 @@ export function AssignmentStep({ catalogue, planning }: AssignmentStepProps) {
   const [startText, setStartText] = useState(plan?.startDate ?? '');
   const [selectedDishId, setSelectedDishId] = useState<DishId | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const sensors = usePlanningSensors();
+  const sensors = useDragSensors();
 
   function run(change: PlanningChange): boolean {
     const result = planning.update(change);

@@ -1,0 +1,21 @@
+.area {
+  margin: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.over {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+}

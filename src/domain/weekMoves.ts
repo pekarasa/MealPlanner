@@ -48,7 +48,7 @@ function isInWeek(week: WeekPlan, dishId: DishId): boolean {
   );
 }
 
-function isValidDayIndex(index: number): boolean {
+export function isValidDayIndex(index: number): boolean {
   return Number.isInteger(index) && index >= 0 && index < WEEK_LENGTH;
 }
 

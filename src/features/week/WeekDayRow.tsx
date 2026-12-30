@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
+import { useDroppable } from '@dnd-kit/core';
 import type { Catalogue } from '../../domain/catalogue';
+import { WEEK_TEXT } from './messages';
 import { ChipList } from './WeekChip';
+import { weekDayDropId, type WeekTargetDropData } from './weekDragDrop';
 import type { WeekDayView } from './weekView';
 import styles from './WeekDayRow.module.css';
 
@@ -10,15 +13,27 @@ interface WeekDayRowProps {
 }
 
 export function WeekDayRow({ day, catalogue }: WeekDayRowProps) {
+  const data: WeekTargetDropData = { kind: 'weekTarget', target: day.index };
+  const { setNodeRef, isOver } = useDroppable({ id: weekDayDropId(day.index), data });
+
   return (
     <li
-      className={day.tint === null ? styles.row : `${styles.row} ${styles.tinted}`}
+      ref={setNodeRef}
+      className={classNames(styles.row, day.tint !== null && styles.tinted, isOver && styles.over)}
       style={tintStyle(day)}
     >
       <span className={styles.label}>{day.label}</span>
-      <ChipList dishes={day.dishes} catalogue={catalogue} />
+      {day.dishes.length === 0 ? (
+        <span className={styles.empty}>{WEEK_TEXT.dayEmpty}</span>
+      ) : (
+        <ChipList dishes={day.dishes} catalogue={catalogue} />
+      )}
     </li>
   );
+}
+
+function classNames(...names: (string | false)[]): string {
+  return names.filter(Boolean).join(' ');
 }
 
 function tintStyle(day: WeekDayView): CSSProperties | undefined {

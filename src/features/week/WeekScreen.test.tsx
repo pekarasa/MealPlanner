@@ -5,6 +5,7 @@ import type { IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
 import { createEmptyWeekPlan, createWeekPlan, WEEK_LENGTH, type WeekPlan } from '../../domain/week';
 import { setActiveLanguage } from '../../i18n/translator';
+import { ok } from '../../shared/result';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
 import { WeekScreen } from './WeekScreen';
 import { WEEK_TEXT } from './messages';
@@ -20,7 +21,10 @@ function weekWith(dayDishIds: Record<number, DishId[]>, discarded: DishId[] = []
   return result.value;
 }
 
-function renderWeek(week: WeekPlan | null, handlers = { onBack: vi.fn(), onFinish: vi.fn() }) {
+function renderWeek(
+  week: WeekPlan | null,
+  handlers = { onMove: vi.fn(() => ok(undefined)), onBack: vi.fn(), onFinish: vi.fn() },
+) {
   render(<WeekScreen catalogue={CATALOGUE_FIXTURE} week={week} {...handlers} />);
   return handlers;
 }
@@ -58,6 +62,18 @@ describe('WeekScreen', () => {
 
     const discard = screen.getByRole('region', { name: WEEK_TEXT.discardArea });
     expect(within(discard).getByText('Gemüsepfanne')).toBeInTheDocument();
+  });
+
+  it('shows that a day without meals is empty', () => {
+    renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    expect(within(dayRow('Tu')).getByText(WEEK_TEXT.dayEmpty)).toBeInTheDocument();
+  });
+
+  it('offers each chip as a draggable button', () => {
+    renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    expect(within(dayRow(WEEK_TEXT.today)).getByRole('button', { name: 'Rotkraut' })).toBeVisible();
   });
 
   it('shows the discard hint when nothing is discarded', () => {

@@ -386,7 +386,7 @@ user taps "Done" / "Fertig" to start a new planning.
 - [x] Calendar icon on the start screen opens the week screen (replaces the wizard entry).
 
 ### 9.6 Drag and drop
-- [ ] Drag a chip from a day or the discard area onto another day or the discard area with
+- [x] Drag a chip from a day or the discard area onto another day or the discard area with
   `@dnd-kit/core` (touch and pointer sensors). Drop handler uses `moveDish`. Tests for the drop
   handler logic and the component.
 

@@ -5,6 +5,7 @@ import { dishColour, type CategoryColour } from '../home/categoryColours';
 import { WEEK_TEXT, weekdayAbbreviation } from './messages';
 
 export interface WeekDayView {
+  readonly index: number;
   readonly date: IsoDate;
   readonly label: string;
   readonly dishes: readonly Dish[];
@@ -15,6 +16,7 @@ export function weekDayViews(catalogue: Catalogue, week: WeekPlan): WeekDayView[
   return week.days.map((day, index) => {
     const dishes = dishesOf(catalogue, day.dishIds);
     return {
+      index,
       date: day.date,
       label: index === 0 ? WEEK_TEXT.today : weekdayAbbreviation(day.date),
       dishes,

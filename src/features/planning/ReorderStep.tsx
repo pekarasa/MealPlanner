@@ -12,7 +12,7 @@ import { dayMoveFromDrop } from './dragDrop';
 import { movePlanDayContents, swapPlanDays } from './planningActions';
 import { describePlanningError, dayLabel, PLANNING_TEXT } from './messages';
 import type { PlanningController } from './usePlanning';
-import { usePlanningSensors } from './sensors';
+import { useDragSensors } from '../../shared/dragSensors';
 import styles from './ReorderStep.module.css';
 
 interface ReorderStepProps {
@@ -24,7 +24,7 @@ type ReorderChange = (state: PlanningState) => Result<PlanningState, ReorderErro
 
 export function ReorderStep({ catalogue, planning }: ReorderStepProps) {
   const headingId = useId();
-  const sensors = usePlanningSensors();
+  const sensors = useDragSensors();
   const [error, setError] = useState<string | null>(null);
   const days = planning.state.plan?.days ?? [];
 
