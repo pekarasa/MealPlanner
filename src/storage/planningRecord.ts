@@ -1,4 +1,3 @@
-import { parseIsoDate, type IsoDate } from '../domain/dates';
 import {
   createPlan,
   createPlanDay,
@@ -12,6 +11,7 @@ import {
 import type { DishId } from '../domain/ids';
 import { isObject, isString, isStringArray, parseArray, type JsonObject } from '../shared/json';
 import { err, ok, type Result } from '../shared/result';
+import { parseDate } from './recordValues';
 import type { StorageError } from './storageError';
 
 const PLANNING_SCHEMA_VERSION = 1;
@@ -116,18 +116,6 @@ function parseEntry(value: unknown): Result<PlanEntry, string> {
     return ok({ kind: 'leftover', dishId });
   }
   return err('has an invalid kind');
-}
-
-function parseDate(value: unknown): Result<IsoDate, string> {
-  if (!isString(value)) {
-    return err('date must be a text');
-  }
-
-  const parsed = parseIsoDate(value);
-  if (!parsed.ok) {
-    return err(`has an invalid date "${value}"`);
-  }
-  return ok(parsed.value);
 }
 
 function corrupt(reason: string): Result<never, StorageError> {

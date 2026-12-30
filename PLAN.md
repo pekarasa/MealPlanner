@@ -371,7 +371,7 @@ user taps "Done" / "Fertig" to start a new planning.
   Unit tests.
 
 ### 9.4 Week storage
-- [ ] Persist the `WeekPlan` in `localStorage` with a new schema version and a `useWeekPlan` hook.
+- [x] Persist the `WeekPlan` in `localStorage` with a new schema version and a `useWeekPlan` hook.
   The old planning storage (Phase 3.2) is not migrated; old data is dropped and the user starts with
   a fresh week. Tests.
 
