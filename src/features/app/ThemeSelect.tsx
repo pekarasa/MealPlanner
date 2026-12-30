@@ -3,7 +3,7 @@ import { describeStorageError } from '../../shared/messages';
 import type { ThemeController } from './useTheme';
 import { THEME_PREFERENCES, type ThemePreference } from './theme';
 import { THEME_TEXT } from './messages';
-import styles from './ThemeSelect.module.css';
+import styles from './SettingSelect.module.css';
 
 interface ThemeSelectProps {
   readonly theme: ThemeController;

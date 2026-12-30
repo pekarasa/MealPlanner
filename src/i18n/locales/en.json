@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "name": "English"
+  },
+  "app": {
+    "title": "MealPlanner"
+  },
+  "screen": {
+    "meals": "Meals",
+    "plan": "Plan",
+    "planWithPicked": "Plan, {count} picked",
+    "settings": "Settings",
+    "newDish": "New meal",
+    "editDish": "Edit meal",
+    "back": "Meals",
+    "addMeal": "Add meal",
+    "appearanceHeading": "Appearance",
+    "languageHeading": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "options": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "language": {
+    "label": "App language",
+    "system": "System default"
+  },
+  "storageErrors": {
+    "unavailable": "Saving on this device is not possible. Changes will not be kept.",
+    "corrupt": "Saved data could not be read. It is kept unchanged and changes are disabled.",
+    "unsupportedVersion": "Saved data was written by a newer version of the app. Changes are disabled.",
+    "writeFailed": "Changes could not be saved on this device."
+  },
+  "catalogueErrors": {
+    "titleRequired": "Enter a title.",
+    "unknownCategory": "A selected category no longer exists. Reload the page and try again.",
+    "dishNotFound": "This dish no longer exists.",
+    "nameRequired": "Enter a category name.",
+    "nameTaken": "A category named \"{name}\" already exists.",
+    "categoryNotFound": "This category no longer exists."
+  },
+  "categories": {
+    "heading": "Categories",
+    "emptyState": "No categories yet.",
+    "newCategoryLabel": "New category name",
+    "addCategory": "Add category",
+    "rename": "Rename",
+    "renameLabel": "Rename {name}",
+    "delete": "Delete",
+    "deleteLabel": "Delete {name}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "deleteConfirmTitle": "Delete this category?",
+    "deleteConfirmMessage": "The category is removed from all dishes. The dishes themselves are kept.",
+    "deleteConfirm": "Delete category"
+  },
+  "dishes": {
+    "titleLabel": "Title",
+    "categoriesLegend": "Categories",
+    "ingredientsLabel": "Ingredients",
+    "ingredientsHint": "One ingredient per line.",
+    "sourceLabel": "Source",
+    "variantLabel": "Variant",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete dish",
+    "deleteConfirmTitle": "Delete this dish?",
+    "deleteConfirmMessage": "The dish is removed from the catalogue. This cannot be undone.",
+    "deleteConfirm": "Delete"
+  },
+  "exchange": {
+    "heading": "Data",
+    "exportHeading": "Export dishes",
+    "exportDescription": "Download all dishes and categories as a JSON file.",
+    "exportButton": "Export dishes",
+    "importHeading": "Import dishes",
+    "importDescription": "Choose a JSON file exported from MealPlanner. Dishes that already exist are skipped.",
+    "importLabel": "Import file",
+    "exampleHeading": "Example dishes",
+    "exampleDescription": "Add the example dishes from the project documentation. Dishes that already exist are skipped.",
+    "exampleButton": "Load example dishes",
+    "fileReadError": "The file could not be read.",
+    "invalidJson": "The file is not valid JSON.",
+    "unsupportedVersion": "This file uses format version {version}, which is not supported.",
+    "invalidField": "Invalid data at {path}: {problem}.",
+    "fieldProblems": {
+      "notDocument": "must be a JSON object",
+      "notObject": "must be an object",
+      "notList": "must be a list",
+      "notText": "must be a non-empty text",
+      "notOptionalText": "must be a text or null",
+      "duplicate": "contains \"{value}\" more than once"
+    },
+    "importSummary": "Added {dishes} and {categories}. Skipped {skipped} that already exist.",
+    "dishCount": {
+      "one": "{count} dish",
+      "other": "{count} dishes"
+    },
+    "categoryCount": {
+      "one": "{count} category",
+      "other": "{count} categories"
+    }
+  },
+  "home": {
+    "listLabel": "Meals",
+    "emptyCatalogue": "No meals yet. Tap + to add your first meal.",
+    "allPicked": "All meals are picked for the plan.",
+    "pick": "Pick",
+    "pickLabel": "Pick {title}",
+    "swipeHint": "Swipe a meal to the right to pick it for the plan."
+  },
+  "planning": {
+    "steps": {
+      "1": "Pick",
+      "2": "Place",
+      "3": "Discard",
+      "4": "Reorder"
+    },
+    "stepButton": "{phase}. {label}",
+    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "dayLabel": "{weekday}, {date}",
+    "pickedCount": "{count} picked",
+    "stepsLabel": "Planning steps",
+    "back": "Back",
+    "next": "Next",
+    "startNewPlan": "Start new plan",
+    "startNewPlanTitle": "Start a new plan?",
+    "startNewPlanMessage": "The current plan and all picked suggestions are removed. Dishes in the catalogue are kept.",
+    "startNewPlanConfirm": "Start new plan",
+    "cancel": "Cancel",
+    "suggestionsHeading": "Pick suggestions",
+    "noDishes": "There are no dishes yet. Add dishes in the Dishes tab first.",
+    "searchLabel": "Search by title or ingredient",
+    "noMatches": "No dishes match your search.",
+    "uncategorisedGroup": "Uncategorised",
+    "assignmentHeading": "Place dishes on days",
+    "startHeading": "Start date",
+    "startDateLabel": "Start date",
+    "startPlanning": "Start planning",
+    "changeStart": "Change start date",
+    "addDay": "Add day",
+    "noDays": "No days yet. Add a day to start placing dishes.",
+    "unassignedHeading": "Not placed yet",
+    "noSuggestions": "Pick dishes in the step above first.",
+    "allPlaced": "All picked dishes are placed.",
+    "discardHeading": "Discard remaining suggestions",
+    "discardEmpty": "No suggestions are left to discard.",
+    "discard": "Discard",
+    "discardAll": "Discard all remaining",
+    "selectHint": "Tap a dish, then tap the day where it should go.",
+    "placeOn": "Place on",
+    "remove": "Remove",
+    "removeDay": "Remove day",
+    "dishNoLongerExists": "This dish no longer exists.",
+    "invalidDate": "Enter a valid date.",
+    "dishNotSuggested": "Only picked dishes can be placed on a day.",
+    "dishAlreadyPlaced": "This dish is already placed on a day.",
+    "dayNotFound": "This day is no longer part of the plan.",
+    "dayFull": "This day already has two dishes.",
+    "leftoverNotAvailable": "A leftover needs a dish from an earlier day that is not yet a leftover here.",
+    "leftover": "Rest",
+    "addLeftover": "Add leftover",
+    "addLeftoverFrom": "Rest from",
+    "noPlan": "Start planning first.",
+    "leftoverBeforeDish": "This change would place a leftover before its dish. Remove the leftover first.",
+    "reorderHeading": "Reorder days",
+    "reorderHint": "Drag a day to another day or use the swap buttons. Only the dishes move, the dates stay.",
+    "reorderEmpty": "Add days first.",
+    "swapPrevious": "Swap with previous day",
+    "swapNext": "Swap with next day",
+    "moveHandle": "Move",
+    "overviewHeading": "Overview",
+    "overviewEmpty": "The plan is empty. Place dishes on days to see them here.",
+    "overviewNothing": "Nothing planned"
+  },
+  "share": {
+    "imageTitle": "Meal plan",
+    "previewAlt": "Preview of the meal plan image",
+    "previewLoading": "Preparing the image...",
+    "previewFailed": "The image could not be created on this device.",
+    "shareButton": "Share image",
+    "downloaded": "Sharing is not available here, so the image was downloaded.",
+    "shareFailed": "The image could not be shared."
+  }
+}

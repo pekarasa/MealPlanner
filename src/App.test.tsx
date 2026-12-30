@@ -9,7 +9,7 @@ import { STORAGE_ERROR_MESSAGES } from './shared/messages';
 import { DISH_TEXT } from './features/dishes/messages';
 import { HOME_TEXT, pickMealLabel } from './features/home/messages';
 import { pickedCountLabel } from './features/planning/messages';
-import { planButtonLabel, SCREEN_TEXT, THEME_TEXT } from './features/app/messages';
+import { LANGUAGE_TEXT, planButtonLabel, SCREEN_TEXT, THEME_TEXT } from './features/app/messages';
 import { CATALOGUE_STORAGE_KEY } from './storage/catalogueRepository';
 import { toCatalogueRecord } from './storage/catalogueRecord';
 import { PLANNING_STORAGE_KEY } from './storage/planningRepository';
@@ -140,6 +140,25 @@ describe('App', () => {
     expect(document.documentElement.dataset.theme).toBe('dark');
     await user.click(backButton());
     expect(screen.getByRole('heading', { name: SCREEN_TEXT.meals })).toBeInTheDocument();
+  });
+
+  it('switches the language in the settings and keeps it after a restart', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+
+    await user.click(screen.getByRole('button', { name: SCREEN_TEXT.settings }));
+    await user.selectOptions(screen.getByRole('combobox', { name: LANGUAGE_TEXT.label }), 'de');
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Einstellungen' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Design' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('de');
+    await user.click(screen.getByRole('button', { name: 'Menüs' }));
+    expect(screen.getByRole('heading', { level: 2, name: 'Menüs' })).toBeInTheDocument();
+
+    unmount();
+    render(<App />);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Menüs' })).toBeInTheDocument();
   });
 
   it('shows no error banner when storage works', () => {

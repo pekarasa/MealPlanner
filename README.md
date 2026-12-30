@@ -163,6 +163,21 @@ No app store is needed.
 - **iPhone:** Open the page in Safari, tap the share button and choose
   "Add to Home Screen".
 
+## Languages
+
+The language can be chosen under Settings. By default the app follows the language of the
+device and falls back to English.
+
+All texts live in one JSON file per language in [`src/i18n/locales`](src/i18n/locales).
+`en.json` is the reference. To add a language:
+
+1. Copy `en.json` to `<code>.json`, using the language code as file name (e.g. `fr.json`).
+2. Set `meta.name` to the name of the language in that language (e.g. `Français`).
+3. Translate the texts. Keep the placeholders in braces such as `{count}` or `{name}` unchanged.
+
+The new file is picked up automatically and appears in the language selection. Texts that are
+missing in a file are shown in English; a test reports missing or extra texts and placeholders.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

@@ -70,7 +70,7 @@ describe('parseExchangeDocument', () => {
   it('rejects a root value that is not an object', () => {
     expect(parseJson(['not', 'an', 'object'])).toEqual({
       ok: false,
-      error: { code: 'invalidField', path: 'document', problem: 'must be a JSON object' },
+      error: { code: 'invalidField', path: 'document', problem: { code: 'notDocument' } },
     });
   });
 
@@ -82,7 +82,7 @@ describe('parseExchangeDocument', () => {
       error: {
         code: 'invalidField',
         path: 'dishes[1].title',
-        problem: 'must be a non-empty text',
+        problem: { code: 'notText' },
       },
     });
   });
@@ -95,7 +95,7 @@ describe('parseExchangeDocument', () => {
       error: {
         code: 'invalidField',
         path: 'dishes[0].title',
-        problem: 'must be a non-empty text',
+        problem: { code: 'notText' },
       },
     });
   });
@@ -103,7 +103,7 @@ describe('parseExchangeDocument', () => {
   it('rejects categories that are not a list', () => {
     expect(parseJson({ ...VALID_DOCUMENT, categories: 'Potatoes' })).toEqual({
       ok: false,
-      error: { code: 'invalidField', path: 'categories', problem: 'must be a list' },
+      error: { code: 'invalidField', path: 'categories', problem: { code: 'notList' } },
     });
   });
 
@@ -115,7 +115,7 @@ describe('parseExchangeDocument', () => {
       error: {
         code: 'invalidField',
         path: 'dishes[0].ingredients[1]',
-        problem: 'must be a non-empty text',
+        problem: { code: 'notText' },
       },
     });
   });
@@ -128,7 +128,7 @@ describe('parseExchangeDocument', () => {
       error: {
         code: 'invalidField',
         path: 'dishes[0].source',
-        problem: 'must be a text or null',
+        problem: { code: 'notOptionalText' },
       },
     });
   });
@@ -139,7 +139,7 @@ describe('parseExchangeDocument', () => {
       error: {
         code: 'invalidField',
         path: 'categories',
-        problem: 'contains "rice " more than once',
+        problem: { code: 'duplicate', value: 'rice ' },
       },
     });
   });
@@ -149,7 +149,7 @@ describe('parseExchangeDocument dish details', () => {
   it('rejects a dish that is not an object', () => {
     expect(parseJson({ ...VALID_DOCUMENT, dishes: ['Gnocchi'] })).toEqual({
       ok: false,
-      error: { code: 'invalidField', path: 'dishes[0]', problem: 'must be an object' },
+      error: { code: 'invalidField', path: 'dishes[0]', problem: { code: 'notObject' } },
     });
   });
 
@@ -158,7 +158,7 @@ describe('parseExchangeDocument dish details', () => {
 
     expect(parseJson({ ...VALID_DOCUMENT, dishes })).toEqual({
       ok: false,
-      error: { code: 'invalidField', path: 'dishes[0].categories', problem: 'must be a list' },
+      error: { code: 'invalidField', path: 'dishes[0].categories', problem: { code: 'notList' } },
     });
   });
 
@@ -170,7 +170,7 @@ describe('parseExchangeDocument dish details', () => {
       error: {
         code: 'invalidField',
         path: 'dishes[0].variant',
-        problem: 'must be a text or null',
+        problem: { code: 'notOptionalText' },
       },
     });
   });

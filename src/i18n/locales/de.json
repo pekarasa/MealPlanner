@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "name": "Deutsch"
+  },
+  "app": {
+    "title": "MealPlanner"
+  },
+  "screen": {
+    "meals": "Menüs",
+    "plan": "Plan",
+    "planWithPicked": "Plan, {count} ausgewählt",
+    "settings": "Einstellungen",
+    "newDish": "Neues Menü",
+    "editDish": "Menü bearbeiten",
+    "back": "Menüs",
+    "addMeal": "Menü hinzufügen",
+    "appearanceHeading": "Darstellung",
+    "languageHeading": "Sprache"
+  },
+  "theme": {
+    "label": "Design",
+    "options": {
+      "system": "System",
+      "light": "Hell",
+      "dark": "Dunkel"
+    }
+  },
+  "language": {
+    "label": "Sprache der App",
+    "system": "Systemsprache"
+  },
+  "storageErrors": {
+    "unavailable": "Speichern ist auf diesem Gerät nicht möglich. Änderungen gehen verloren.",
+    "corrupt": "Gespeicherte Daten konnten nicht gelesen werden. Sie bleiben unverändert, Änderungen sind deaktiviert.",
+    "unsupportedVersion": "Die gespeicherten Daten stammen von einer neueren App-Version. Änderungen sind deaktiviert.",
+    "writeFailed": "Änderungen konnten auf diesem Gerät nicht gespeichert werden."
+  },
+  "catalogueErrors": {
+    "titleRequired": "Gib einen Titel ein.",
+    "unknownCategory": "Eine ausgewählte Kategorie existiert nicht mehr. Lade die Seite neu und versuche es nochmals.",
+    "dishNotFound": "Dieses Menü existiert nicht mehr.",
+    "nameRequired": "Gib einen Kategorienamen ein.",
+    "nameTaken": "Eine Kategorie namens «{name}» existiert bereits.",
+    "categoryNotFound": "Diese Kategorie existiert nicht mehr."
+  },
+  "categories": {
+    "heading": "Kategorien",
+    "emptyState": "Noch keine Kategorien.",
+    "newCategoryLabel": "Name der neuen Kategorie",
+    "addCategory": "Kategorie hinzufügen",
+    "rename": "Umbenennen",
+    "renameLabel": "{name} umbenennen",
+    "delete": "Löschen",
+    "deleteLabel": "{name} löschen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "deleteConfirmTitle": "Diese Kategorie löschen?",
+    "deleteConfirmMessage": "Die Kategorie wird bei allen Menüs entfernt. Die Menüs selbst bleiben erhalten.",
+    "deleteConfirm": "Kategorie löschen"
+  },
+  "dishes": {
+    "titleLabel": "Titel",
+    "categoriesLegend": "Kategorien",
+    "ingredientsLabel": "Zutaten",
+    "ingredientsHint": "Eine Zutat pro Zeile.",
+    "sourceLabel": "Quelle",
+    "variantLabel": "Variante",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Menü löschen",
+    "deleteConfirmTitle": "Dieses Menü löschen?",
+    "deleteConfirmMessage": "Das Menü wird aus dem Katalog entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "deleteConfirm": "Löschen"
+  },
+  "exchange": {
+    "heading": "Daten",
+    "exportHeading": "Menüs exportieren",
+    "exportDescription": "Alle Menüs und Kategorien als JSON-Datei herunterladen.",
+    "exportButton": "Menüs exportieren",
+    "importHeading": "Menüs importieren",
+    "importDescription": "Wähle eine aus MealPlanner exportierte JSON-Datei. Bereits vorhandene Menüs werden übersprungen.",
+    "importLabel": "Datei importieren",
+    "exampleHeading": "Beispielmenüs",
+    "exampleDescription": "Die Beispielmenüs aus der Projektdokumentation hinzufügen. Bereits vorhandene Menüs werden übersprungen.",
+    "exampleButton": "Beispielmenüs laden",
+    "fileReadError": "Die Datei konnte nicht gelesen werden.",
+    "invalidJson": "Die Datei enthält kein gültiges JSON.",
+    "unsupportedVersion": "Diese Datei verwendet die Formatversion {version}, die nicht unterstützt wird.",
+    "invalidField": "Ungültige Daten bei {path}: {problem}.",
+    "fieldProblems": {
+      "notDocument": "muss ein JSON-Objekt sein",
+      "notObject": "muss ein Objekt sein",
+      "notList": "muss eine Liste sein",
+      "notText": "muss ein nicht leerer Text sein",
+      "notOptionalText": "muss ein Text oder null sein",
+      "duplicate": "enthält «{value}» mehrfach"
+    },
+    "importSummary": "{dishes} und {categories} hinzugefügt. {skipped} bereits vorhanden und übersprungen.",
+    "dishCount": {
+      "one": "{count} Menü",
+      "other": "{count} Menüs"
+    },
+    "categoryCount": {
+      "one": "{count} Kategorie",
+      "other": "{count} Kategorien"
+    }
+  },
+  "home": {
+    "listLabel": "Menüs",
+    "emptyCatalogue": "Noch keine Menüs. Tippe auf +, um dein erstes Menü hinzuzufügen.",
+    "allPicked": "Alle Menüs sind für den Plan ausgewählt.",
+    "pick": "Auswählen",
+    "pickLabel": "{title} auswählen",
+    "swipeHint": "Wische ein Menü nach rechts, um es für den Plan auszuwählen."
+  },
+  "planning": {
+    "steps": {
+      "1": "Auswählen",
+      "2": "Verteilen",
+      "3": "Verwerfen",
+      "4": "Ordnen"
+    },
+    "stepButton": "{phase}. {label}",
+    "weekdays": ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+    "dayLabel": "{weekday}, {date}",
+    "pickedCount": "{count} ausgewählt",
+    "stepsLabel": "Planungsschritte",
+    "back": "Zurück",
+    "next": "Weiter",
+    "startNewPlan": "Neuen Plan beginnen",
+    "startNewPlanTitle": "Neuen Plan beginnen?",
+    "startNewPlanMessage": "Der aktuelle Plan und alle ausgewählten Vorschläge werden entfernt. Die Menüs im Katalog bleiben erhalten.",
+    "startNewPlanConfirm": "Neuen Plan beginnen",
+    "cancel": "Abbrechen",
+    "suggestionsHeading": "Vorschläge auswählen",
+    "noDishes": "Es gibt noch keine Menüs. Füge zuerst Menüs hinzu.",
+    "searchLabel": "Nach Titel oder Zutat suchen",
+    "noMatches": "Keine Menüs passen zu deiner Suche.",
+    "uncategorisedGroup": "Ohne Kategorie",
+    "assignmentHeading": "Menüs auf Tage verteilen",
+    "startHeading": "Startdatum",
+    "startDateLabel": "Startdatum",
+    "startPlanning": "Planung beginnen",
+    "changeStart": "Startdatum ändern",
+    "addDay": "Tag hinzufügen",
+    "noDays": "Noch keine Tage. Füge einen Tag hinzu, um Menüs zu verteilen.",
+    "unassignedHeading": "Noch nicht verteilt",
+    "noSuggestions": "Wähle zuerst im vorherigen Schritt Menüs aus.",
+    "allPlaced": "Alle ausgewählten Menüs sind verteilt.",
+    "discardHeading": "Übrige Vorschläge verwerfen",
+    "discardEmpty": "Es gibt keine Vorschläge mehr zum Verwerfen.",
+    "discard": "Verwerfen",
+    "discardAll": "Alle übrigen verwerfen",
+    "selectHint": "Tippe auf ein Menü und dann auf den Tag, an dem es geplant werden soll.",
+    "placeOn": "Planen am",
+    "remove": "Entfernen",
+    "removeDay": "Tag entfernen",
+    "dishNoLongerExists": "Dieses Menü existiert nicht mehr.",
+    "invalidDate": "Gib ein gültiges Datum ein.",
+    "dishNotSuggested": "Nur ausgewählte Menüs können auf einen Tag verteilt werden.",
+    "dishAlreadyPlaced": "Dieses Menü ist bereits einem Tag zugeordnet.",
+    "dayNotFound": "Dieser Tag ist nicht mehr Teil des Plans.",
+    "dayFull": "Dieser Tag hat bereits zwei Menüs.",
+    "leftoverNotAvailable": "Ein Rest braucht ein Menü von einem früheren Tag, das hier noch nicht als Rest eingetragen ist.",
+    "leftover": "Rest",
+    "addLeftover": "Rest hinzufügen",
+    "addLeftoverFrom": "Rest von",
+    "noPlan": "Beginne zuerst mit der Planung.",
+    "leftoverBeforeDish": "Durch diese Änderung käme ein Rest vor sein Menü. Entferne zuerst den Rest.",
+    "reorderHeading": "Tage ordnen",
+    "reorderHint": "Ziehe einen Tag auf einen anderen oder verwende die Tausch-Schaltflächen. Nur die Menüs werden verschoben, die Daten bleiben.",
+    "reorderEmpty": "Füge zuerst Tage hinzu.",
+    "swapPrevious": "Mit vorherigem Tag tauschen",
+    "swapNext": "Mit nächstem Tag tauschen",
+    "moveHandle": "Verschieben",
+    "overviewHeading": "Übersicht",
+    "overviewEmpty": "Der Plan ist leer. Verteile Menüs auf Tage, um sie hier zu sehen.",
+    "overviewNothing": "Nichts geplant"
+  },
+  "share": {
+    "imageTitle": "Menüplan",
+    "previewAlt": "Vorschau des Menüplan-Bilds",
+    "previewLoading": "Bild wird erstellt...",
+    "previewFailed": "Das Bild konnte auf diesem Gerät nicht erstellt werden.",
+    "shareButton": "Bild teilen",
+    "downloaded": "Teilen ist hier nicht verfügbar, deshalb wurde das Bild heruntergeladen.",
+    "shareFailed": "Das Bild konnte nicht geteilt werden."
+  }
+}

@@ -10,6 +10,7 @@ import { APP_TEXT, SCREEN_TEXT } from './features/app/messages';
 import { HOME_SCREEN, type Screen } from './features/app/screens';
 import { SettingsScreen } from './features/app/SettingsScreen';
 import { SubScreen } from './features/app/SubScreen';
+import { useLanguage, type LanguageController } from './features/app/useLanguage';
 import { useTheme, type ThemeController } from './features/app/useTheme';
 import { DishEditor } from './features/dishes/DishEditor';
 import { HomeScreen } from './features/home/HomeScreen';
@@ -24,6 +25,7 @@ import styles from './App.module.css';
 
 export function App() {
   const [storage] = useState(openLocalStorage);
+  const language = useLanguage(storage);
   const catalogue = useCatalogue(storage);
   const planning = usePlanning(storage);
   const theme = useTheme(storage);
@@ -60,7 +62,7 @@ export function App() {
         </div>
       )}
 
-      {renderScreen({ screen, controller, planning, theme, hasNavigated, navigate })}
+      {renderScreen({ screen, controller, planning, theme, language, hasNavigated, navigate })}
     </main>
   );
 }
@@ -70,6 +72,7 @@ interface ScreenContext {
   readonly controller: CatalogueController;
   readonly planning: PlanningController;
   readonly theme: ThemeController;
+  readonly language: LanguageController;
   readonly hasNavigated: boolean;
   readonly navigate: (target: Screen) => void;
 }
@@ -79,6 +82,7 @@ function renderScreen({
   controller,
   planning,
   theme,
+  language,
   hasNavigated,
   navigate,
 }: ScreenContext) {
@@ -94,7 +98,7 @@ function renderScreen({
     case 'settings':
       return (
         <SubScreen title={SCREEN_TEXT.settings} onBack={goHome}>
-          <SettingsScreen controller={controller} theme={theme} />
+          <SettingsScreen controller={controller} theme={theme} language={language} />
         </SubScreen>
       );
     case 'newDish':

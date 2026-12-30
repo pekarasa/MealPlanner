@@ -1,11 +1,7 @@
-export const HOME_TEXT = {
-  listLabel: 'Meals',
-  emptyCatalogue: 'No meals yet. Tap + to add your first meal.',
-  allPicked: 'All meals are picked for the plan.',
-  pick: 'Pick',
-  swipeHint: 'Swipe a meal to the right to pick it for the plan.',
-} as const;
+import { format, liveTexts } from '../../i18n/translator';
+
+export const HOME_TEXT = liveTexts((messages) => messages.home);
 
 export function pickMealLabel(title: string): string {
-  return `${HOME_TEXT.pick} ${title}`;
+  return format(HOME_TEXT.pickLabel, { title });
 }

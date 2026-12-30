@@ -1,21 +1,11 @@
-export const CATEGORY_TEXT = {
-  heading: 'Categories',
-  emptyState: 'No categories yet.',
-  newCategoryLabel: 'New category name',
-  addCategory: 'Add category',
-  rename: 'Rename',
-  delete: 'Delete',
-  save: 'Save',
-  cancel: 'Cancel',
-  deleteConfirmTitle: 'Delete this category?',
-  deleteConfirmMessage: 'The category is removed from all dishes. The dishes themselves are kept.',
-  deleteConfirm: 'Delete category',
-} as const;
+import { format, liveTexts } from '../../i18n/translator';
+
+export const CATEGORY_TEXT = liveTexts((messages) => messages.categories);
 
 export function renameCategoryLabel(name: string): string {
-  return `${CATEGORY_TEXT.rename} ${name}`;
+  return format(CATEGORY_TEXT.renameLabel, { name });
 }
 
 export function deleteCategoryLabel(name: string): string {
-  return `${CATEGORY_TEXT.delete} ${name}`;
+  return format(CATEGORY_TEXT.deleteLabel, { name });
 }

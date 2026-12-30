@@ -10,7 +10,11 @@ import {
 export type ImportError =
   | { readonly code: 'invalidJson' }
   | { readonly code: 'unsupportedVersion'; readonly version: unknown }
-  | { readonly code: 'invalidField'; readonly path: string; readonly problem: string };
+  | { readonly code: 'invalidField'; readonly path: string; readonly problem: FieldProblem };
+
+export type FieldProblem =
+  | { readonly code: 'notDocument' | 'notObject' | 'notList' | 'notText' | 'notOptionalText' }
+  | { readonly code: 'duplicate'; readonly value: string };
 
 export function parseExchangeDocument(text: string): Result<ExchangeDocument, ImportError> {
   const json = parseJson(text);
@@ -30,7 +34,7 @@ function parseJson(text: string): Result<unknown, ImportError> {
 
 function parseDocument(value: unknown): Result<ExchangeDocument, ImportError> {
   if (!isObject(value)) {
-    return invalid('document', 'must be a JSON object');
+    return invalid('document', { code: 'notDocument' });
   }
   if (value.version !== EXCHANGE_FORMAT_VERSION) {
     return err({ code: 'unsupportedVersion', version: value.version });
@@ -42,7 +46,7 @@ function parseDocument(value: unknown): Result<ExchangeDocument, ImportError> {
   }
   const duplicate = findDuplicateCategory(categories.value);
   if (duplicate !== null) {
-    return invalid('categories', `contains "${duplicate}" more than once`);
+    return invalid('categories', { code: 'duplicate', value: duplicate });
   }
 
   const dishes = parseList(value.dishes, 'dishes', parseDish);
@@ -59,7 +63,7 @@ function parseDocument(value: unknown): Result<ExchangeDocument, ImportError> {
 
 function parseDish(value: unknown, path: string): Result<ExchangeDish, ImportError> {
   if (!isObject(value)) {
-    return invalid(path, 'must be an object');
+    return invalid(path, { code: 'notObject' });
   }
 
   const title = parseText(value.title, `${path}.title`);
@@ -98,7 +102,7 @@ function parseList<T>(
   parseItem: (item: unknown, itemPath: string) => Result<T, ImportError>,
 ): Result<T[], ImportError> {
   if (!Array.isArray(value)) {
-    return invalid(path, 'must be a list');
+    return invalid(path, { code: 'notList' });
   }
 
   const items: T[] = [];
@@ -114,7 +118,7 @@ function parseList<T>(
 
 function parseText(value: unknown, path: string): Result<string, ImportError> {
   if (!isString(value) || value.trim() === '') {
-    return invalid(path, 'must be a non-empty text');
+    return invalid(path, { code: 'notText' });
   }
   return ok(value);
 }
@@ -124,7 +128,7 @@ function parseOptionalText(value: unknown, path: string): Result<string | null, 
     return ok(null);
   }
   if (!isString(value)) {
-    return invalid(path, 'must be a text or null');
+    return invalid(path, { code: 'notOptionalText' });
   }
   return ok(value);
 }
@@ -141,6 +145,6 @@ function findDuplicateCategory(names: readonly string[]): string | null {
   return null;
 }
 
-function invalid(path: string, problem: string): Result<never, ImportError> {
+function invalid(path: string, problem: FieldProblem): Result<never, ImportError> {
   return err({ code: 'invalidField', path, problem });
 }

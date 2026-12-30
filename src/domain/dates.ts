@@ -27,16 +27,7 @@ export function addDays(date: IsoDate, days: number): IsoDate {
   return shifted.toISOString().slice(0, 10) as IsoDate;
 }
 
-const WEEKDAY_NAMES = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-] as const;
-
-export function weekdayName(date: IsoDate): string {
-  return WEEKDAY_NAMES[new Date(`${date}T00:00:00Z`).getUTCDay()];
+/** Day of the week from 0 (Sunday) to 6 (Saturday). */
+export function weekdayIndex(date: IsoDate): number {
+  return new Date(`${date}T00:00:00Z`).getUTCDay();
 }
