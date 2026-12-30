@@ -33,10 +33,7 @@ export function toggleSuggestion(
   isSuggested: boolean,
 ): Result<PlanningState, SuggestionError> {
   if (!isSuggested) {
-    return ok({
-      session: deselectSuggestion(state.session, dishId),
-      plan: state.plan === null ? null : unassignDish(state.plan, dishId),
-    });
+    return ok(removeDishFromPlanning(state, dishId));
   }
 
   const selection = selectSuggestion(catalogue, state.session, dishId);
@@ -44,6 +41,14 @@ export function toggleSuggestion(
     return selection;
   }
   return ok({ ...state, session: selection.value });
+}
+
+export function removeDishFromPlanning(state: PlanningState, dishId: DishId): PlanningState {
+  return {
+    ...state,
+    session: deselectSuggestion(state.session, dishId),
+    plan: state.plan === null ? null : unassignDish(state.plan, dishId),
+  };
 }
 
 export function goToPhase(state: PlanningState, phase: PlanningPhase): PlanningState {

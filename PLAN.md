@@ -246,9 +246,10 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   the app. Implement the chosen option with tests.
 
 ### 7.5 Deleting dishes referenced by the plan
-- [ ] Decide: when a dish is deleted from the catalogue, remove it from suggestions, the plan
+- [x] Decide: when a dish is deleted from the catalogue, remove it from suggestions, the plan
   and leftovers automatically, or keep the "This dish no longer exists." message. Implement the
   chosen behaviour with tests.
+  Decided: remove the dish automatically from suggestions, the plan and leftovers.
 
 ### 7.6 Deleting dishes from the list
 - [ ] Decide: allow deleting a dish directly from the dish list (in addition to the edit form).
