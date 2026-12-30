@@ -42,7 +42,9 @@ storage, as the title is the only required field.
 - Domain logic is pure TypeScript (no React) and unit-tested with Vitest.
 - Components are tested with Testing Library (user-visible behaviour, not implementation details).
 - Always use braces for control statements; ASCII only outside string literals.
-- UI texts in English (as the README); keep them in one place per feature so they are easy to translate later.
+- UI texts are available in German and English and can be switched in the settings (existing
+  language setting). Keep the texts of each feature in one message file with both languages; new
+  texts must always be added in both languages.
 
 ---
 
@@ -132,6 +134,9 @@ storage, as the title is the only required field.
 
 ## Phase 3 - Planning workflow
 
+> Superseded by Phase 9 (week calendar). The wizard UI, leftovers and day reordering are replaced
+> and removed in step 9.9. The steps stay here as history.
+
 ### 3.1 Plan domain model
 - [x] Types for `PlanningSession` (selected suggestions, phase), `Plan` (start date, days),
   `PlanDay` (date, up to two entries) and `PlanEntry` (dish or leftover referencing a dish).
@@ -183,6 +188,9 @@ storage, as the title is the only required field.
   Component tests.
 
 ## Phase 4 - Plan image and sharing
+
+> Steps 4.1 to 4.3 are reused in Phase 9 (share button on the week screen). The plan model they
+> consume is adapted in step 9.8.
 
 ### 4.1 Image layout
 - [x] Pure function computing the image layout (lines, text positions, sizes) from a plan,
@@ -324,3 +332,73 @@ dish form on its own screen. Further screens are designed later with the user.
   planning wizard) and red + button (opens the dish form). Tapping a meal opens it for editing.
   Categories, import/export and theme move to an interim settings screen until it is designed.
   Remove the unused tab and dish list code. Update the App and accessibility tests.
+
+## Phase 9 - Week calendar
+
+The planning wizard of Phase 3 is replaced by a week calendar. The calendar icon on the start screen
+opens it. The week consists of seven days starting today (today is labelled "Today" / "Heute"
+depending on the language setting, other days show a two-letter weekday abbreviation). All picked suggestions are distributed
+randomly over the days when the week is created. Each menu is placed on exactly one day or in the
+"Discard" area ("Verwerfen"). Menus in the discard area are not planned and can be dragged back onto
+a day. Leftovers are no longer planned.
+
+Rules:
+- Random start distribution: all days of the week must be filled as evenly as possible; on each day
+  all menus share one category colour; consecutive days use different colours. If this cannot be
+  met (e.g. all menus of one category), the distribution with the fewest violations is used.
+- The colour rule applies only to the start distribution, not to manual moves.
+- A menu is never on two days at once.
+- The share button creates a PNG of the week and shares it (Phase 4 logic).
+
+Also decided: the week's menus are stored in the week plan. Discarded menus stay picked until the
+user taps "Done" / "Fertig" to start a new planning.
+
+### 9.1 Week domain model
+- [ ] Types for `WeekPlan` (start date, seven `WeekDay` entries with the day's dish ids) and the
+  discard area (`discarded` dish ids). Invariant: each dish appears at most once across days and
+  discard area. Pure functions and unit tests. Leftovers and the old `PlanEntry` kind are removed
+  from this model.
+
+### 9.2 Random start distribution
+- [ ] Pure function creating a week from the picked dish ids and the category colour of each dish,
+  with an injected random source for deterministic tests. Applies the colour rules above; falls back
+  to the minimum-violation distribution when the rules cannot be met. Unit tests incl. the case of
+  only one category.
+
+### 9.3 Move operations
+- [ ] Pure functions `moveDish(week, dishId, target)` where target is a day index or the discard
+  area. Moving within the week and back from the discard area works; no colour rules apply.
+  Unit tests.
+
+### 9.4 Week storage
+- [ ] Persist the `WeekPlan` in `localStorage` with a new schema version and a `useWeekPlan` hook.
+  The old planning storage (Phase 3.2) is not migrated; old data is dropped and the user starts with
+  a fresh week. Tests.
+
+### 9.5 Week screen (display)
+- [ ] Week screen with seven day rows and the discard area: first row "Today" / "Heute", others as
+  two-letter weekday abbreviation. Chips in the category colour, the day row shows its colour as
+  background tint, the discard area lists its menus. Mobile-first, portrait layout. Component tests.
+- [ ] Action bar at the bottom of the week screen with "Back" / "Zurück", "Done" / "Fertig" and
+  "Share" / "Teilen". "Back" returns to the start screen to pick more menus; the week stays stored.
+  "Done" starts a new planning: after a confirmation dialog the week and the picked menus are
+  cleared and the user returns to the start screen. Share is described in 9.8. Component tests.
+- [ ] Calendar icon on the start screen opens the week screen (replaces the wizard entry).
+
+### 9.6 Drag and drop
+- [ ] Drag a chip from a day or the discard area onto another day or the discard area with
+  `@dnd-kit/core` (touch and pointer sensors). Drop handler uses `moveDish`. Tests for the drop
+  handler logic and the component.
+
+### 9.7 Tap alternative
+- [ ] Accessible alternative to dragging: tapping a chip opens a small dialog to choose the target
+  day or the discard area (labels in German and English). Component tests.
+
+### 9.8 Share button
+- [ ] "Share" button in the action bar creates the PNG of the week and shares it through the Phase 4
+  logic. The image text follows the current language setting. Adapt the image layout (4.1) and renderer (4.2) to `WeekPlan` (no leftovers, discard area
+  not shown). Tests with mocked canvas and `navigator`.
+
+### 9.9 Remove the old wizard
+- [ ] Remove the Phase 3 wizard UI, the leftover and day swap/reorder code, the old plan storage and
+  the Plan tab remnants. Update the App and accessibility tests and the README.
