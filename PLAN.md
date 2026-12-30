@@ -354,7 +354,7 @@ Also decided: the week's menus are stored in the week plan. Discarded menus stay
 user taps "Done" / "Fertig" to start a new planning.
 
 ### 9.1 Week domain model
-- [ ] Types for `WeekPlan` (start date, seven `WeekDay` entries with the day's dish ids) and the
+- [x] Types for `WeekPlan` (start date, seven `WeekDay` entries with the day's dish ids) and the
   discard area (`discarded` dish ids). Invariant: each dish appears at most once across days and
   discard area. Pure functions and unit tests. Leftovers and the old `PlanEntry` kind are removed
   from this model.
