@@ -293,3 +293,34 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
 - [ ] Decide how `/workspaces/opencode` should treat the untracked `src/` folder that contains
   the MealPlanner repository: ignore it in the outer repo, add it as a submodule, or move it.
   Apply the chosen option and document it.
+
+## Phase 8 - Start screen
+
+The start screen replaces the tab navigation (decided with the user). It shows all meals as
+coloured cards (colour = category, assigned automatically, iOS-like look), sorted by category and
+then alphabetically. Swiping a meal to the right picks it as a suggestion for the planning wizard;
+it disappears from the list and a counter appears on the calendar icon. The red + button opens the
+dish form on its own screen. Further screens are designed later with the user.
+
+### 8.1 Category colours
+- [ ] Pure function assigning each category an automatic colour from an iOS-like palette
+  (by category position, cycling; neutral colour for uncategorised dishes; the first category of a
+  dish in catalogue order decides). Unit tests.
+
+### 8.2 Meal order
+- [ ] Pure function listing the meals for the start screen: picked dishes excluded, sorted first by
+  category (catalogue order, uncategorised last), then alphabetically by title. Unit tests.
+
+### 8.3 Meal list
+- [ ] Meal cards with title and variant in the category colour, scrollable list and empty state.
+  Component tests.
+
+### 8.4 Swipe to pick
+- [ ] Swipe a meal card to the right to pick it as a suggestion of the planning wizard (pointer
+  events, threshold, snap back below it) with an accessible button as alternative. Tests.
+
+### 8.5 Start screen navigation
+- [ ] Replace the tabs by screens: start screen with calendar icon and picked counter (opens the
+  planning wizard) and red + button (opens the dish form). Tapping a meal opens it for editing.
+  Categories, import/export and theme move to an interim settings screen until it is designed.
+  Remove the unused tab and dish list code. Update the App and accessibility tests.
