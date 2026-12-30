@@ -1,13 +1,21 @@
 export const APP_TEXT = {
   title: 'MealPlanner',
-  navigationLabel: 'Sections',
 } as const;
 
-export const TAB_LABELS = {
-  dishes: 'Dishes',
+export const SCREEN_TEXT = {
+  meals: 'Meals',
   plan: 'Plan',
-  data: 'Data',
+  settings: 'Settings',
+  newDish: 'New meal',
+  editDish: 'Edit meal',
+  back: 'Meals',
+  addMeal: 'Add meal',
+  appearanceHeading: 'Appearance',
 } as const;
+
+export function planButtonLabel(pickedCount: number): string {
+  return pickedCount === 0 ? SCREEN_TEXT.plan : `${SCREEN_TEXT.plan}, ${pickedCount} picked`;
+}
 
 export const THEME_TEXT = {
   label: 'Theme',

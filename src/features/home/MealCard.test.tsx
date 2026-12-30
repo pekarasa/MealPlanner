@@ -10,9 +10,10 @@ const ROTKRAUT = CATALOGUE_FIXTURE.dishes[0];
 
 function renderCard() {
   const onPick = vi.fn();
-  render(<MealCard dish={ROTKRAUT} colour={CATEGORY_PALETTE[0]} onPick={onPick} />);
-  const card = screen.getByText(ROTKRAUT.title).parentElement as HTMLElement;
-  return { onPick, card };
+  const onOpen = vi.fn();
+  render(<MealCard dish={ROTKRAUT} colour={CATEGORY_PALETTE[0]} onPick={onPick} onOpen={onOpen} />);
+  const card = screen.getByRole('button', { name: ROTKRAUT.title });
+  return { onPick, onOpen, card };
 }
 
 function swipe(card: HTMLElement, path: readonly { x: number; y: number }[]) {
@@ -105,5 +106,28 @@ describe('MealCard', () => {
     await user.click(screen.getByRole('button', { name: pickMealLabel(ROTKRAUT.title) }));
 
     expect(onPick).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the meal when tapped', async () => {
+    const user = userEvent.setup();
+    const { onOpen, onPick } = renderCard();
+
+    await user.click(screen.getByRole('button', { name: ROTKRAUT.title }));
+
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it('does not open the meal after a swipe that snapped back', () => {
+    const { onOpen, card } = renderCard();
+
+    swipe(card, [
+      { x: 10, y: 10 },
+      { x: 40, y: 10 },
+      { x: 60, y: 10 },
+    ]);
+    fireEvent.click(card);
+
+    expect(onOpen).not.toHaveBeenCalled();
   });
 });

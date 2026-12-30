@@ -21,6 +21,7 @@
   --success-surface: #e8f5e9;
   --pick-surface: #e5e5ea;
   --pick-text: #1c1c1e;
+  --badge: #d70015;
 
   font-family:
     system-ui,
@@ -56,6 +57,7 @@
   --success-surface: #1d2e1f;
   --pick-surface: #3a3a3c;
   --pick-text: #ffffff;
+  --badge: #d70015;
 }
 
 html,

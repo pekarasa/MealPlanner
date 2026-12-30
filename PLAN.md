@@ -320,7 +320,7 @@ dish form on its own screen. Further screens are designed later with the user.
   events, threshold, snap back below it) with an accessible button as alternative. Tests.
 
 ### 8.5 Start screen navigation
-- [ ] Replace the tabs by screens: start screen with calendar icon and picked counter (opens the
+- [x] Replace the tabs by screens: start screen with calendar icon and picked counter (opens the
   planning wizard) and red + button (opens the dish form). Tapping a meal opens it for editing.
   Categories, import/export and theme move to an interim settings screen until it is designed.
   Remove the unused tab and dish list code. Update the App and accessibility tests.

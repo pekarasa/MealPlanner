@@ -1,12 +1,13 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { App } from '../App';
-import { APP_TABS } from '../features/app/tabs';
-import { TAB_LABELS } from '../features/app/messages';
+import { planButtonLabel, SCREEN_TEXT } from '../features/app/messages';
 import { STORAGE_ERROR_MESSAGES } from '../shared/messages';
 import { CATALOGUE_STORAGE_KEY } from '../storage/catalogueRepository';
+import { toCatalogueRecord } from '../storage/catalogueRecord';
+import { CATALOGUE_FIXTURE } from './catalogueFixture';
 
 async function expectNoAccessibilityViolations() {
   const results = await axe.run(document.body, {
@@ -15,14 +16,27 @@ async function expectNoAccessibilityViolations() {
   expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
 }
 
-describe('accessibility', () => {
-  it('has no structural violations in any section of the app', async () => {
-    const user = userEvent.setup();
-    const { getByRole } = render(<App />);
+const SCREEN_BUTTONS = [
+  planButtonLabel(0),
+  SCREEN_TEXT.settings,
+  SCREEN_TEXT.addMeal,
+  'Gnocchi',
+] as const;
 
-    for (const tab of APP_TABS) {
-      await user.click(getByRole('tab', { name: TAB_LABELS[tab] }));
+describe('accessibility', () => {
+  it('has no structural violations on any screen of the app', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      CATALOGUE_STORAGE_KEY,
+      JSON.stringify(toCatalogueRecord(CATALOGUE_FIXTURE)),
+    );
+    render(<App />);
+    await expectNoAccessibilityViolations();
+
+    for (const name of SCREEN_BUTTONS) {
+      await user.click(screen.getByRole('button', { name }));
       await expectNoAccessibilityViolations();
+      await user.click(screen.getByRole('button', { name: SCREEN_TEXT.back }));
     }
   });
 

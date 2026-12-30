@@ -21,7 +21,14 @@ function card(title: string): HTMLElement {
 
 describe('MealList', () => {
   it('shows the meals sorted by category and title', () => {
-    render(<MealList catalogue={CATALOGUE_FIXTURE} pickedDishIds={[]} onPick={vi.fn()} />);
+    render(
+      <MealList
+        catalogue={CATALOGUE_FIXTURE}
+        pickedDishIds={[]}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
+    );
 
     expect(mealTitles()).toEqual(['Rotkraut', 'Gnocchi', 'Gemüsepfanne']);
   });
@@ -32,13 +39,20 @@ describe('MealList', () => {
       dishes: [{ ...CATALOGUE_FIXTURE.dishes[0], variant: 'Pastinakemarroni' }],
     };
 
-    render(<MealList catalogue={catalogue} pickedDishIds={[]} onPick={vi.fn()} />);
+    render(<MealList catalogue={catalogue} pickedDishIds={[]} onPick={vi.fn()} onOpen={vi.fn()} />);
 
     expect(within(card('Rotkraut')).getByText('Pastinakemarroni')).toBeInTheDocument();
   });
 
   it('paints each meal in the colour of its category', () => {
-    render(<MealList catalogue={CATALOGUE_FIXTURE} pickedDishIds={[]} onPick={vi.fn()} />);
+    render(
+      <MealList
+        catalogue={CATALOGUE_FIXTURE}
+        pickedDishIds={[]}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
+    );
 
     expect(card('Rotkraut')).toHaveStyle({ backgroundColor: CATEGORY_PALETTE[0].background });
     expect(card('Gnocchi')).toHaveStyle({ backgroundColor: CATEGORY_PALETTE[1].background });
@@ -49,7 +63,12 @@ describe('MealList', () => {
 
   it('hides picked meals', () => {
     render(
-      <MealList catalogue={CATALOGUE_FIXTURE} pickedDishIds={['d2' as DishId]} onPick={vi.fn()} />,
+      <MealList
+        catalogue={CATALOGUE_FIXTURE}
+        pickedDishIds={['d2' as DishId]}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
     );
 
     expect(screen.queryByText('Gnocchi')).not.toBeInTheDocument();
@@ -57,14 +76,26 @@ describe('MealList', () => {
   });
 
   it('explains how to pick a meal', () => {
-    render(<MealList catalogue={CATALOGUE_FIXTURE} pickedDishIds={[]} onPick={vi.fn()} />);
+    render(
+      <MealList
+        catalogue={CATALOGUE_FIXTURE}
+        pickedDishIds={[]}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
+    );
 
     expect(screen.getByText(HOME_TEXT.swipeHint)).toBeInTheDocument();
   });
 
   it('invites to add a meal when the catalogue is empty', () => {
     render(
-      <MealList catalogue={{ categories: [], dishes: [] }} pickedDishIds={[]} onPick={vi.fn()} />,
+      <MealList
+        catalogue={{ categories: [], dishes: [] }}
+        pickedDishIds={[]}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
     );
 
     expect(screen.getByText(HOME_TEXT.emptyCatalogue)).toBeInTheDocument();
@@ -73,7 +104,12 @@ describe('MealList', () => {
 
   it('tells when all meals are picked', () => {
     render(
-      <MealList catalogue={CATALOGUE_FIXTURE} pickedDishIds={ALL_DISH_IDS} onPick={vi.fn()} />,
+      <MealList
+        catalogue={CATALOGUE_FIXTURE}
+        pickedDishIds={ALL_DISH_IDS}
+        onPick={vi.fn()}
+        onOpen={vi.fn()}
+      />,
     );
 
     expect(screen.getByText(HOME_TEXT.allPicked)).toBeInTheDocument();

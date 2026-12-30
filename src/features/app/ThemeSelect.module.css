@@ -1,21 +1,23 @@
 .wrapper {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  color: var(--on-accent);
 }
 
 .select {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 0.5rem;
-  border: 1px solid var(--on-accent);
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 
 .error {
+  flex-basis: 100%;
   margin: 0;
   font-size: 0.875rem;
+  color: var(--danger);
 }

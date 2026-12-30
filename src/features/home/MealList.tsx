@@ -10,9 +10,10 @@ interface MealListProps {
   readonly catalogue: Catalogue;
   readonly pickedDishIds: readonly DishId[];
   readonly onPick: (dishId: DishId) => void;
+  readonly onOpen: (dishId: DishId) => void;
 }
 
-export function MealList({ catalogue, pickedDishIds, onPick }: MealListProps) {
+export function MealList({ catalogue, pickedDishIds, onPick, onOpen }: MealListProps) {
   const meals = listMeals(catalogue, pickedDishIds);
 
   if (meals.length === 0) {
@@ -33,6 +34,7 @@ export function MealList({ catalogue, pickedDishIds, onPick }: MealListProps) {
               dish={dish}
               colour={dishColour(catalogue, dish)}
               onPick={() => onPick(dish.id)}
+              onOpen={() => onOpen(dish.id)}
             />
           </li>
         ))}

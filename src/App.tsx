@@ -6,16 +6,16 @@ import {
   type CatalogueController,
   type CatalogueError,
 } from './features/catalogue/useCatalogue';
-import { APP_TEXT, TAB_LABELS } from './features/app/messages';
-import { DishesSection } from './features/dishes/DishesSection';
-import { DataSection } from './features/exchange/DataSection';
+import { APP_TEXT, SCREEN_TEXT } from './features/app/messages';
+import { HOME_SCREEN, type Screen } from './features/app/screens';
+import { SettingsScreen } from './features/app/SettingsScreen';
+import { SubScreen } from './features/app/SubScreen';
+import { useTheme, type ThemeController } from './features/app/useTheme';
+import { DishEditor } from './features/dishes/DishEditor';
+import { HomeScreen } from './features/home/HomeScreen';
 import { PlanSection } from './features/planning/PlanSection';
 import { removeDishFromPlanning } from './features/planning/planningActions';
 import { usePlanning, type PlanningController } from './features/planning/usePlanning';
-import { TabBar } from './features/app/TabBar';
-import { ThemeSelect } from './features/app/ThemeSelect';
-import { useTheme } from './features/app/useTheme';
-import { APP_TABS, panelId, tabId, type AppTab } from './features/app/tabs';
 import { ErrorBanner } from './shared/components/ErrorBanner';
 import { describeStorageError } from './shared/messages';
 import { ok, type Result } from './shared/result';
@@ -27,7 +27,8 @@ export function App() {
   const catalogue = useCatalogue(storage);
   const planning = usePlanning(storage);
   const theme = useTheme(storage);
-  const [activeTab, setActiveTab] = useState<AppTab>(APP_TABS[0]);
+  const [screen, setScreen] = useState<Screen>(HOME_SCREEN);
+  const [hasNavigated, setHasNavigated] = useState(false);
 
   function removeDish(dishId: DishId): Result<void, CatalogueError> {
     const removed = catalogue.removeDish(dishId);
@@ -37,46 +38,95 @@ export function App() {
     return planning.update((state) => ok(removeDishFromPlanning(state, dishId)));
   }
 
+  function navigate(target: Screen) {
+    setHasNavigated(true);
+    setScreen(target);
+  }
+
   const controller: CatalogueController = { ...catalogue, removeDish };
 
   return (
-    <div className={styles.app}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{APP_TEXT.title}</h1>
-        <ThemeSelect theme={theme} />
-      </header>
+    <main className={styles.app}>
+      <h1 className={styles.visuallyHidden}>{APP_TEXT.title}</h1>
 
-      <main className={styles.content}>
-        {controller.loadError !== null && (
-          <ErrorBanner message={describeCatalogueError(controller.loadError)} />
-        )}
-        {planning.loadError !== null && (
-          <ErrorBanner message={describeStorageError(planning.loadError)} />
-        )}
-
-        <TabBar activeTab={activeTab} onSelect={setActiveTab} />
-
-        <div
-          role="tabpanel"
-          id={panelId(activeTab)}
-          aria-labelledby={tabId(activeTab)}
-          className={styles.panel}
-        >
-          <h2>{TAB_LABELS[activeTab]}</h2>
-          {renderSection(activeTab, controller, planning)}
+      {(controller.loadError !== null || planning.loadError !== null) && (
+        <div className={styles.banners}>
+          {controller.loadError !== null && (
+            <ErrorBanner message={describeCatalogueError(controller.loadError)} />
+          )}
+          {planning.loadError !== null && (
+            <ErrorBanner message={describeStorageError(planning.loadError)} />
+          )}
         </div>
-      </main>
-    </div>
+      )}
+
+      {renderScreen({ screen, controller, planning, theme, hasNavigated, navigate })}
+    </main>
   );
 }
 
-function renderSection(tab: AppTab, controller: CatalogueController, planning: PlanningController) {
-  switch (tab) {
-    case 'dishes':
-      return <DishesSection controller={controller} />;
-    case 'data':
-      return <DataSection controller={controller} />;
+interface ScreenContext {
+  readonly screen: Screen;
+  readonly controller: CatalogueController;
+  readonly planning: PlanningController;
+  readonly theme: ThemeController;
+  readonly hasNavigated: boolean;
+  readonly navigate: (target: Screen) => void;
+}
+
+function renderScreen({
+  screen,
+  controller,
+  planning,
+  theme,
+  hasNavigated,
+  navigate,
+}: ScreenContext) {
+  const goHome = () => navigate(HOME_SCREEN);
+
+  switch (screen.kind) {
     case 'plan':
-      return <PlanSection catalogue={controller.catalogue} planning={planning} />;
+      return (
+        <SubScreen title={SCREEN_TEXT.plan} onBack={goHome}>
+          <PlanSection catalogue={controller.catalogue} planning={planning} />
+        </SubScreen>
+      );
+    case 'settings':
+      return (
+        <SubScreen title={SCREEN_TEXT.settings} onBack={goHome}>
+          <SettingsScreen controller={controller} theme={theme} />
+        </SubScreen>
+      );
+    case 'newDish':
+      return (
+        <SubScreen title={SCREEN_TEXT.newDish} onBack={goHome}>
+          <DishEditor controller={controller} onDone={goHome} />
+        </SubScreen>
+      );
+    case 'editDish': {
+      const dish = controller.catalogue.dishes.find((candidate) => candidate.id === screen.dishId);
+      if (dish !== undefined) {
+        return (
+          <SubScreen title={SCREEN_TEXT.editDish} onBack={goHome}>
+            <DishEditor controller={controller} dish={dish} onDone={goHome} />
+          </SubScreen>
+        );
+      }
+      break;
+    }
+    case 'home':
+      break;
   }
+
+  return (
+    <HomeScreen
+      catalogue={controller.catalogue}
+      planning={planning}
+      focusTitle={hasNavigated}
+      onOpenPlan={() => navigate({ kind: 'plan' })}
+      onOpenSettings={() => navigate({ kind: 'settings' })}
+      onAddDish={() => navigate({ kind: 'newDish' })}
+      onEditDish={(dishId) => navigate({ kind: 'editDish', dishId })}
+    />
+  );
 }

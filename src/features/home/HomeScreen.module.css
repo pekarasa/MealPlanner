@@ -1,0 +1,106 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: max(0.25rem, env(safe-area-inset-top)) 0.5rem 0.25rem;
+  background: color-mix(in srgb, var(--background) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.toolbarButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.icon {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border: 2px solid var(--background);
+  border-radius: 10px;
+  background: var(--badge);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0 1rem 0.5rem;
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1rem calc(6rem + env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+
+.addButton {
+  position: fixed;
+  right: max(1.25rem, calc((100vw - 40rem) / 2 + 1.25rem));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ff5a4f, #ff3b30);
+  color: #ffffff;
+  box-shadow:
+    0 6px 16px rgba(255, 59, 48, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.addButton:active {
+  transform: scale(0.94);
+}
+
+.addIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
