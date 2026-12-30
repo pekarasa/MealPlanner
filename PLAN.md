@@ -472,7 +472,7 @@ Findings of the review on 2026-12-30. Quality gate was green (lint, 380 tests, b
 others can be implemented directly. Each step is its own commit.
 
 ### 12.1 Unused dependency
-- [ ] Remove `@dnd-kit/sortable` from `package.json` (no import left since the wizard was removed
+- [x] Remove `@dnd-kit/sortable` from `package.json` (no import left since the wizard was removed
   in 9.9). Run `npm install` and the quality gate.
 
 ### 12.2 Unused search code
