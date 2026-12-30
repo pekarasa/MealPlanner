@@ -199,6 +199,8 @@
     "doneMessage": "Die Woche und alle ausgewählten Menüs werden entfernt. Danach kannst du eine neue Planung starten.",
     "doneConfirm": "Fertig",
     "cancel": "Abbrechen",
+    "moveTitle": "{title} verschieben",
+    "moveHint": "Wähle den Tag oder den Verwerfen-Bereich.",
     "errors": {
       "dishNotInWeek": "Dieses Menü ist nicht mehr in der Woche.",
       "dayNotFound": "Dieser Tag gehört nicht mehr zur Woche."

@@ -5,10 +5,12 @@ import type { IsoDate } from '../../domain/dates';
 import type { DishId } from '../../domain/ids';
 import { createEmptyWeekPlan, createWeekPlan, WEEK_LENGTH, type WeekPlan } from '../../domain/week';
 import { setActiveLanguage } from '../../i18n/translator';
-import { ok } from '../../shared/result';
+import { err, ok, type Result } from '../../shared/result';
+import type { WeekActionError } from './weekActions';
 import { CATALOGUE_FIXTURE } from '../../test/catalogueFixture';
+import { DISCARD_AREA, type MoveTarget } from '../../domain/weekMoves';
 import { WeekScreen } from './WeekScreen';
-import { WEEK_TEXT } from './messages';
+import { moveDialogTitle, WEEK_TEXT } from './messages';
 
 const MONDAY = '2026-12-28' as IsoDate;
 
@@ -21,9 +23,19 @@ function weekWith(dayDishIds: Record<number, DishId[]>, discarded: DishId[] = []
   return result.value;
 }
 
+interface WeekHandlers {
+  readonly onMove: (dishId: DishId, target: MoveTarget) => Result<void, WeekActionError>;
+  readonly onBack: () => void;
+  readonly onFinish: () => void;
+}
+
 function renderWeek(
   week: WeekPlan | null,
-  handlers = { onMove: vi.fn(() => ok(undefined)), onBack: vi.fn(), onFinish: vi.fn() },
+  handlers: WeekHandlers = {
+    onMove: vi.fn(() => ok(undefined)),
+    onBack: vi.fn(),
+    onFinish: vi.fn(),
+  },
 ) {
   render(<WeekScreen catalogue={CATALOGUE_FIXTURE} week={week} {...handlers} />);
   return handlers;
@@ -120,5 +132,72 @@ describe('WeekScreen', () => {
 
     expect(handlers.onFinish).not.toHaveBeenCalled();
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('WeekScreen move dialog', () => {
+  beforeEach(() => {
+    setActiveLanguage('en');
+  });
+
+  it('opens a dialog with the targets when a chip is tapped', async () => {
+    const user = userEvent.setup();
+    renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    await user.click(within(dayRow(WEEK_TEXT.today)).getByRole('button', { name: 'Rotkraut' }));
+
+    const dialog = screen.getByRole('dialog', { name: moveDialogTitle('Rotkraut') });
+    expect(
+      within(dialog).queryByRole('button', { name: WEEK_TEXT.discardArea }),
+    ).toBeInTheDocument();
+    expect(within(dialog).getAllByRole('listitem')).toHaveLength(WEEK_LENGTH);
+  });
+
+  it('moves the dish to the chosen target and closes the dialog', async () => {
+    const user = userEvent.setup();
+    const handlers = renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    await user.click(within(dayRow(WEEK_TEXT.today)).getByRole('button', { name: 'Rotkraut' }));
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: WEEK_TEXT.discardArea }),
+    );
+
+    expect(handlers.onMove).toHaveBeenCalledWith('d1', DISCARD_AREA);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('closes the dialog without moving when it is cancelled', async () => {
+    const user = userEvent.setup();
+    const handlers = renderWeek(weekWith({ 0: ['d1' as DishId] }));
+
+    await user.click(within(dayRow(WEEK_TEXT.today)).getByRole('button', { name: 'Rotkraut' }));
+    await user.click(screen.getByRole('button', { name: WEEK_TEXT.cancel }));
+
+    expect(handlers.onMove).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('closes the dialog with the escape key', async () => {
+    const user = userEvent.setup();
+    renderWeek(weekWith({}, ['d1' as DishId]));
+
+    await user.click(screen.getByRole('button', { name: 'Rotkraut' }));
+    await user.keyboard('{Escape}');
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('shows the message when the move fails', async () => {
+    const user = userEvent.setup();
+    renderWeek(weekWith({}, ['d1' as DishId]), {
+      onMove: vi.fn((): Result<void, WeekActionError> => err({ code: 'dayNotFound', dayIndex: 9 })),
+      onBack: vi.fn(),
+      onFinish: vi.fn(),
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Rotkraut' }));
+    await user.click(within(screen.getByRole('dialog')).getAllByRole('button')[0]);
+
+    expect(screen.getByRole('alert')).toHaveTextContent(WEEK_TEXT.errors.dayNotFound);
   });
 });

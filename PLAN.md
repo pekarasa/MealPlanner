@@ -391,7 +391,7 @@ user taps "Done" / "Fertig" to start a new planning.
   handler logic and the component.
 
 ### 9.7 Tap alternative
-- [ ] Accessible alternative to dragging: tapping a chip opens a small dialog to choose the target
+- [x] Accessible alternative to dragging: tapping a chip opens a small dialog to choose the target
   day or the discard area (labels in German and English). Component tests.
 
 ### 9.8 Share button

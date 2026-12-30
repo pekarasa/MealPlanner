@@ -11,9 +11,10 @@ import type { Result } from '../../shared/result';
 import { describeWeekActionError, WEEK_TEXT } from './messages';
 import { WeekDayRow } from './WeekDayRow';
 import { WeekDiscardArea } from './WeekDiscardArea';
+import { WeekMoveDialog } from './WeekMoveDialog';
 import { weekMoveFromDrop } from './weekDragDrop';
 import type { WeekActionError } from './weekActions';
-import { discardedDishes, weekDayViews } from './weekView';
+import { discardedDishes, moveOptions, weekDayViews } from './weekView';
 import styles from './WeekScreen.module.css';
 
 interface WeekScreenProps {
@@ -28,15 +29,20 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
   const headingId = useId();
   const sensors = useDragSensors();
   const [error, setError] = useState<string | null>(null);
+  const [selectedDishId, setSelectedDishId] = useState<DishId | null>(null);
   const [isConfirmingFinish, setIsConfirmingFinish] = useState(false);
+  const selectedDish = catalogue.dishes.find((dish) => dish.id === selectedDishId);
+
+  function moveDish(dishId: DishId, target: MoveTarget) {
+    const outcome = onMove(dishId, target);
+    setError(outcome.ok ? null : describeWeekActionError(outcome.error));
+  }
 
   function handleDragEnd(event: DragEndEvent) {
     const move = weekMoveFromDrop(event.active.data.current, event.over?.data.current);
-    if (move === null) {
-      return;
+    if (move !== null) {
+      moveDish(move.dishId, move.target);
     }
-    const outcome = onMove(move.dishId, move.target);
-    setError(outcome.ok ? null : describeWeekActionError(outcome.error));
   }
 
   return (
@@ -53,10 +59,19 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
         <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
           <ol className={styles.days}>
             {weekDayViews(catalogue, week).map((day) => (
-              <WeekDayRow key={day.date} day={day} catalogue={catalogue} />
+              <WeekDayRow
+                key={day.date}
+                day={day}
+                catalogue={catalogue}
+                onSelectDish={setSelectedDishId}
+              />
             ))}
           </ol>
-          <WeekDiscardArea dishes={discardedDishes(catalogue, week)} catalogue={catalogue} />
+          <WeekDiscardArea
+            dishes={discardedDishes(catalogue, week)}
+            catalogue={catalogue}
+            onSelectDish={setSelectedDishId}
+          />
         </DndContext>
       )}
 
@@ -73,6 +88,18 @@ export function WeekScreen({ catalogue, week, onMove, onBack, onFinish }: WeekSc
           {WEEK_TEXT.done}
         </button>
       </div>
+
+      {week !== null && selectedDish !== undefined && (
+        <WeekMoveDialog
+          dishTitle={selectedDish.title}
+          options={moveOptions(week, selectedDish.id)}
+          onChoose={(target) => {
+            setSelectedDishId(null);
+            moveDish(selectedDish.id, target);
+          }}
+          onCancel={() => setSelectedDishId(null)}
+        />
+      )}
 
       {isConfirmingFinish && (
         <ConfirmDialog

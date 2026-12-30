@@ -199,6 +199,8 @@
     "doneMessage": "The week and all picked meals are removed. You can start a new planning afterwards.",
     "doneConfirm": "Finish",
     "cancel": "Cancel",
+    "moveTitle": "Move {title}",
+    "moveHint": "Choose the day or the discard area.",
     "errors": {
       "dishNotInWeek": "This meal is no longer in the week.",
       "dayNotFound": "This day is no longer part of the week."
