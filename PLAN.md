@@ -366,7 +366,7 @@ user taps "Done" / "Fertig" to start a new planning.
   only one category.
 
 ### 9.3 Move operations
-- [ ] Pure functions `moveDish(week, dishId, target)` where target is a day index or the discard
+- [x] Pure functions `moveDish(week, dishId, target)` where target is a day index or the discard
   area. Moving within the week and back from the discard area works; no colour rules apply.
   Unit tests.
 
