@@ -2,7 +2,7 @@
   "name": "mealplanner",
   "version": "1.0.0",
   "private": true,
-  "description": "MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other) and assigned to weekdays in several guided steps. The finished plan is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.",
+  "description": "MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other) and spread over a week of seven days. The week is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.",
   "type": "module",
   "scripts": {
     "dev": "vite",

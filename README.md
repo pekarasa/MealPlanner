@@ -2,24 +2,32 @@
 
 MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other). Picked dishes are spread over a week of seven days, and the week is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.
 
-## Features (planned)
+## Features
 
+- **Start screen**
+  - All meals as coloured cards; the colour is the colour of the meal's category
+  - Swipe a meal to the right to pick it for the week (an accessible button does the same)
+  - Search meals by title and ingredients
+  - The red + button adds a meal; tapping a meal opens it for editing
 - **Dish catalogue**
   - **Capture**: add menu suggestions with title (required), category (one or more), ingredients (optional), source/recipe reference (optional), variant notes (optional)
   - **Categorise**: assign one or more categories to each dish; categories are user-defined (create, rename, delete)
-  - **Delete**: remove dishes from the catalogue (with confirmation); deleting a category removes it from the dishes but keeps the dishes themselves
+  - **Delete**: remove dishes from the catalogue in the dish form (with confirmation); deleting a category removes it from the dishes but keeps the dishes themselves
   - Default categories: Pasta, Kartoffeln, Reis, Sonstige, Kuchen und Wähen, pre-filled with the starter dishes
 - **Week calendar**
-  - Swipe meals to the right on the start screen to pick them
   - The calendar icon opens the week: seven days starting today, with a random distribution of the picked meals
-  - Each day shows meals of one category colour; consecutive days use different colours
+  - The random distribution puts one category colour on each day; consecutive days use different colours. Manual moves do not follow this rule
   - Move meals by dragging them or by tapping them; meals that are not planned go to the discard area
   - "Done" ends the planning and clears the week and the picked meals
 - **Share as image**: the week is rendered as PNG and shared via the Web Share API (Mail, Signal, …)
-- **Import / export** of dish suggestions as JSON
+- **Settings**
+  - Categories: create, rename and delete
+  - Import / export of dish suggestions as JSON
+  - Appearance: light or dark theme, following the device by default, switchable manually
+  - Language: German or English
 - **Installable**: can be added to the home screen on Android and iPhone
 
-## Export format (draft)
+## Export format
 
 ```json
 {
@@ -54,7 +62,7 @@ No app store, no native build and no developer account are required.
 | Build | Vite |
 | PWA | vite-plugin-pwa (manifest + service worker) |
 | Data storage | `localStorage` (JSON) |
-| Plan as image | Canvas API (alternative: `html-to-image`) |
+| Plan as image | Canvas API |
 | Sharing | Web Share API (files) |
 | Drag & drop | `@dnd-kit/core` |
 | Tests | Vitest, Testing Library |
@@ -76,12 +84,8 @@ All code in this project must follow **Clean Code** principles:
 
 ## Roadmap
 
-1. **Foundation**: project setup (Vite, React, TypeScript, PWA), data model, dish CRUD, categories
-2. **Import / export** of dish suggestions (JSON)
-3. **Week calendar**: random distribution, moving meals by drag and drop or tap
-4. **Plan image**: compact rendering and sharing
-5. **Deployment**: GitHub Pages via GitHub Actions
-6. **Polish**: search, dark mode, tests
+All planned phases are implemented. The development steps, open decisions and follow-ups are
+tracked in [PLAN.md](PLAN.md).
 
 ## Getting started
 

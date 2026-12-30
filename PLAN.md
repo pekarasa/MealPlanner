@@ -493,7 +493,7 @@ others can be implemented directly. Each step is its own commit.
   section.
 
 ### 12.4 README update
-- [ ] Bring `README.md` in line with the current app:
+- [x] Bring `README.md` in line with the current app:
   - "Features (planned)": the features are implemented; drop "(planned)".
   - Describe the settings screen (categories, import/export, theme, language) and dark mode.
   - Week calendar: the colour rule applies only to the random start distribution.
