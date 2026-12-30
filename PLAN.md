@@ -464,3 +464,87 @@ This also resolves 7.10 (date on the image).
 - [x] Adapt the renderer (4.2) to draw the card boxes (rounded border), bullets and the italic font
   in addition to bold and regular text; keep high-DPI support and PNG export. The share logic (4.3)
   stays unchanged. Tests with a mocked canvas and an updated share button test.
+
+## Phase 12 - Review of code, documents, security and dependencies
+
+Findings of the review on 2026-12-30. Quality gate was green (lint, 380 tests, build; coverage
+96 % statements, 89 % branches). Steps marked "Decide" are clarified with the user first, the
+others can be implemented directly. Each step is its own commit.
+
+### 12.1 Unused dependency
+- [ ] Remove `@dnd-kit/sortable` from `package.json` (no import left since the wizard was removed
+  in 9.9). Run `npm install` and the quality gate.
+
+### 12.2 Unused search code
+- [ ] Decide together with 10.3: `src/shared/components/SearchField.tsx` (+ CSS module) is not
+  used anywhere (0 % coverage) and `searchDishes` is only used by its tests. Either bring search
+  back to the start screen or remove both (incl. `search.test.ts`).
+
+### 12.3 Example data vs. starter categories
+- [ ] Decide: the example document (`exampleDocument.ts`, README "Example data" and "Export
+  format") uses the English categories Potatoes, Pasta, Rice, while the starter catalogue uses
+  Pasta, Kartoffeln, Reis, Sonstige, Kuchen und Waehen. Loading the example creates a second
+  potato category ("Potatoes" next to "Kartoffeln"). Align the example with the starter categories,
+  or remove the "load example" button since starter dishes exist anyway.
+
+### 12.4 README update
+- [ ] Bring `README.md` in line with the current app:
+  - "Features (planned)": the features are implemented; drop "(planned)".
+  - Describe the settings screen (categories, import/export, theme, language) and dark mode.
+  - Week calendar: the colour rule applies only to the random start distribution.
+  - Search is listed in the roadmap (step 6) but has no user interface (see 12.2).
+  - Roadmap: mark phases as done or replace it by a link to `PLAN.md`.
+  - Technology: drop "alternative: `html-to-image`" (Canvas API is used).
+  - Export format: no longer a draft.
+  - Also update the outdated `description` in `package.json` ("assigned to weekdays in several
+    guided steps").
+
+### 12.5 PLAN cleanup
+- [ ] Update outdated parts of this file:
+  - General conventions: texts no longer live in per-feature message files with both languages,
+    but in `src/i18n/locales/<code>.json` (`en.json` is the reference).
+  - 7.6 refers to the removed dish list; rephrase for the start screen (e.g. delete by swipe left).
+  - 7.8 (tab layout) is obsolete since 8.5 replaced the tabs; close it.
+  - 7.13: `README.md` is LF now; only `LICENSE` still uses CRLF.
+  - 7.14 lists removed wizard actions; rephrase for the week (moves, "Done").
+  - 7.3 is replaced by 12.7.
+
+### 12.6 Dependency updates
+- [ ] Minor update: `typescript-eslint` 8.77 -> 8.79 (`npm update`).
+- [ ] Decide which major updates to take (each as its own commit with the quality gate):
+  - Test tooling: `vitest` and `@vitest/coverage-v8` 4 -> 5, `@testing-library/jest-dom` 6 -> 8
+    (requires Vitest 5), `jsdom` 27 -> 31 (needs Node 24.15+).
+  - Lint tooling: `eslint` and `@eslint/js` 9 -> 10, `eslint-plugin-react-refresh` 0.4 -> 0.5,
+    `globals` 16 -> 17.
+  - `typescript` 5.9 -> 6.0. Version 7 is not possible yet: `typescript-eslint` supports
+    `<6.1.0` only.
+  - `@types/node` stays on 24 to match Node 24 (latest is 26).
+  - `@dnd-kit/core` 6.3.1 is current but has had no release since 2024; keep it for now.
+
+### 12.7 npm audit findings
+- [ ] Decide (replaces 7.3): the 4 moderate findings (`glob` / `minimatch` via `workbox-build` of
+  `vite-plugin-pwa` 2.0.0) only affect the build, not the shipped app. Options: accept and document;
+  or add an npm `overrides` entry forcing `glob` >= 13.0.8 for `workbox-build` and verify that the
+  service worker is still generated. `npm audit fix --force` (downgrade to 1.1.0) is not
+  recommended.
+
+### 12.8 GitHub Actions versions
+- [ ] Update the actions in `.github/workflows/ci.yml`: `actions/setup-node` v4 -> v7,
+  `actions/upload-pages-artifact` v3 -> v5, `actions/deploy-pages` v4 -> v5 (old versions run on
+  the deprecated Node 20 runtime). Decide whether to pin the actions to commit SHAs.
+  Optional simplification: the deploy job repeats checkout, install and build; it could reuse the
+  build output of the quality job, and its `COMMIT` fallback to `pull_request.head.sha` is never
+  used there.
+
+### 12.9 Dev container in the public repository
+- [ ] Decide: `.devcontainer/devcontainer.json` contains personal settings (proxy at
+  `host.docker.internal:9000`, CA bundle mount via `DEV_CA_BUNDLE`, `SYNAPSE_API_KEY` and
+  `OPENCODE_SERVER_PASSWORD` passed through, `workspaceFolder` `/workspaces/MealPlanner`). No
+  secret values are committed, but the setup leaks internal details and fails for other
+  contributors without `DEV_CA_BUNDLE`. Options: keep; or keep a generic container in the repo and
+  move the personal parts into an untracked local file. Combine with 7.12.
+
+### 12.10 Content Security Policy
+- [ ] Decide: add a CSP `<meta>` tag in `index.html` as hardening (GitHub Pages cannot set
+  headers), e.g. `default-src 'self'; img-src 'self' blob: data:; style-src 'self'`. Verify that
+  the service worker, the share image (blob URLs) and the dev server still work.
