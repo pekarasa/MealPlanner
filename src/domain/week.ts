@@ -48,7 +48,7 @@ export function createEmptyWeekPlan(startDate: IsoDate): WeekPlan {
   );
 }
 
-function buildWeekPlan(
+export function buildWeekPlan(
   startDate: IsoDate,
   dayDishIds: readonly (readonly DishId[])[],
   discardedDishIds: readonly DishId[],

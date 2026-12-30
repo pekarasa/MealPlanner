@@ -360,7 +360,7 @@ user taps "Done" / "Fertig" to start a new planning.
   from this model.
 
 ### 9.2 Random start distribution
-- [ ] Pure function creating a week from the picked dish ids and the category colour of each dish,
+- [x] Pure function creating a week from the picked dish ids and the category colour of each dish,
   with an injected random source for deterministic tests. Applies the colour rules above; falls back
   to the minimum-violation distribution when the rules cannot be met. Unit tests incl. the case of
   only one category.
