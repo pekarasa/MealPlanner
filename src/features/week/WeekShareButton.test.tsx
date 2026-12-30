@@ -3,13 +3,22 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { err, ok } from '../../shared/result';
 import { SHARE_TEXT } from '../share/messages';
+import type { PlanImageDay } from '../share/imageLayout';
 import type { PlanImageRenderer } from '../share/renderPlanPng';
 import { WEEK_TEXT } from './messages';
 import { WeekShareButton, type ShareStatus } from './WeekShareButton';
 
 vi.mock('../../shared/download', () => ({ downloadBlob: vi.fn() }));
 
-const DAYS = [{ heading: 'Monday, December 28', menus: [{ title: 'Gnocchi', ingredients: [] }] }];
+const DAYS: PlanImageDay[] = [
+  {
+    heading: 'Monday, 28 December',
+    menus: [
+      { title: 'Rotkraut', source: 'Das grosse Buch', ingredients: ['Rotkraut'] },
+      { title: 'Gnocchi', ingredients: [] },
+    ],
+  },
+];
 const PNG = new Blob(['png'], { type: 'image/png' });
 const succeeding: PlanImageRenderer = async () => ok(PNG);
 
@@ -55,14 +64,16 @@ describe('WeekShareButton', () => {
     expect(screen.getByRole('button', { name: WEEK_TEXT.share })).toBeDisabled();
   });
 
-  it('shares the rendered image through the device sharing', async () => {
+  it('shares the image rendered from the menus of the week', async () => {
     const share = vi.fn(async () => undefined);
     setNavigatorSharing({ share, canShare: () => true });
+    const render = vi.fn<PlanImageRenderer>(async () => ok(PNG));
     const user = userEvent.setup();
-    const { onStatus } = renderButton();
+    const { onStatus } = renderButton({ render });
 
     await user.click(screen.getByRole('button', { name: WEEK_TEXT.share }));
 
+    expect(render).toHaveBeenCalledWith(DAYS);
     expect(share).toHaveBeenCalledOnce();
     expect(onStatus).toHaveBeenLastCalledWith(null);
   });

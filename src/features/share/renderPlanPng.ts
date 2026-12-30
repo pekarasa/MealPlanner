@@ -2,9 +2,11 @@ import { err, ok, type Result } from '../../shared/result';
 import {
   DEFAULT_IMAGE_STYLE,
   layoutPlanImage,
+  type CardBox,
   type FontStyle,
   type ImageLayout,
   type ImageStyle,
+  type TextBlock,
   type TextMeasure,
 } from './imageLayout';
 import { SHARE_TEXT } from './messages';
@@ -25,6 +27,9 @@ export interface RenderOptions {
 
 const BACKGROUND_COLOR = '#ffffff';
 const TEXT_COLOR = '#1f2a22';
+const CARD_FILL_COLOR = '#f4f7f4';
+const CARD_BORDER_COLOR = '#c5d0c7';
+const CARD_BORDER_WIDTH = 2;
 const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 export async function renderPlanPng(
@@ -77,16 +82,39 @@ function drawLayout(
 
   context.fillStyle = BACKGROUND_COLOR;
   context.fillRect(0, 0, layout.width, layout.height);
+  drawCards(context, layout.cards);
+  drawTexts(context, layout.blocks);
+}
+
+function drawCards(context: CanvasRenderingContext2D, cards: readonly CardBox[]): void {
+  context.fillStyle = CARD_FILL_COLOR;
+  context.strokeStyle = CARD_BORDER_COLOR;
+  context.lineWidth = CARD_BORDER_WIDTH;
+  for (const card of cards) {
+    context.beginPath();
+    context.roundRect(card.x, card.y, card.width, card.height, card.radius);
+    context.fill();
+    context.stroke();
+  }
+}
+
+function drawTexts(context: CanvasRenderingContext2D, blocks: readonly TextBlock[]): void {
   context.fillStyle = TEXT_COLOR;
   context.textBaseline = 'top';
-  for (const block of layout.blocks) {
+  for (const block of blocks) {
     context.font = fontFor(block.fontSize, block.fontStyle);
     context.fillText(block.text, block.x, block.y);
   }
 }
 
+const FONT_PREFIX: Record<FontStyle, string> = {
+  bold: 'bold ',
+  italic: 'italic ',
+  regular: '',
+};
+
 function fontFor(fontSize: number, fontStyle: FontStyle): string {
-  return `${fontStyle === 'bold' ? 'bold ' : ''}${fontSize}px ${FONT_FAMILY}`;
+  return `${FONT_PREFIX[fontStyle]}${fontSize}px ${FONT_FAMILY}`;
 }
 
 function canvasToPng(canvas: HTMLCanvasElement): Promise<Blob | null> {

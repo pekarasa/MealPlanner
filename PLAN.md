@@ -461,6 +461,6 @@ This also resolves 7.10 (date on the image).
   Unit tests (card sizes, wrapping, missing optional fields, no empty days).
 
 ### 11.3 Card rendering
-- [ ] Adapt the renderer (4.2) to draw the card boxes (rounded border), bullets and the italic font
+- [x] Adapt the renderer (4.2) to draw the card boxes (rounded border), bullets and the italic font
   in addition to bold and regular text; keep high-DPI support and PNG export. The share logic (4.3)
   stays unchanged. Tests with a mocked canvas and an updated share button test.
