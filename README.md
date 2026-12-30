@@ -19,26 +19,6 @@ MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categ
 - **Import / export** of dish suggestions as JSON
 - **Installable**: can be added to the home screen on Android and iPhone
 
-## Example data
-
-```
-Title: Fischstäbchen
-Category: Potatoes
-Ingredients: Spinach, fish sticks, boiled potatoes, tartar sauce
-
-Title: Rotkraut mit Kartoffelstock oder Spätzli
-Category: Potatoes, Pasta
-Variant: Pastinakemarroni
-
-Title: Kartoffel-Erbsen-Curry mit Reis
-Category: Rice
-Source: Könemann p. 192
-
-Title: Gnocchi
-
-Title: Rösti und Gemüse
-```
-
 ## Export format (draft)
 
 ```json

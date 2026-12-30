@@ -484,11 +484,13 @@ others can be implemented directly. Each step is its own commit.
   Decided: bring search back to the start screen (see 10.3).
 
 ### 12.3 Example data vs. starter categories
-- [ ] Decide: the example document (`exampleDocument.ts`, README "Example data" and "Export
+- [x] Decide: the example document (`exampleDocument.ts`, README "Example data" and "Export
   format") uses the English categories Potatoes, Pasta, Rice, while the starter catalogue uses
   Pasta, Kartoffeln, Reis, Sonstige, Kuchen und Waehen. Loading the example creates a second
   potato category ("Potatoes" next to "Kartoffeln"). Align the example with the starter categories,
   or remove the "load example" button since starter dishes exist anyway.
+  Decided: remove the "load example" button, `exampleDocument.ts` and the README "Example data"
+  section.
 
 ### 12.4 README update
 - [ ] Bring `README.md` in line with the current app:

@@ -5,7 +5,6 @@ import { generateId } from '../../domain/ids';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import { mergeExchangeDocument, type MergeError, type MergeOutcome } from './mergeExchange';
 import { parseExchangeDocument } from './parseExchange';
-import { EXAMPLE_DOCUMENT } from './exampleDocument';
 import { exportCatalogue } from './exportCatalogue';
 import { downloadTextFile } from '../../shared/download';
 import {
@@ -68,10 +67,6 @@ export function DataSection({ controller }: DataSectionProps) {
     applyMerge(mergeExchangeDocument(controller.catalogue, parsed.value, generateId));
   }
 
-  function handleLoadExample() {
-    applyMerge(mergeExchangeDocument(controller.catalogue, EXAMPLE_DOCUMENT, generateId));
-  }
-
   return (
     <div className={styles.section}>
       <section className={styles.card} aria-labelledby="data-export-heading">
@@ -92,14 +87,6 @@ export function DataSection({ controller }: DataSectionProps) {
           accept=".json,application/json"
           onChange={handleFileChange}
         />
-      </section>
-
-      <section className={styles.card} aria-labelledby="data-example-heading">
-        <h3 id="data-example-heading">{EXCHANGE_TEXT.exampleHeading}</h3>
-        <p>{EXCHANGE_TEXT.exampleDescription}</p>
-        <button type="button" onClick={handleLoadExample}>
-          {EXCHANGE_TEXT.exampleButton}
-        </button>
       </section>
 
       {feedback?.kind === 'error' && <ErrorBanner message={feedback.message} />}

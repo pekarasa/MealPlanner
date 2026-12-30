@@ -159,34 +159,17 @@ describe('DataSection import', () => {
     const user = userEvent.setup();
     render(<Harness storage={ok(createMemoryStore({ 'mealplanner.catalogue': '{broken' }))} />);
 
-    await user.click(screen.getByRole('button', { name: EXCHANGE_TEXT.exampleButton }));
+    await user.upload(
+      screen.getByLabelText(EXCHANGE_TEXT.importLabel),
+      validFile(SINGLE_DISH_DOCUMENT),
+    );
 
-    expect(screen.getByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.corrupt);
+    expect(await screen.findByRole('alert')).toHaveTextContent(STORAGE_ERROR_MESSAGES.corrupt);
     expect(screen.getByLabelText('dish count')).toHaveTextContent(String(STARTER_DISHES.length));
   });
 });
 
-describe('DataSection example data', () => {
-  it('loads the example dishes and skips them on the second load', async () => {
-    const user = userEvent.setup();
-    render(<Harness storage={ok(createStoreWithoutDishes())} />);
-    const loadExample = screen.getByRole('button', { name: EXCHANGE_TEXT.exampleButton });
-
-    await user.click(loadExample);
-
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Added 5 dishes and 0 categories. Skipped 0 dishes that already exist.',
-    );
-    expect(screen.getByLabelText('dish count')).toHaveTextContent('5');
-
-    await user.click(loadExample);
-
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Added 0 dishes and 0 categories. Skipped 5 dishes that already exist.',
-    );
-    expect(screen.getByLabelText('dish count')).toHaveTextContent('5');
-  });
-
+describe('DataSection file picker', () => {
   it('does nothing when the file picker is closed without a file', () => {
     render(<Harness storage={ok(createStoreWithoutDishes())} />);
 
