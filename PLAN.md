@@ -520,7 +520,7 @@ others can be implemented directly. Each step is its own commit.
   - Test tooling: `vitest` and `@vitest/coverage-v8` 4 -> 5, `@testing-library/jest-dom` 6 -> 8
     (requires Vitest 5), `jsdom` 27 -> 31 (needs Node 24.15+). Done.
   - Lint tooling: `eslint` and `@eslint/js` 9 -> 10, `eslint-plugin-react-refresh` 0.4 -> 0.5,
-    `globals` 16 -> 17.
+    `globals` 16 -> 17. Done.
   - `typescript` 5.9 -> 6.0. Version 7 is not possible yet: `typescript-eslint` supports
     `<6.1.0` only.
   - `@types/node` stays on 24 to match Node 24 (latest is 26).
