@@ -42,9 +42,9 @@ storage, as the title is the only required field.
 - Domain logic is pure TypeScript (no React) and unit-tested with Vitest.
 - Components are tested with Testing Library (user-visible behaviour, not implementation details).
 - Always use braces for control statements; ASCII only outside string literals.
-- UI texts are available in German and English and can be switched in the settings (existing
-  language setting). Keep the texts of each feature in one message file with both languages; new
-  texts must always be added in both languages.
+- UI texts are available in German and English and can be switched in the settings. All texts
+  live in `src/i18n/locales/<code>.json` (`en.json` is the reference) and are read through the
+  `messages.ts` of each feature; new texts must always be added in both languages.
 
 ---
 
@@ -244,7 +244,7 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   (192, 512, maskable, Apple touch icon) and check the manifest again.
 
 ### 7.3 Dependency audit warnings
-- [ ] Decide: fix the 4 moderate `npm audit` findings in the build tooling
+- [x] Superseded by 12.7. Originally: decide how to fix the 4 moderate `npm audit` findings in the build tooling
   (`vite-plugin-pwa` -> `workbox-build` -> `glob`/`minimatch`). `npm audit fix --force` would
   downgrade `vite-plugin-pwa` to 1.1.0. Then update or accept, and document the decision.
 
@@ -260,8 +260,8 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   Decided: remove the dish automatically from suggestions, the plan and leftovers.
 
 ### 7.6 Deleting dishes from the list
-- [ ] Decide: allow deleting a dish directly from the dish list (in addition to the edit form).
-  Implement with confirmation and component tests if wanted.
+- [ ] Decide: allow deleting a dish directly from the start screen (e.g. by swiping left), in
+  addition to the dish form. Implement with confirmation and component tests if wanted.
 
 ### 7.7 Import rules
 - [ ] Decide: which import fields are required (currently title, categories, ingredients; source
@@ -269,8 +269,8 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   and merge with tests if the answer differs.
 
 ### 7.8 Tab layout
-- [ ] Decide: keep categories in the Dishes tab and the planning wizard in the Plan tab, or
-  change the layout (e.g. own Categories tab). Implement the chosen layout with tests.
+- [x] Obsolete: the tabs were replaced by the start screen and the settings screen (8.5).
+  Categories live in the settings screen.
 
 ### 7.9 Real device checks
 - [ ] Test drag and drop, touch sensors and the share/download fallback on a real Android and
@@ -290,13 +290,13 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   or restore the original 4-space indentation and exclude that file from Prettier.
 
 ### 7.13 Line endings
-- [ ] Decide: one line-ending convention for the project. `README.md` uses CRLF, while
-  `.editorconfig` requires LF. Align the files and `.editorconfig` accordingly.
+- [ ] Decide: one line-ending convention for the project. `README.md` is LF now; only `LICENSE`
+  still uses CRLF, while `.editorconfig` requires LF. Convert `LICENSE` to LF or keep CRLF as the
+  documented exception.
 
 ### 7.14 Undo for the plan
-- [ ] Decide: is an undo for destructive plan actions wanted (remove day, unassign, discard
-  suggestions, start new plan)? If yes, design a small history for the planning state and
-  implement it with tests.
+- [ ] Decide: is an undo for destructive week actions wanted (moving a meal to the discard area,
+  "Done")? If yes, design a small history for the week state and implement it with tests.
 
 ### 7.15 Outer repository
 - [ ] Decide how `/workspaces/opencode` should treat the untracked `src/` folder that contains
@@ -505,7 +505,7 @@ others can be implemented directly. Each step is its own commit.
     guided steps").
 
 ### 12.5 PLAN cleanup
-- [ ] Update outdated parts of this file:
+- [x] Update outdated parts of this file:
   - General conventions: texts no longer live in per-feature message files with both languages,
     but in `src/i18n/locales/<code>.json` (`en.json` is the reference).
   - 7.6 refers to the removed dish list; rephrase for the start screen (e.g. delete by swipe left).
