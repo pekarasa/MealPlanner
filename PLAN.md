@@ -308,7 +308,7 @@ dish form on its own screen. Further screens are designed later with the user.
   dish in catalogue order decides). Unit tests.
 
 ### 8.2 Meal order
-- [ ] Pure function listing the meals for the start screen: picked dishes excluded, sorted first by
+- [x] Pure function listing the meals for the start screen: picked dishes excluded, sorted first by
   category (catalogue order, uncategorised last), then alphabetically by title. Unit tests.
 
 ### 8.3 Meal list
