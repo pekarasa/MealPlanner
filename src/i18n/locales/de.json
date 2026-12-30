@@ -115,6 +115,7 @@
   },
   "share": {
     "imageTitle": "Menüplan",
+    "imageVariant": "Variante: {variant}",
     "previewFailed": "Das Bild konnte auf diesem Gerät nicht erstellt werden.",
     "downloaded": "Teilen ist hier nicht verfügbar, deshalb wurde das Bild heruntergeladen.",
     "shareFailed": "Das Bild konnte nicht geteilt werden."

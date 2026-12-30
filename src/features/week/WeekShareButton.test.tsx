@@ -9,7 +9,7 @@ import { WeekShareButton, type ShareStatus } from './WeekShareButton';
 
 vi.mock('../../shared/download', () => ({ downloadBlob: vi.fn() }));
 
-const DAYS = [{ heading: 'Monday, December 28', items: ['Gnocchi'] }];
+const DAYS = [{ heading: 'Monday, December 28', menus: [{ title: 'Gnocchi', ingredients: [] }] }];
 const PNG = new Blob(['png'], { type: 'image/png' });
 const succeeding: PlanImageRenderer = async () => ok(PNG);
 

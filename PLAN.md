@@ -447,7 +447,7 @@ The shared week image (9.8) is redesigned (decided with the user, based on a ske
 This also resolves 7.10 (date on the image).
 
 ### 11.1 Image content model
-- [ ] Replace the plain `PlanImageDay` items with a structured model: day heading plus menus
+- [x] Replace the plain `PlanImageDay` items with a structured model: day heading plus menus
   (title, source, ingredients, variant; empty optional fields omitted). `weekImageDays` skips days
   without menus, keeps the menu order of the week and builds the heading as full date in the
   current language (new texts in both languages, incl. the "Variant" label). Remove the unused

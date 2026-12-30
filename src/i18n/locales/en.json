@@ -115,6 +115,7 @@
   },
   "share": {
     "imageTitle": "Meal plan",
+    "imageVariant": "Variant: {variant}",
     "previewFailed": "The image could not be created on this device.",
     "downloaded": "Sharing is not available here, so the image was downloaded.",
     "shareFailed": "The image could not be shared."

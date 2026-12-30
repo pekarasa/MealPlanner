@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_IMAGE_STYLE, layoutPlanImage, wrapText, type TextMeasure } from './imageLayout';
+import {
+  DEFAULT_IMAGE_STYLE,
+  layoutPlanImage,
+  wrapText,
+  type PlanImageMenu,
+  type TextMeasure,
+} from './imageLayout';
 
 const CHARACTER_WIDTH: TextMeasure = (text) => text.length * 10;
 const SIZED_CHARACTER_WIDTH = (text: string) => text.length * 10;
+
+function menu(title: string): PlanImageMenu {
+  return { title, ingredients: [] };
+}
 
 describe('wrapText', () => {
   it('keeps a text that fits on one line', () => {
@@ -48,8 +58,8 @@ describe('wrapText', () => {
 describe('layoutPlanImage', () => {
   const style = { ...DEFAULT_IMAGE_STYLE, width: 400, padding: 10, daySpacing: 0 };
   const days = [
-    { heading: 'Monday', items: ['Gnocchi', 'Rest: Gnocchi'] },
-    { heading: 'Tuesday', items: ['Nothing planned'] },
+    { heading: 'Monday', menus: [menu('Gnocchi'), menu('Rotkraut')] },
+    { heading: 'Tuesday', menus: [menu('Risotto')] },
   ];
 
   it('places the title first at the top left corner of the content area', () => {
@@ -87,13 +97,13 @@ describe('layoutPlanImage', () => {
   it('grows the height with every wrapped line and adds the bottom padding', () => {
     const short = layoutPlanImage(
       'Plan',
-      [{ heading: 'Mon', items: ['A'] }],
+      [{ heading: 'Mon', menus: [menu('A')] }],
       CHARACTER_WIDTH,
       style,
     );
     const long = layoutPlanImage(
       'Plan',
-      [{ heading: 'Mon', items: ['A very long dish name that must wrap'] }],
+      [{ heading: 'Mon', menus: [menu('A very long dish name that must wrap')] }],
       CHARACTER_WIDTH,
       style,
     );

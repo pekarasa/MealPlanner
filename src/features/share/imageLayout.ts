@@ -1,6 +1,13 @@
+export interface PlanImageMenu {
+  readonly title: string;
+  readonly source?: string;
+  readonly ingredients: readonly string[];
+  readonly variant?: string;
+}
+
 export interface PlanImageDay {
   readonly heading: string;
-  readonly items: readonly string[];
+  readonly menus: readonly PlanImageMenu[];
 }
 
 export type FontWeight = 'bold' | 'regular';
@@ -78,9 +85,9 @@ export function layoutPlanImage(
   for (const day of days) {
     y += style.daySpacing;
     addLines(day.heading, style.padding, contentWidth, style.headingSize, 'bold');
-    for (const item of day.items) {
+    for (const menu of day.menus) {
       addLines(
-        item,
+        menu.title,
         style.padding + style.itemIndent,
         contentWidth - style.itemIndent,
         style.itemSize,

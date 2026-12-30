@@ -4,7 +4,9 @@ import { renderPlanPng, type RenderOptions } from './renderPlanPng';
 import { SHARE_TEXT } from './messages';
 import type { PlanImageDay } from './imageLayout';
 
-const DAYS: PlanImageDay[] = [{ heading: 'Monday, 2026-12-28', items: ['Gnocchi'] }];
+const DAYS: PlanImageDay[] = [
+  { heading: 'Monday, 2026-12-28', menus: [{ title: 'Gnocchi', ingredients: [] }] },
+];
 
 interface DrawCall {
   readonly method: string;
