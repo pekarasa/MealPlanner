@@ -303,7 +303,7 @@ it disappears from the list and a counter appears on the calendar icon. The red 
 dish form on its own screen. Further screens are designed later with the user.
 
 ### 8.1 Category colours
-- [ ] Pure function assigning each category an automatic colour from an iOS-like palette
+- [x] Pure function assigning each category an automatic colour from an iOS-like palette
   (by category position, cycling; neutral colour for uncategorised dishes; the first category of a
   dish in catalogue order decides). Unit tests.
 
