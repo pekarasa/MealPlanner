@@ -454,7 +454,7 @@ This also resolves 7.10 (date on the image).
   "empty day" image text if nothing else uses it. Unit tests.
 
 ### 11.2 Card layout
-- [ ] Adapt `layoutPlanImage` (4.1) to the new model: title, day headings and per menu a card box
+- [x] Adapt `layoutPlanImage` (4.1) to the new model: title, day headings and per menu a card box
   (position, size, corner radius) containing the text lines with font style (bold, regular,
   italic), bullets ("-" for ingredients, ">" for the variant) and hanging indentation for wrapped
   lines. Wrapping uses the injected text-measure function. Image height grows with the content.

@@ -2,7 +2,7 @@ import { err, ok, type Result } from '../../shared/result';
 import {
   DEFAULT_IMAGE_STYLE,
   layoutPlanImage,
-  type FontWeight,
+  type FontStyle,
   type ImageLayout,
   type ImageStyle,
   type TextMeasure,
@@ -59,8 +59,8 @@ export function renderPlanPngInBrowser(
 }
 
 function createTextMeasure(context: CanvasRenderingContext2D): TextMeasure {
-  return (text, fontSize, weight) => {
-    context.font = fontFor(fontSize, weight);
+  return (text, fontSize, fontStyle) => {
+    context.font = fontFor(fontSize, fontStyle);
     return context.measureText(text).width;
   };
 }
@@ -80,13 +80,13 @@ function drawLayout(
   context.fillStyle = TEXT_COLOR;
   context.textBaseline = 'top';
   for (const block of layout.blocks) {
-    context.font = fontFor(block.fontSize, block.weight);
+    context.font = fontFor(block.fontSize, block.fontStyle);
     context.fillText(block.text, block.x, block.y);
   }
 }
 
-function fontFor(fontSize: number, weight: FontWeight): string {
-  return `${weight === 'bold' ? 'bold ' : ''}${fontSize}px ${FONT_FAMILY}`;
+function fontFor(fontSize: number, fontStyle: FontStyle): string {
+  return `${fontStyle === 'bold' ? 'bold ' : ''}${fontSize}px ${FONT_FAMILY}`;
 }
 
 function canvasToPng(canvas: HTMLCanvasElement): Promise<Blob | null> {

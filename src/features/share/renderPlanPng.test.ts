@@ -70,13 +70,13 @@ describe('renderPlanPng', () => {
     expect(texts).toEqual([SHARE_TEXT.imageTitle, 'Monday, 2026-12-28', 'Gnocchi']);
   });
 
-  it('uses bold for the title and regular text for the dishes', async () => {
+  it('uses bold for the title and the menu titles', async () => {
     const canvas = fakeCanvas();
 
     await renderPlanPng(DAYS, optionsFor(canvas));
 
     expect(canvas.fonts[0]).toMatch(/^bold 64px /);
-    expect(canvas.fonts[2]).toMatch(/^36px /);
+    expect(canvas.fonts[2]).toMatch(/^bold 38px /);
   });
 
   it('scales the canvas for high pixel density', async () => {
