@@ -515,7 +515,7 @@ others can be implemented directly. Each step is its own commit.
   - 7.3 is replaced by 12.7.
 
 ### 12.6 Dependency updates
-- [ ] Minor update: `typescript-eslint` 8.77 -> 8.79 (`npm update`).
+- [x] Minor update: `typescript-eslint` 8.77 -> 8.79 (`npm update`).
 - [ ] Decide which major updates to take (each as its own commit with the quality gate):
   - Test tooling: `vitest` and `@vitest/coverage-v8` 4 -> 5, `@testing-library/jest-dom` 6 -> 8
     (requires Vitest 5), `jsdom` 27 -> 31 (needs Node 24.15+).
