@@ -312,7 +312,7 @@ dish form on its own screen. Further screens are designed later with the user.
   category (catalogue order, uncategorised last), then alphabetically by title. Unit tests.
 
 ### 8.3 Meal list
-- [ ] Meal cards with title and variant in the category colour, scrollable list and empty state.
+- [x] Meal cards with title and variant in the category colour, scrollable list and empty state.
   Component tests.
 
 ### 8.4 Swipe to pick
