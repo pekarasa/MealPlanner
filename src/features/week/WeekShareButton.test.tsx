@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { err, ok } from '../../shared/result';
 import { SHARE_TEXT } from '../share/messages';
-import type { PlanImageRenderer } from '../share/PlanImagePreview';
+import type { PlanImageRenderer } from '../share/renderPlanPng';
 import { WEEK_TEXT } from './messages';
 import { WeekShareButton, type ShareStatus } from './WeekShareButton';
 

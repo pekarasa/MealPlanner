@@ -1,7 +1,6 @@
-import type { PlanImageDay } from '../share/planImageDays';
+import type { PlanImageDay } from '../share/imageLayout';
 import { SHARE_TEXT } from '../share/messages';
-import { renderPlanPngInBrowser } from '../share/renderPlanPng';
-import type { PlanImageRenderer } from '../share/PlanImagePreview';
+import { renderPlanPngInBrowser, type PlanImageRenderer } from '../share/renderPlanPng';
 import {
   browserShareEnvironment,
   sharePlanImage,

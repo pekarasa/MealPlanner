@@ -1,4 +1,7 @@
-import type { PlanImageDay } from './planImageDays';
+export interface PlanImageDay {
+  readonly heading: string;
+  readonly items: readonly string[];
+}
 
 export type FontWeight = 'bold' | 'regular';
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_IMAGE_STYLE } from './imageLayout';
 import { renderPlanPng, type RenderOptions } from './renderPlanPng';
 import { SHARE_TEXT } from './messages';
-import type { PlanImageDay } from './planImageDays';
+import type { PlanImageDay } from './imageLayout';
 
 const DAYS: PlanImageDay[] = [{ heading: 'Monday, 2026-12-28', items: ['Gnocchi'] }];
 

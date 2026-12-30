@@ -1,6 +1,6 @@
 # MealPlanner
 
-MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other) and assigned to weekdays in several guided steps. The finished plan is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.
+MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categories (e.g. potatoes, pasta, rice, cakes, other). Picked dishes are spread over a week of seven days, and the week is rendered as a compact image that can be shared via e-mail, Signal and other apps. Dish suggestions can also be exported and imported.
 
 ## Features (planned)
 
@@ -9,15 +9,13 @@ MealPlanner is a web app (PWA) for planning meals. Dishes are organised in categ
   - **Categorise**: assign one or more categories to each dish; categories are user-defined (create, rename, delete)
   - **Delete**: remove dishes from the catalogue (with confirmation); deleting a category removes it from the dishes but keeps the dishes themselves
   - Default categories: Pasta, Kartoffeln, Reis, Sonstige, Kuchen und Wähen, pre-filled with the starter dishes
-- **Guided planning in four phases**
-  1. Pick a few suggestions per category
-  2. Assign the suggestions to weekdays (one or two dishes per day)
-  3. Discard the remaining suggestions
-  4. Swap or reorder weekdays
-- **Leftovers** can be planned on further days ("Rest" entries)
-- **Flexible period**: the plan covers as many days as planned, not necessarily a full week
-- **Compact overview** of the plan
-- **Share as image**: the plan is rendered as PNG and shared via the Web Share API (Mail, Signal, …)
+- **Week calendar**
+  - Swipe meals to the right on the start screen to pick them
+  - The calendar icon opens the week: seven days starting today, with a random distribution of the picked meals
+  - Each day shows meals of one category colour; consecutive days use different colours
+  - Move meals by dragging them or by tapping them; meals that are not planned go to the discard area
+  - "Done" ends the planning and clears the week and the picked meals
+- **Share as image**: the week is rendered as PNG and shared via the Web Share API (Mail, Signal, …)
 - **Import / export** of dish suggestions as JSON
 - **Installable**: can be added to the home screen on Android and iPhone
 
@@ -100,7 +98,7 @@ All code in this project must follow **Clean Code** principles:
 
 1. **Foundation**: project setup (Vite, React, TypeScript, PWA), data model, dish CRUD, categories
 2. **Import / export** of dish suggestions (JSON)
-3. **Planning workflow**: phases 1–4 incl. leftovers and swapping days
+3. **Week calendar**: random distribution, moving meals by drag and drop or tap
 4. **Plan image**: compact rendering and sharing
 5. **Deployment**: GitHub Pages via GitHub Actions
 6. **Polish**: search, dark mode, tests

@@ -8,10 +8,14 @@ import {
   type TextMeasure,
 } from './imageLayout';
 import { SHARE_TEXT } from './messages';
-import type { PlanImageDay } from './planImageDays';
+import type { PlanImageDay } from './imageLayout';
 
 export type RenderError =
   { readonly code: 'canvasUnavailable' } | { readonly code: 'encodingFailed' };
+
+export type PlanImageRenderer = (
+  days: readonly PlanImageDay[],
+) => Promise<Result<Blob, RenderError>>;
 
 export interface RenderOptions {
   readonly devicePixelRatio: number;

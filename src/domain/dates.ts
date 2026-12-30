@@ -33,8 +33,3 @@ export function addDays(date: IsoDate, days: number): IsoDate {
   shifted.setUTCDate(shifted.getUTCDate() + days);
   return shifted.toISOString().slice(0, 10) as IsoDate;
 }
-
-/** Day of the week from 0 (Sunday) to 6 (Saturday). */
-export function weekdayIndex(date: IsoDate): number {
-  return new Date(`${date}T00:00:00Z`).getUTCDay();
-}

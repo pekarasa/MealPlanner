@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { DishId } from './domain/ids';
 import type { MoveTarget } from './domain/weekMoves';
 import { isoDateOf } from './domain/dates';
+import { unpickDish } from './domain/picks';
 import { describeCatalogueError } from './features/catalogue/messages';
 import {
   useCatalogue,
@@ -16,8 +17,7 @@ import { useLanguage, type LanguageController } from './features/app/useLanguage
 import { useTheme, type ThemeController } from './features/app/useTheme';
 import { DishEditor } from './features/dishes/DishEditor';
 import { HomeScreen } from './features/home/HomeScreen';
-import { removeDishFromPlanning, startNewPlan } from './features/planning/planningActions';
-import { usePlanning, type PlanningController } from './features/planning/usePlanning';
+import { usePicks, type PicksController } from './features/home/usePicks';
 import {
   dropDishFromWeek,
   moveDishInWeek,
@@ -37,7 +37,7 @@ export function App() {
   const [storage] = useState(openLocalStorage);
   const language = useLanguage(storage);
   const catalogue = useCatalogue(storage);
-  const planning = usePlanning(storage);
+  const picks = usePicks(storage);
   const week = useWeekPlan(storage);
   const theme = useTheme(storage);
   const [screen, setScreen] = useState<Screen>(HOME_SCREEN);
@@ -49,9 +49,9 @@ export function App() {
     if (!removed.ok) {
       return removed;
     }
-    const forgotten = planning.update((state) => ok(removeDishFromPlanning(state, dishId)));
-    if (!forgotten.ok) {
-      return forgotten;
+    const unpicked = picks.update((state) => ok(unpickDish(state, dishId)));
+    if (!unpicked.ok) {
+      return unpicked;
     }
     return week.update((state) => ok(dropDishFromWeek(state, dishId)));
   }
@@ -72,7 +72,7 @@ export function App() {
 
   function openWeek() {
     const today = isoDateOf(new Date());
-    const picked = planning.state.session.suggestedDishIds;
+    const picked = picks.state;
     reportOutcome(
       week.update((state) =>
         ok(prepareWeek(catalogue.catalogue, state, picked, today, Math.random)),
@@ -85,7 +85,7 @@ export function App() {
     if (!reportOutcome(week.update(() => ok(null)))) {
       return;
     }
-    reportOutcome(planning.update(() => ok(startNewPlan())));
+    reportOutcome(picks.update(() => ok([])));
     navigate(HOME_SCREEN);
   }
 
@@ -96,15 +96,15 @@ export function App() {
       <h1 className={styles.visuallyHidden}>{APP_TEXT.title}</h1>
 
       {(controller.loadError !== null ||
-        planning.loadError !== null ||
+        picks.loadError !== null ||
         week.loadError !== null ||
         actionError !== null) && (
         <div className={styles.banners}>
           {controller.loadError !== null && (
             <ErrorBanner message={describeCatalogueError(controller.loadError)} />
           )}
-          {planning.loadError !== null && (
-            <ErrorBanner message={describeStorageError(planning.loadError)} />
+          {picks.loadError !== null && (
+            <ErrorBanner message={describeStorageError(picks.loadError)} />
           )}
           {week.loadError !== null && (
             <ErrorBanner message={describeStorageError(week.loadError)} />
@@ -116,7 +116,7 @@ export function App() {
       {renderScreen({
         screen,
         controller,
-        planning,
+        picks,
         week,
         theme,
         language,
@@ -133,7 +133,7 @@ export function App() {
 interface ScreenContext {
   readonly screen: Screen;
   readonly controller: CatalogueController;
-  readonly planning: PlanningController;
+  readonly picks: PicksController;
   readonly week: WeekPlanController;
   readonly theme: ThemeController;
   readonly language: LanguageController;
@@ -147,7 +147,7 @@ interface ScreenContext {
 function renderScreen({
   screen,
   controller,
-  planning,
+  picks,
   week,
   theme,
   language,
@@ -200,7 +200,7 @@ function renderScreen({
   return (
     <HomeScreen
       catalogue={controller.catalogue}
-      planning={planning}
+      picks={picks}
       focusTitle={hasNavigated}
       onOpenWeek={openWeek}
       onOpenSettings={() => navigate({ kind: 'settings' })}

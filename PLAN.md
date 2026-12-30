@@ -400,7 +400,7 @@ user taps "Done" / "Fertig" to start a new planning.
   not shown). Tests with mocked canvas and `navigator`.
 
 ### 9.9 Remove the old wizard
-- [ ] Remove the Phase 3 wizard UI, the leftover and day swap/reorder code, the old plan storage and
+- [x] Remove the Phase 3 wizard UI, the leftover and day swap/reorder code, the old plan storage and
   the Plan tab remnants. Update the App and accessibility tests and the README.
 
 ## Phase 10 - Open questions from Phase 9
@@ -417,3 +417,8 @@ user first, then implemented as its own commit. Steps marked `[x]` are already r
 - [ ] Decide: meals picked on the start screen after the week was created are added to the discard
   area (current behaviour). Should they instead be distributed over the days, or stay in the discard
   area until dragged onto a day?
+
+### 10.3 Search for meals
+- [ ] Decide: the search (6.1) was only part of the removed wizard. `searchDishes` stays in the
+  domain without a user interface. Should search (title and ingredients) return to the start screen
+  for picking meals, or should the function be removed?

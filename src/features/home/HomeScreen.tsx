@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Catalogue } from '../../domain/catalogue';
 import type { DishId } from '../../domain/ids';
+import { pickDish } from '../../domain/picks';
 import { ErrorBanner } from '../../shared/components/ErrorBanner';
 import { CalendarIcon, GearIcon, PlusIcon } from '../../shared/components/icons';
 import { planButtonLabel, SCREEN_TEXT } from '../app/messages';
-import { describePlanningError } from '../planning/messages';
-import { toggleSuggestion } from '../planning/planningActions';
-import type { PlanningController } from '../planning/usePlanning';
+import { describeCatalogueError } from '../catalogue/messages';
+import type { PicksController } from './usePicks';
 import { MealList } from './MealList';
 import styles from './HomeScreen.module.css';
 
 interface HomeScreenProps {
   readonly catalogue: Catalogue;
-  readonly planning: PlanningController;
+  readonly picks: PicksController;
   readonly focusTitle: boolean;
   readonly onOpenWeek: () => void;
   readonly onOpenSettings: () => void;
@@ -22,7 +22,7 @@ interface HomeScreenProps {
 
 export function HomeScreen({
   catalogue,
-  planning,
+  picks,
   focusTitle,
   onOpenWeek,
   onOpenSettings,
@@ -31,7 +31,7 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [error, setError] = useState<string | null>(null);
-  const pickedDishIds = planning.state.session.suggestedDishIds;
+  const pickedDishIds = picks.state;
   const pickedCount = pickedDishIds.length;
 
   useEffect(() => {
@@ -41,8 +41,8 @@ export function HomeScreen({
   }, [focusTitle]);
 
   function pick(dishId: DishId) {
-    const result = planning.update((state) => toggleSuggestion(catalogue, state, dishId, true));
-    setError(result.ok ? null : describePlanningError(result.error));
+    const result = picks.update((state) => pickDish(catalogue, state, dishId));
+    setError(result.ok ? null : describeCatalogueError(result.error));
   }
 
   return (

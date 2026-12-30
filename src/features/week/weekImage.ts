@@ -1,6 +1,6 @@
 import type { Catalogue } from '../../domain/catalogue';
 import type { WeekPlan } from '../../domain/week';
-import type { PlanImageDay } from '../share/planImageDays';
+import type { PlanImageDay } from '../share/imageLayout';
 import { dayTitle, WEEK_TEXT } from './messages';
 import { weekDayViews } from './weekView';
 
