@@ -277,8 +277,9 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   iPhone device (installed PWA). Record findings and fix them in follow-up steps.
 
 ### 7.10 Image content
-- [ ] Decide: add the date or date range to the shared image (currently only the title
+- [x] Decide: add the date or date range to the shared image (currently only the title
   "Meal plan" and the day lines). Implement the chosen content with tests.
+  Decided: each day heading shows the full date; implemented in Phase 11.
 
 ### 7.11 Coverage threshold in CI
 - [ ] Decide: let CI fail when coverage drops below a threshold (e.g. 90 %). If yes, configure
@@ -422,3 +423,44 @@ user first, then implemented as its own commit. Steps marked `[x]` are already r
 - [ ] Decide: the search (6.1) was only part of the removed wizard. `searchDishes` stays in the
   domain without a user interface. Should search (title and ingredients) return to the start screen
   for picking meals, or should the function be removed?
+
+## Phase 11 - Detailed share image
+
+The shared week image (9.8) is redesigned (decided with the user, based on a sketch):
+
+- Title at the top: "Menüplan" / "Meal plan" depending on the language setting.
+- Days without menus are left out completely (no heading, no "empty day" line).
+- Each remaining day has a heading with the full date in the current language, e.g.
+  "Donnerstag, 31. Dezember" / "Thursday, 31 December". There is no "Today" / "Heute" label in the
+  image.
+- Below the heading each menu of the day is drawn as its own card (rounded rectangle, indented),
+  in the order of the week.
+- Card content, top to bottom:
+  - Title in bold.
+  - Source (if present) in italics in brackets, e.g. "(Das grosse Buch, Seite 122)".
+  - All ingredients (if present), one per line with a dash "-" as bullet.
+  - Variant (if present) as its own line with an arrow bullet, e.g. "> Variante: Pastinakenmarroni"
+    / "> Variant: ...".
+- Long texts wrap inside the card; wrapped lines of a bullet line keep the bullet indentation.
+- The discard area is not shown (unchanged).
+
+This also resolves 7.10 (date on the image).
+
+### 11.1 Image content model
+- [ ] Replace the plain `PlanImageDay` items with a structured model: day heading plus menus
+  (title, source, ingredients, variant; empty optional fields omitted). `weekImageDays` skips days
+  without menus, keeps the menu order of the week and builds the heading as full date in the
+  current language (new texts in both languages, incl. the "Variant" label). Remove the unused
+  "empty day" image text if nothing else uses it. Unit tests.
+
+### 11.2 Card layout
+- [ ] Adapt `layoutPlanImage` (4.1) to the new model: title, day headings and per menu a card box
+  (position, size, corner radius) containing the text lines with font style (bold, regular,
+  italic), bullets ("-" for ingredients, ">" for the variant) and hanging indentation for wrapped
+  lines. Wrapping uses the injected text-measure function. Image height grows with the content.
+  Unit tests (card sizes, wrapping, missing optional fields, no empty days).
+
+### 11.3 Card rendering
+- [ ] Adapt the renderer (4.2) to draw the card boxes (rounded border), bullets and the italic font
+  in addition to bold and regular text; keep high-DPI support and PNG export. The share logic (4.3)
+  stays unchanged. Tests with a mocked canvas and an updated share button test.
