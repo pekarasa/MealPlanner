@@ -122,6 +122,14 @@ browser's local storage. Run all checks before pushing:
 npm run lint && npm run test -- --run && npm run build
 ```
 
+### Dev container
+
+`.devcontainer/devcontainer.json` describes a generic dev container with Node 24. Personal
+settings such as proxy, CA bundle and API keys are not part of the repository. They belong into
+the untracked file `.devcontainer/devcontainer.local.json`: merge its `mounts`, `containerEnv`
+and `remoteEnv` into your local `devcontainer.json` before building the container, and do not
+commit that change.
+
 ### Deployment
 
 The app is published to GitHub Pages at `https://pekarasa.github.io/MealPlanner/`.

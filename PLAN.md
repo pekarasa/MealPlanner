@@ -286,8 +286,9 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   `test:coverage` thresholds in `vite.config.ts` and check the workflow.
 
 ### 7.12 Formatting of devcontainer.json
-- [ ] Decide: keep Prettier's 2-space indentation in `.devcontainer/devcontainer.json` (current)
+- [x] Decide: keep Prettier's 2-space indentation in `.devcontainer/devcontainer.json` (current)
   or restore the original 4-space indentation and exclude that file from Prettier.
+  Decided: keep 2 spaces, formatted by Prettier.
 
 ### 7.13 Line endings
 - [ ] Decide: one line-ending convention for the project. `README.md` is LF now; only `LICENSE`
@@ -547,12 +548,16 @@ others can be implemented directly. Each step is its own commit.
   artifact on `main`; the deploy job only deploys it.
 
 ### 12.9 Dev container in the public repository
-- [ ] Decide: `.devcontainer/devcontainer.json` contains personal settings (proxy at
+- [x] Decide: `.devcontainer/devcontainer.json` contains personal settings (proxy at
   `host.docker.internal:9000`, CA bundle mount via `DEV_CA_BUNDLE`, `SYNAPSE_API_KEY` and
   `OPENCODE_SERVER_PASSWORD` passed through, `workspaceFolder` `/workspaces/MealPlanner`). No
   secret values are committed, but the setup leaks internal details and fails for other
   contributors without `DEV_CA_BUNDLE`. Options: keep; or keep a generic container in the repo and
   move the personal parts into an untracked local file. Combine with 7.12.
+  Decided: the repository keeps a generic dev container (workspace folder from the local folder
+  name); proxy, CA bundle and API key settings go into the untracked
+  `.devcontainer/devcontainer.local.json`, documented in the README. Note: VS Code cannot merge
+  the two files automatically, so they are merged by hand.
 
 ### 12.10 Content Security Policy
 - [ ] Decide: add a CSP `<meta>` tag in `index.html` as hardening (GitHub Pages cannot set
