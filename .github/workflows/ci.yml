@@ -45,6 +45,12 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Upload the build output
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
   deploy:
     name: Deploy to GitHub Pages
     needs: quality
@@ -61,35 +67,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out the repository
-        env:
-          REPOSITORY: ${{ github.repository }}
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          git init --object-format=sha256 .
-          git remote add origin "https://github.com/${REPOSITORY}.git"
-          git fetch --no-tags --depth=1 origin "${COMMIT}"
-          git checkout --detach FETCH_HEAD
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build for GitHub Pages
-        run: npm run build
-        env:
-          GITHUB_ACTIONS: 'true'
-
-      - name: Upload the build output
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5

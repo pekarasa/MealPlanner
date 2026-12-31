@@ -537,12 +537,14 @@ others can be implemented directly. Each step is its own commit.
   `npm audit` after each update of `vite-plugin-pwa`; no `overrides` entry and no downgrade.
 
 ### 12.8 GitHub Actions versions
-- [ ] Update the actions in `.github/workflows/ci.yml`: `actions/setup-node` v4 -> v7,
+- [x] Update the actions in `.github/workflows/ci.yml`: `actions/setup-node` v4 -> v7,
   `actions/upload-pages-artifact` v3 -> v5, `actions/deploy-pages` v4 -> v5 (old versions run on
   the deprecated Node 20 runtime). Decide whether to pin the actions to commit SHAs.
   Optional simplification: the deploy job repeats checkout, install and build; it could reuse the
   build output of the quality job, and its `COMMIT` fallback to `pull_request.head.sha` is never
   used there.
+  Decided: the actions stay on version tags (no SHA pinning). The quality job uploads the Pages
+  artifact on `main`; the deploy job only deploys it.
 
 ### 12.9 Dev container in the public repository
 - [ ] Decide: `.devcontainer/devcontainer.json` contains personal settings (proxy at
