@@ -21,7 +21,7 @@ export default defineConfig({
     cspOnlyInBuild(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/apple-touch-icon.png'],
+      includeAssets: ['favicon-week-plates.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'MealPlanner',
         short_name: 'MealPlanner',

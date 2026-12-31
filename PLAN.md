@@ -240,8 +240,10 @@ the chosen option as its own commit. Steps marked `[x]` are already resolved.
   prepared). Also CI checkout works with the SHA-256 object format of the repository.
 
 ### 7.2 App icons
-- [ ] Decide: final icon artwork from the user, or design icons here. Replace the placeholder icons
+- [x] Decide: final icon artwork from the user, or design icons here. Replace the placeholder icons
   (192, 512, maskable, Apple touch icon) and check the manifest again.
+  Decided: design icons here; the artwork is `public/favicon-week-plates.svg` (week plates on green).
+  The PNG icons are generated from it, the maskable icon keeps the content inside the safe zone.
 
 ### 7.3 Dependency audit warnings
 - [x] Superseded by 12.7. Originally: decide how to fix the 4 moderate `npm audit` findings in the build tooling
