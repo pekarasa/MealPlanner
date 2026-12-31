@@ -527,11 +527,14 @@ others can be implemented directly. Each step is its own commit.
   - `@dnd-kit/core` 6.3.1 is current but has had no release since 2024; keep it for now.
 
 ### 12.7 npm audit findings
-- [ ] Decide (replaces 7.3): the 4 moderate findings (`glob` / `minimatch` via `workbox-build` of
+- [x] Decide (replaces 7.3): the 4 moderate findings (`glob` / `minimatch` via `workbox-build` of
   `vite-plugin-pwa` 2.0.0) only affect the build, not the shipped app. Options: accept and document;
   or add an npm `overrides` entry forcing `glob` >= 13.0.8 for `workbox-build` and verify that the
   service worker is still generated. `npm audit fix --force` (downgrade to 1.1.0) is not
   recommended.
+  Decided: accept and document. The findings are in the build tooling (`glob` and `minimatch` read
+  file paths during the build; the app runs in the browser and does not use them). Re-check with
+  `npm audit` after each update of `vite-plugin-pwa`; no `overrides` entry and no downgrade.
 
 ### 12.8 GitHub Actions versions
 - [ ] Update the actions in `.github/workflows/ci.yml`: `actions/setup-node` v4 -> v7,
