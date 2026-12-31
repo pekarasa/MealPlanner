@@ -560,6 +560,11 @@ others can be implemented directly. Each step is its own commit.
   the two files automatically, so they are merged by hand.
 
 ### 12.10 Content Security Policy
-- [ ] Decide: add a CSP `<meta>` tag in `index.html` as hardening (GitHub Pages cannot set
+- [x] Decide: add a CSP `<meta>` tag in `index.html` as hardening (GitHub Pages cannot set
   headers), e.g. `default-src 'self'; img-src 'self' blob: data:; style-src 'self'`. Verify that
   the service worker, the share image (blob URLs) and the dev server still work.
+  Decided and done: the tag is in `index.html`. Vite injects inline `<style>` elements during
+  development, which this policy blocks, so `vite.config.ts` removes the tag in dev mode only.
+  Checked in Chromium: service worker active, blob images load, inline styles from React work,
+  injected scripts and foreign images are blocked. Note: the browser's `/favicon.ico` request
+  returns 404 (no favicon in the project), unrelated to the policy.

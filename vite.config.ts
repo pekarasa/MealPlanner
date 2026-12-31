@@ -1,13 +1,24 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, type Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const BASE_PATH = process.env.GITHUB_ACTIONS ? '/MealPlanner/' : '/';
 
+const CONTENT_SECURITY_POLICY_TAG = /\s*<meta\s+http-equiv="Content-Security-Policy"[^>]*>/;
+
+function cspOnlyInBuild(): Plugin {
+  return {
+    name: 'csp-only-in-build',
+    apply: 'serve',
+    transformIndexHtml: (html) => html.replace(CONTENT_SECURITY_POLICY_TAG, ''),
+  };
+}
+
 export default defineConfig({
   base: BASE_PATH,
   plugins: [
     react(),
+    cspOnlyInBuild(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
